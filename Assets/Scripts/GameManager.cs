@@ -1,59 +1,85 @@
 using UnityEngine;
+using System.Collections; 
+
+public enum OyunDurumu { Planlama, Aksiyon }
 
 public class GameManager : MonoBehaviour
 {
-    public enum TurDurumu { Planlama, Isleniyor }
-    
+    public static GameManager instance;
+
     [Header("Tur Ayarları")]
-    public float planlamaSuresi = 30f; // Inspector'dan değiştireceğin yer
-    
+    public float planlamaSuresi = 5f;
+
     [Header("Sahnedeki Karakterler")]
     public GridMovement player1;
     public GridMovement player2;
-    
-    [Header("Canli Takip (Sadece Bilgi İçin)")]
+
+    [Header("Canlı Takip (Sadece Bilgi İçin)")]
     public float kalanSure;
-    public TurDurumu mevcutDurum;
+    public OyunDurumu mevcutDurum;
+
+    void Awake() { instance = this; }
 
     void Start()
     {
-        // Oyun başladığında ilk turu başlat
-        YeniTuraGec();
+        PlanlamaAsamasinaGec();
     }
 
     void Update()
     {
-        // Eğer planlama aşamasındaysak süreyi geriye doğru say
-        if (mevcutDurum == TurDurumu.Planlama)
+        if (mevcutDurum == OyunDurumu.Planlama)
         {
-            kalanSure -= Time.deltaTime; // Time.deltaTime saniyeleri gerçek zamanlı düşürür
-            
-            // Süre sıfırın altına düştüğünde
+            kalanSure -= Time.deltaTime;
             if (kalanSure <= 0)
             {
-                HamleleriUygula();
+                AksiyonAsamasinaGec();
             }
         }
     }
 
-    public void YeniTuraGec()
+    public void PlanlamaAsamasinaGec()
     {
-        mevcutDurum = TurDurumu.Planlama;
-        kalanSure = planlamaSuresi; // Sayacı senin belirlediğin süreye sıfırla
-        Debug.Log($"--- YENİ TUR BAŞLADI! Süre: {planlamaSuresi} saniye ---");
+        mevcutDurum = OyunDurumu.Planlama;
+        kalanSure = planlamaSuresi;
+        Debug.Log("<color=yellow>--- PLANLAMA AŞAMASI BAŞLADI ---</color>");
     }
 
-   void HamleleriUygula()
+    public void AksiyonAsamasinaGec()
     {
-        mevcutDurum = TurDurumu.Isleniyor;
+        mevcutDurum = OyunDurumu.Aksiyon;
         kalanSure = 0;
+        Debug.Log("<color=red>--- AKSİYON AŞAMASI BAŞLADI ---</color>");
+        StartCoroutine(AksiyonlariOynat());
+    }
+
+    IEnumerator AksiyonlariOynat()
+    {
+        MouseController fareKontrol = FindObjectOfType<MouseController>();
         
-        Debug.Log("SÜRE DOLDU! Hamleler oynatiliyor...");
-        
-        // TEST HAMLESİ: P1'i X ekseninde (sağa) 1 kare, P2'yi Z ekseninde (ileriye) 1 kare yürüt
-        //if (player1 != null) player1.HedefeGit(player1.transform.position + new Vector3(1, 0, 0));
-        //if (player2 != null) player2.HedefeGit(player2.transform.position + new Vector3(0, 0, 1));
-        
-        Invoke("YeniTuraGec", 3f); // 3 saniye sonra yeni tur
+        if (fareKontrol != null && fareKontrol.eylemKuyrugu.Count > 0)
+        {
+            foreach (var hamle in fareKontrol.eylemKuyrugu)
+            {
+                Debug.Log($"<color=magenta>[OYNATILIYOR]</color> {hamle.hamleTipi} - {hamle.detay}");
+                
+                // PİYONU FİZİKSEL OLARAK HAREKET ETTİREN VE YENİ YERİNE SABİTLEYEN KISIM BURASI
+                if (hamle.hamleTipi == "Hareket" && hamle.piyon != null)
+                {
+                    hamle.piyon.guncelX = hamle.hedefX;
+                    hamle.piyon.guncelZ = hamle.hedefZ;
+                    hamle.piyon.PozisyonuGuncelle();
+                }
+                
+                yield return new WaitForSeconds(1f); 
+            }
+
+            fareKontrol.eylemKuyrugu.Clear();
+        }
+        else
+        {
+            Debug.Log("Kuyrukta hiç eylem yok, pas geçildi.");
+        }
+
+        PlanlamaAsamasinaGec();
     }
 }

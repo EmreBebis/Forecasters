@@ -44,6 +44,18 @@ public class Tile : MonoBehaviour
 
     public void GorselleriGuncelle()
     {
+        // --- TAG OTOMASYONU EKLENDİ ---
+        // Eğer kare Normal değilse (Çukur veya TamBlok ise) otomatik olarak Engel tag'ini alır.
+        if (kareTipi == TileType.Normal)
+        {
+            gameObject.tag = "Untagged";
+        }
+        else
+        {
+            gameObject.tag = "Engel";
+        }
+        // ------------------------------
+
         // Zemin Görseli ve Satranç Deseni
         if (floorVisual != null)
         {

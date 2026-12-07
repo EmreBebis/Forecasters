@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 905365}
   - component: {fileID: 905364}
   - component: {fileID: 905363}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -243,7 +243,7 @@ GameObject:
   - component: {fileID: 4583252}
   - component: {fileID: 4583251}
   - component: {fileID: 4583250}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -355,7 +355,7 @@ GameObject:
   - component: {fileID: 9297959}
   - component: {fileID: 9297958}
   - component: {fileID: 9297957}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -467,7 +467,7 @@ GameObject:
   - component: {fileID: 9715087}
   - component: {fileID: 9715086}
   - component: {fileID: 9715085}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -579,7 +579,7 @@ GameObject:
   - component: {fileID: 10104997}
   - component: {fileID: 10104996}
   - component: {fileID: 10104995}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -691,7 +691,7 @@ GameObject:
   - component: {fileID: 10969089}
   - component: {fileID: 10969088}
   - component: {fileID: 10969087}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -803,7 +803,7 @@ GameObject:
   - component: {fileID: 13007117}
   - component: {fileID: 13007116}
   - component: {fileID: 13007115}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -915,7 +915,7 @@ GameObject:
   - component: {fileID: 15345009}
   - component: {fileID: 15345008}
   - component: {fileID: 15345007}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1027,7 +1027,7 @@ GameObject:
   - component: {fileID: 16759629}
   - component: {fileID: 16759628}
   - component: {fileID: 16759627}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1139,7 +1139,7 @@ GameObject:
   - component: {fileID: 20017731}
   - component: {fileID: 20017730}
   - component: {fileID: 20017729}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1251,7 +1251,7 @@ GameObject:
   - component: {fileID: 20114783}
   - component: {fileID: 20114782}
   - component: {fileID: 20114781}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1363,7 +1363,7 @@ GameObject:
   - component: {fileID: 29377774}
   - component: {fileID: 29377773}
   - component: {fileID: 29377772}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1473,7 +1473,7 @@ GameObject:
   m_Component:
   - component: {fileID: 32372769}
   - component: {fileID: 32372770}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1540,7 +1540,7 @@ GameObject:
   - component: {fileID: 32877282}
   - component: {fileID: 32877281}
   - component: {fileID: 32877280}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1652,7 +1652,7 @@ GameObject:
   - component: {fileID: 43268232}
   - component: {fileID: 43268231}
   - component: {fileID: 43268230}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1764,7 +1764,7 @@ GameObject:
   - component: {fileID: 45461628}
   - component: {fileID: 45461627}
   - component: {fileID: 45461626}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1876,7 +1876,7 @@ GameObject:
   - component: {fileID: 51379887}
   - component: {fileID: 51379886}
   - component: {fileID: 51379885}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1988,7 +1988,7 @@ GameObject:
   - component: {fileID: 54138936}
   - component: {fileID: 54138935}
   - component: {fileID: 54138934}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2100,7 +2100,7 @@ GameObject:
   - component: {fileID: 61500693}
   - component: {fileID: 61500692}
   - component: {fileID: 61500691}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2210,7 +2210,7 @@ GameObject:
   m_Component:
   - component: {fileID: 62513433}
   - component: {fileID: 62513434}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2277,7 +2277,7 @@ GameObject:
   - component: {fileID: 62812068}
   - component: {fileID: 62812067}
   - component: {fileID: 62812066}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2389,7 +2389,7 @@ GameObject:
   - component: {fileID: 64806783}
   - component: {fileID: 64806782}
   - component: {fileID: 64806781}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2501,7 +2501,7 @@ GameObject:
   - component: {fileID: 68157368}
   - component: {fileID: 68157367}
   - component: {fileID: 68157366}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2613,7 +2613,7 @@ GameObject:
   - component: {fileID: 71364783}
   - component: {fileID: 71364782}
   - component: {fileID: 71364781}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2725,7 +2725,7 @@ GameObject:
   - component: {fileID: 72089334}
   - component: {fileID: 72089333}
   - component: {fileID: 72089332}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2837,7 +2837,7 @@ GameObject:
   - component: {fileID: 76631355}
   - component: {fileID: 76631354}
   - component: {fileID: 76631353}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2949,7 +2949,7 @@ GameObject:
   - component: {fileID: 89484226}
   - component: {fileID: 89484225}
   - component: {fileID: 89484224}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3059,7 +3059,7 @@ GameObject:
   m_Component:
   - component: {fileID: 92761577}
   - component: {fileID: 92761578}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3126,7 +3126,7 @@ GameObject:
   - component: {fileID: 96500940}
   - component: {fileID: 96500939}
   - component: {fileID: 96500938}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3238,7 +3238,7 @@ GameObject:
   - component: {fileID: 107993896}
   - component: {fileID: 107993895}
   - component: {fileID: 107993894}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3350,7 +3350,7 @@ GameObject:
   - component: {fileID: 110875998}
   - component: {fileID: 110875997}
   - component: {fileID: 110875996}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3462,7 +3462,7 @@ GameObject:
   - component: {fileID: 111770234}
   - component: {fileID: 111770233}
   - component: {fileID: 111770232}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3574,7 +3574,7 @@ GameObject:
   - component: {fileID: 113628696}
   - component: {fileID: 113628695}
   - component: {fileID: 113628694}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3686,7 +3686,7 @@ GameObject:
   - component: {fileID: 115607435}
   - component: {fileID: 115607434}
   - component: {fileID: 115607433}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3796,7 +3796,7 @@ GameObject:
   m_Component:
   - component: {fileID: 118316695}
   - component: {fileID: 118316696}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3863,7 +3863,7 @@ GameObject:
   - component: {fileID: 121263279}
   - component: {fileID: 121263278}
   - component: {fileID: 121263277}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3975,7 +3975,7 @@ GameObject:
   - component: {fileID: 124608128}
   - component: {fileID: 124608127}
   - component: {fileID: 124608126}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4087,7 +4087,7 @@ GameObject:
   - component: {fileID: 133284840}
   - component: {fileID: 133284839}
   - component: {fileID: 133284838}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4199,7 +4199,7 @@ GameObject:
   - component: {fileID: 133695961}
   - component: {fileID: 133695960}
   - component: {fileID: 133695959}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4311,7 +4311,7 @@ GameObject:
   - component: {fileID: 136967066}
   - component: {fileID: 136967065}
   - component: {fileID: 136967064}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4423,7 +4423,7 @@ GameObject:
   - component: {fileID: 137207670}
   - component: {fileID: 137207669}
   - component: {fileID: 137207668}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4533,7 +4533,7 @@ GameObject:
   m_Component:
   - component: {fileID: 142660997}
   - component: {fileID: 142660998}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4600,7 +4600,7 @@ GameObject:
   - component: {fileID: 145700289}
   - component: {fileID: 145700288}
   - component: {fileID: 145700287}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4712,7 +4712,7 @@ GameObject:
   - component: {fileID: 150474628}
   - component: {fileID: 150474627}
   - component: {fileID: 150474626}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4824,7 +4824,7 @@ GameObject:
   - component: {fileID: 152094883}
   - component: {fileID: 152094882}
   - component: {fileID: 152094881}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4936,7 +4936,7 @@ GameObject:
   - component: {fileID: 153243064}
   - component: {fileID: 153243063}
   - component: {fileID: 153243062}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5048,7 +5048,7 @@ GameObject:
   - component: {fileID: 157830933}
   - component: {fileID: 157830932}
   - component: {fileID: 157830931}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5158,7 +5158,7 @@ GameObject:
   m_Component:
   - component: {fileID: 159040708}
   - component: {fileID: 159040709}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5223,7 +5223,7 @@ GameObject:
   m_Component:
   - component: {fileID: 159638812}
   - component: {fileID: 159638813}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5290,7 +5290,7 @@ GameObject:
   - component: {fileID: 159895969}
   - component: {fileID: 159895968}
   - component: {fileID: 159895967}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5402,13 +5402,13 @@ GameObject:
   - component: {fileID: 161781891}
   - component: {fileID: 161781890}
   - component: {fileID: 161781889}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &161781888
 Transform:
   m_ObjectHideFlags: 0
@@ -5514,7 +5514,7 @@ GameObject:
   - component: {fileID: 161932615}
   - component: {fileID: 161932614}
   - component: {fileID: 161932613}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5626,7 +5626,7 @@ GameObject:
   - component: {fileID: 163037992}
   - component: {fileID: 163037991}
   - component: {fileID: 163037990}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5738,7 +5738,7 @@ GameObject:
   - component: {fileID: 163950495}
   - component: {fileID: 163950494}
   - component: {fileID: 163950493}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5850,7 +5850,7 @@ GameObject:
   - component: {fileID: 164045732}
   - component: {fileID: 164045731}
   - component: {fileID: 164045730}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5962,7 +5962,7 @@ GameObject:
   - component: {fileID: 167529524}
   - component: {fileID: 167529523}
   - component: {fileID: 167529522}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6074,7 +6074,7 @@ GameObject:
   - component: {fileID: 169548098}
   - component: {fileID: 169548097}
   - component: {fileID: 169548096}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6186,7 +6186,7 @@ GameObject:
   - component: {fileID: 170461880}
   - component: {fileID: 170461879}
   - component: {fileID: 170461878}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6298,7 +6298,7 @@ GameObject:
   - component: {fileID: 171284001}
   - component: {fileID: 171284000}
   - component: {fileID: 171283999}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6410,7 +6410,7 @@ GameObject:
   - component: {fileID: 171999988}
   - component: {fileID: 171999987}
   - component: {fileID: 171999986}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6522,7 +6522,7 @@ GameObject:
   - component: {fileID: 177793612}
   - component: {fileID: 177793611}
   - component: {fileID: 177793610}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6698,7 +6698,7 @@ GameObject:
   - component: {fileID: 179596648}
   - component: {fileID: 179596647}
   - component: {fileID: 179596646}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6810,7 +6810,7 @@ GameObject:
   - component: {fileID: 181986245}
   - component: {fileID: 181986244}
   - component: {fileID: 181986243}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6922,7 +6922,7 @@ GameObject:
   - component: {fileID: 189574389}
   - component: {fileID: 189574388}
   - component: {fileID: 189574387}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7034,7 +7034,7 @@ GameObject:
   - component: {fileID: 189984637}
   - component: {fileID: 189984636}
   - component: {fileID: 189984635}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7146,7 +7146,7 @@ GameObject:
   - component: {fileID: 194123821}
   - component: {fileID: 194123820}
   - component: {fileID: 194123819}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7258,7 +7258,7 @@ GameObject:
   - component: {fileID: 196371835}
   - component: {fileID: 196371834}
   - component: {fileID: 196371833}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7370,7 +7370,7 @@ GameObject:
   - component: {fileID: 196559161}
   - component: {fileID: 196559160}
   - component: {fileID: 196559159}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7482,7 +7482,7 @@ GameObject:
   - component: {fileID: 198007237}
   - component: {fileID: 198007236}
   - component: {fileID: 198007235}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7594,7 +7594,7 @@ GameObject:
   - component: {fileID: 199041135}
   - component: {fileID: 199041134}
   - component: {fileID: 199041133}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7707,7 +7707,7 @@ GameObject:
   - component: {fileID: 199649637}
   - component: {fileID: 199649636}
   - component: {fileID: 199649640}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7826,6 +7826,7 @@ MonoBehaviour:
   kareBoyutu: 1
   guncelX: 2
   guncelZ: 3
+  hareketHizi: 5
 --- !u!1 &211576102
 GameObject:
   m_ObjectHideFlags: 0
@@ -7838,7 +7839,7 @@ GameObject:
   - component: {fileID: 211576106}
   - component: {fileID: 211576105}
   - component: {fileID: 211576104}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7950,13 +7951,13 @@ GameObject:
   - component: {fileID: 213002772}
   - component: {fileID: 213002771}
   - component: {fileID: 213002770}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &213002769
 Transform:
   m_ObjectHideFlags: 0
@@ -8199,7 +8200,7 @@ GameObject:
   - component: {fileID: 223637872}
   - component: {fileID: 223637871}
   - component: {fileID: 223637870}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8311,7 +8312,7 @@ GameObject:
   - component: {fileID: 225365918}
   - component: {fileID: 225365917}
   - component: {fileID: 225365916}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8423,7 +8424,7 @@ GameObject:
   - component: {fileID: 226407393}
   - component: {fileID: 226407392}
   - component: {fileID: 226407391}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8535,7 +8536,7 @@ GameObject:
   - component: {fileID: 227776163}
   - component: {fileID: 227776162}
   - component: {fileID: 227776161}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8647,7 +8648,7 @@ GameObject:
   - component: {fileID: 232647089}
   - component: {fileID: 232647088}
   - component: {fileID: 232647087}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8757,7 +8758,7 @@ GameObject:
   m_Component:
   - component: {fileID: 233815397}
   - component: {fileID: 233815398}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8824,7 +8825,7 @@ GameObject:
   - component: {fileID: 234990327}
   - component: {fileID: 234990326}
   - component: {fileID: 234990325}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8936,7 +8937,7 @@ GameObject:
   - component: {fileID: 237601046}
   - component: {fileID: 237601045}
   - component: {fileID: 237601044}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9048,7 +9049,7 @@ GameObject:
   - component: {fileID: 238665534}
   - component: {fileID: 238665533}
   - component: {fileID: 238665532}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9158,7 +9159,7 @@ GameObject:
   m_Component:
   - component: {fileID: 239226564}
   - component: {fileID: 239226565}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9202,7 +9203,7 @@ MonoBehaviour:
   kuzeyDuvar: 0
   guneyDuvar: 0
   doguDuvar: 0
-  batiDuvar: 0
+  batiDuvar: 1
   floorVisual: {fileID: 804280122}
   blockVisual: {fileID: 1602844282}
   wallNorth: {fileID: 1136018943}
@@ -9225,7 +9226,7 @@ GameObject:
   - component: {fileID: 244977539}
   - component: {fileID: 244977538}
   - component: {fileID: 244977537}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9337,7 +9338,7 @@ GameObject:
   - component: {fileID: 246599673}
   - component: {fileID: 246599672}
   - component: {fileID: 246599671}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9447,7 +9448,7 @@ GameObject:
   m_Component:
   - component: {fileID: 251567506}
   - component: {fileID: 251567507}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9514,7 +9515,7 @@ GameObject:
   - component: {fileID: 258278558}
   - component: {fileID: 258278557}
   - component: {fileID: 258278556}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9626,7 +9627,7 @@ GameObject:
   - component: {fileID: 259491039}
   - component: {fileID: 259491038}
   - component: {fileID: 259491037}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9736,7 +9737,7 @@ GameObject:
   m_Component:
   - component: {fileID: 260662731}
   - component: {fileID: 260662732}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9803,7 +9804,7 @@ GameObject:
   - component: {fileID: 261191218}
   - component: {fileID: 261191217}
   - component: {fileID: 261191216}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9915,7 +9916,7 @@ GameObject:
   - component: {fileID: 262277230}
   - component: {fileID: 262277229}
   - component: {fileID: 262277228}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10027,7 +10028,7 @@ GameObject:
   - component: {fileID: 268110997}
   - component: {fileID: 268110996}
   - component: {fileID: 268110995}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10139,7 +10140,7 @@ GameObject:
   - component: {fileID: 268987283}
   - component: {fileID: 268987282}
   - component: {fileID: 268987281}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10251,7 +10252,7 @@ GameObject:
   - component: {fileID: 271160970}
   - component: {fileID: 271160969}
   - component: {fileID: 271160968}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10363,7 +10364,7 @@ GameObject:
   - component: {fileID: 271534293}
   - component: {fileID: 271534292}
   - component: {fileID: 271534291}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10475,7 +10476,7 @@ GameObject:
   - component: {fileID: 272602414}
   - component: {fileID: 272602413}
   - component: {fileID: 272602412}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10587,7 +10588,7 @@ GameObject:
   - component: {fileID: 276668837}
   - component: {fileID: 276668836}
   - component: {fileID: 276668835}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10699,7 +10700,7 @@ GameObject:
   - component: {fileID: 282767930}
   - component: {fileID: 282767929}
   - component: {fileID: 282767928}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10809,7 +10810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 283943199}
   - component: {fileID: 283943200}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10876,7 +10877,7 @@ GameObject:
   - component: {fileID: 284390713}
   - component: {fileID: 284390712}
   - component: {fileID: 284390711}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10988,7 +10989,7 @@ GameObject:
   - component: {fileID: 287623092}
   - component: {fileID: 287623091}
   - component: {fileID: 287623090}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11100,7 +11101,7 @@ GameObject:
   - component: {fileID: 288890251}
   - component: {fileID: 288890250}
   - component: {fileID: 288890249}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11212,7 +11213,7 @@ GameObject:
   - component: {fileID: 293865002}
   - component: {fileID: 293865001}
   - component: {fileID: 293865000}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11322,7 +11323,7 @@ GameObject:
   m_Component:
   - component: {fileID: 295397938}
   - component: {fileID: 295397939}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11491,7 +11492,7 @@ GameObject:
   - component: {fileID: 297577015}
   - component: {fileID: 297577014}
   - component: {fileID: 297577013}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11603,7 +11604,7 @@ GameObject:
   - component: {fileID: 297955575}
   - component: {fileID: 297955574}
   - component: {fileID: 297955573}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11716,7 +11717,7 @@ GameObject:
   - component: {fileID: 298688818}
   - component: {fileID: 298688817}
   - component: {fileID: 298688821}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11833,8 +11834,9 @@ MonoBehaviour:
   maxSutunX: 10
   maxSatirZ: 10
   kareBoyutu: 1
-  guncelX: 0
-  guncelZ: 0
+  guncelX: 4
+  guncelZ: 4
+  hareketHizi: 5
 --- !u!1 &300610533
 GameObject:
   m_ObjectHideFlags: 0
@@ -11847,7 +11849,7 @@ GameObject:
   - component: {fileID: 300610537}
   - component: {fileID: 300610536}
   - component: {fileID: 300610535}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11957,7 +11959,7 @@ GameObject:
   m_Component:
   - component: {fileID: 302683762}
   - component: {fileID: 302683763}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12024,7 +12026,7 @@ GameObject:
   - component: {fileID: 303512481}
   - component: {fileID: 303512480}
   - component: {fileID: 303512479}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12134,7 +12136,7 @@ GameObject:
   m_Component:
   - component: {fileID: 306954704}
   - component: {fileID: 306954705}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12201,7 +12203,7 @@ GameObject:
   - component: {fileID: 313695759}
   - component: {fileID: 313695758}
   - component: {fileID: 313695757}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12313,7 +12315,7 @@ GameObject:
   - component: {fileID: 314512261}
   - component: {fileID: 314512260}
   - component: {fileID: 314512259}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12425,7 +12427,7 @@ GameObject:
   - component: {fileID: 314515311}
   - component: {fileID: 314515310}
   - component: {fileID: 314515309}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12537,7 +12539,7 @@ GameObject:
   - component: {fileID: 317829536}
   - component: {fileID: 317829535}
   - component: {fileID: 317829534}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12649,7 +12651,7 @@ GameObject:
   - component: {fileID: 322323416}
   - component: {fileID: 322323415}
   - component: {fileID: 322323414}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12761,7 +12763,7 @@ GameObject:
   - component: {fileID: 325547094}
   - component: {fileID: 325547093}
   - component: {fileID: 325547092}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12873,7 +12875,7 @@ GameObject:
   - component: {fileID: 326479100}
   - component: {fileID: 326479099}
   - component: {fileID: 326479098}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12985,7 +12987,7 @@ GameObject:
   - component: {fileID: 326979996}
   - component: {fileID: 326979995}
   - component: {fileID: 326979994}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13234,7 +13236,7 @@ GameObject:
   - component: {fileID: 332390540}
   - component: {fileID: 332390539}
   - component: {fileID: 332390538}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13346,7 +13348,7 @@ GameObject:
   - component: {fileID: 332801056}
   - component: {fileID: 332801055}
   - component: {fileID: 332801054}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13560,7 +13562,7 @@ GameObject:
   - component: {fileID: 335617035}
   - component: {fileID: 335617034}
   - component: {fileID: 335617033}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13672,7 +13674,7 @@ GameObject:
   - component: {fileID: 337873889}
   - component: {fileID: 337873888}
   - component: {fileID: 337873887}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13784,7 +13786,7 @@ GameObject:
   - component: {fileID: 338218835}
   - component: {fileID: 338218834}
   - component: {fileID: 338218833}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13896,7 +13898,7 @@ GameObject:
   - component: {fileID: 343047771}
   - component: {fileID: 343047770}
   - component: {fileID: 343047769}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14008,7 +14010,7 @@ GameObject:
   - component: {fileID: 344272987}
   - component: {fileID: 344272986}
   - component: {fileID: 344272985}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14120,7 +14122,7 @@ GameObject:
   - component: {fileID: 347762997}
   - component: {fileID: 347762996}
   - component: {fileID: 347762995}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14232,7 +14234,7 @@ GameObject:
   - component: {fileID: 349420822}
   - component: {fileID: 349420821}
   - component: {fileID: 349420820}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14344,7 +14346,7 @@ GameObject:
   - component: {fileID: 354034618}
   - component: {fileID: 354034617}
   - component: {fileID: 354034616}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14456,7 +14458,7 @@ GameObject:
   - component: {fileID: 358445024}
   - component: {fileID: 358445023}
   - component: {fileID: 358445022}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14568,7 +14570,7 @@ GameObject:
   - component: {fileID: 361832685}
   - component: {fileID: 361832684}
   - component: {fileID: 361832683}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14680,7 +14682,7 @@ GameObject:
   - component: {fileID: 365702495}
   - component: {fileID: 365702494}
   - component: {fileID: 365702493}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14790,7 +14792,7 @@ GameObject:
   m_Component:
   - component: {fileID: 370143184}
   - component: {fileID: 370143185}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14857,7 +14859,7 @@ GameObject:
   - component: {fileID: 373190017}
   - component: {fileID: 373190016}
   - component: {fileID: 373190015}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14969,7 +14971,7 @@ GameObject:
   - component: {fileID: 378960500}
   - component: {fileID: 378960499}
   - component: {fileID: 378960498}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15081,7 +15083,7 @@ GameObject:
   - component: {fileID: 381740454}
   - component: {fileID: 381740453}
   - component: {fileID: 381740452}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15193,7 +15195,7 @@ GameObject:
   - component: {fileID: 394111475}
   - component: {fileID: 394111474}
   - component: {fileID: 394111473}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15305,7 +15307,7 @@ GameObject:
   - component: {fileID: 397980280}
   - component: {fileID: 397980279}
   - component: {fileID: 397980278}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15417,7 +15419,7 @@ GameObject:
   - component: {fileID: 400019729}
   - component: {fileID: 400019728}
   - component: {fileID: 400019727}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15529,7 +15531,7 @@ GameObject:
   - component: {fileID: 403339793}
   - component: {fileID: 403339792}
   - component: {fileID: 403339791}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15639,7 +15641,7 @@ GameObject:
   m_Component:
   - component: {fileID: 408280232}
   - component: {fileID: 408280233}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15833,7 +15835,7 @@ GameObject:
   - component: {fileID: 413357760}
   - component: {fileID: 413357759}
   - component: {fileID: 413357758}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15945,7 +15947,7 @@ GameObject:
   - component: {fileID: 417695030}
   - component: {fileID: 417695029}
   - component: {fileID: 417695028}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16057,7 +16059,7 @@ GameObject:
   - component: {fileID: 418176994}
   - component: {fileID: 418176993}
   - component: {fileID: 418176992}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16169,7 +16171,7 @@ GameObject:
   - component: {fileID: 419974973}
   - component: {fileID: 419974972}
   - component: {fileID: 419974971}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16281,7 +16283,7 @@ GameObject:
   - component: {fileID: 423725807}
   - component: {fileID: 423725806}
   - component: {fileID: 423725805}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16393,7 +16395,7 @@ GameObject:
   - component: {fileID: 434393042}
   - component: {fileID: 434393041}
   - component: {fileID: 434393040}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16505,13 +16507,13 @@ GameObject:
   - component: {fileID: 434442861}
   - component: {fileID: 434442860}
   - component: {fileID: 434442859}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &434442858
 Transform:
   m_ObjectHideFlags: 0
@@ -16617,7 +16619,7 @@ GameObject:
   - component: {fileID: 436360713}
   - component: {fileID: 436360712}
   - component: {fileID: 436360711}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16729,7 +16731,7 @@ GameObject:
   - component: {fileID: 437023837}
   - component: {fileID: 437023836}
   - component: {fileID: 437023835}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16841,7 +16843,7 @@ GameObject:
   - component: {fileID: 439422448}
   - component: {fileID: 439422447}
   - component: {fileID: 439422446}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16953,13 +16955,13 @@ GameObject:
   - component: {fileID: 446742639}
   - component: {fileID: 446742638}
   - component: {fileID: 446742637}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &446742636
 Transform:
   m_ObjectHideFlags: 0
@@ -17065,7 +17067,7 @@ GameObject:
   - component: {fileID: 447373977}
   - component: {fileID: 447373976}
   - component: {fileID: 447373975}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17175,7 +17177,7 @@ GameObject:
   m_Component:
   - component: {fileID: 447905022}
   - component: {fileID: 447905023}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17242,7 +17244,7 @@ GameObject:
   - component: {fileID: 450246775}
   - component: {fileID: 450246774}
   - component: {fileID: 450246773}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17352,7 +17354,7 @@ GameObject:
   m_Component:
   - component: {fileID: 452548897}
   - component: {fileID: 452548898}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17419,7 +17421,7 @@ GameObject:
   - component: {fileID: 453457452}
   - component: {fileID: 453457451}
   - component: {fileID: 453457450}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17529,7 +17531,7 @@ GameObject:
   m_Component:
   - component: {fileID: 465499008}
   - component: {fileID: 465499009}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17596,7 +17598,7 @@ GameObject:
   - component: {fileID: 475812638}
   - component: {fileID: 475812637}
   - component: {fileID: 475812636}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17708,7 +17710,7 @@ GameObject:
   - component: {fileID: 480490673}
   - component: {fileID: 480490672}
   - component: {fileID: 480490671}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17820,7 +17822,7 @@ GameObject:
   - component: {fileID: 481094993}
   - component: {fileID: 481094992}
   - component: {fileID: 481094991}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17932,7 +17934,7 @@ GameObject:
   - component: {fileID: 482285039}
   - component: {fileID: 482285038}
   - component: {fileID: 482285037}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18044,7 +18046,7 @@ GameObject:
   - component: {fileID: 484559120}
   - component: {fileID: 484559119}
   - component: {fileID: 484559118}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18295,7 +18297,7 @@ GameObject:
   - component: {fileID: 487770006}
   - component: {fileID: 487770005}
   - component: {fileID: 487770004}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18407,7 +18409,7 @@ GameObject:
   - component: {fileID: 493069431}
   - component: {fileID: 493069430}
   - component: {fileID: 493069429}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18519,7 +18521,7 @@ GameObject:
   - component: {fileID: 497650820}
   - component: {fileID: 497650819}
   - component: {fileID: 497650818}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18631,7 +18633,7 @@ GameObject:
   - component: {fileID: 506271010}
   - component: {fileID: 506271009}
   - component: {fileID: 506271008}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18743,7 +18745,7 @@ GameObject:
   - component: {fileID: 506282167}
   - component: {fileID: 506282166}
   - component: {fileID: 506282165}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18855,7 +18857,7 @@ GameObject:
   - component: {fileID: 510594869}
   - component: {fileID: 510594868}
   - component: {fileID: 510594867}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18967,7 +18969,7 @@ GameObject:
   - component: {fileID: 511952998}
   - component: {fileID: 511952997}
   - component: {fileID: 511952996}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19079,7 +19081,7 @@ GameObject:
   - component: {fileID: 512594857}
   - component: {fileID: 512594856}
   - component: {fileID: 512594855}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19189,7 +19191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 515296087}
   - component: {fileID: 515296088}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19256,7 +19258,7 @@ GameObject:
   - component: {fileID: 528036714}
   - component: {fileID: 528036713}
   - component: {fileID: 528036712}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19368,7 +19370,7 @@ GameObject:
   - component: {fileID: 529023592}
   - component: {fileID: 529023591}
   - component: {fileID: 529023590}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19480,7 +19482,7 @@ GameObject:
   - component: {fileID: 529608524}
   - component: {fileID: 529608523}
   - component: {fileID: 529608522}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19592,7 +19594,7 @@ GameObject:
   - component: {fileID: 532748353}
   - component: {fileID: 532748352}
   - component: {fileID: 532748351}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19704,7 +19706,7 @@ GameObject:
   - component: {fileID: 535098246}
   - component: {fileID: 535098245}
   - component: {fileID: 535098244}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19816,7 +19818,7 @@ GameObject:
   - component: {fileID: 540572630}
   - component: {fileID: 540572629}
   - component: {fileID: 540572628}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19928,7 +19930,7 @@ GameObject:
   - component: {fileID: 540980547}
   - component: {fileID: 540980546}
   - component: {fileID: 540980545}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20177,7 +20179,7 @@ GameObject:
   - component: {fileID: 543458845}
   - component: {fileID: 543458844}
   - component: {fileID: 543458843}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20289,7 +20291,7 @@ GameObject:
   - component: {fileID: 549505490}
   - component: {fileID: 549505489}
   - component: {fileID: 549505488}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20401,7 +20403,7 @@ GameObject:
   - component: {fileID: 553266213}
   - component: {fileID: 553266212}
   - component: {fileID: 553266211}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20513,7 +20515,7 @@ GameObject:
   - component: {fileID: 554900022}
   - component: {fileID: 554900021}
   - component: {fileID: 554900020}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20625,7 +20627,7 @@ GameObject:
   - component: {fileID: 557980097}
   - component: {fileID: 557980096}
   - component: {fileID: 557980095}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20737,7 +20739,7 @@ GameObject:
   - component: {fileID: 562600508}
   - component: {fileID: 562600507}
   - component: {fileID: 562600506}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20849,7 +20851,7 @@ GameObject:
   - component: {fileID: 563333726}
   - component: {fileID: 563333725}
   - component: {fileID: 563333724}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20961,7 +20963,7 @@ GameObject:
   - component: {fileID: 563876901}
   - component: {fileID: 563876900}
   - component: {fileID: 563876899}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21073,7 +21075,7 @@ GameObject:
   - component: {fileID: 566868225}
   - component: {fileID: 566868224}
   - component: {fileID: 566868223}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21185,7 +21187,7 @@ GameObject:
   - component: {fileID: 570362420}
   - component: {fileID: 570362419}
   - component: {fileID: 570362418}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21297,7 +21299,7 @@ GameObject:
   - component: {fileID: 572636754}
   - component: {fileID: 572636753}
   - component: {fileID: 572636752}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21409,7 +21411,7 @@ GameObject:
   - component: {fileID: 573017718}
   - component: {fileID: 573017717}
   - component: {fileID: 573017716}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21521,7 +21523,7 @@ GameObject:
   - component: {fileID: 576351509}
   - component: {fileID: 576351508}
   - component: {fileID: 576351507}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21631,7 +21633,7 @@ GameObject:
   m_Component:
   - component: {fileID: 577157986}
   - component: {fileID: 577157987}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21698,7 +21700,7 @@ GameObject:
   - component: {fileID: 578498308}
   - component: {fileID: 578498307}
   - component: {fileID: 578498306}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21808,7 +21810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 579167604}
   - component: {fileID: 579167605}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21875,7 +21877,7 @@ GameObject:
   - component: {fileID: 582568772}
   - component: {fileID: 582568771}
   - component: {fileID: 582568770}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21987,7 +21989,7 @@ GameObject:
   - component: {fileID: 582902740}
   - component: {fileID: 582902739}
   - component: {fileID: 582902738}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22099,7 +22101,7 @@ GameObject:
   - component: {fileID: 587763768}
   - component: {fileID: 587763767}
   - component: {fileID: 587763766}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22209,7 +22211,7 @@ GameObject:
   m_Component:
   - component: {fileID: 601829248}
   - component: {fileID: 601829249}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22276,7 +22278,7 @@ GameObject:
   - component: {fileID: 604961713}
   - component: {fileID: 604961712}
   - component: {fileID: 604961711}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22388,7 +22390,7 @@ GameObject:
   - component: {fileID: 610067670}
   - component: {fileID: 610067669}
   - component: {fileID: 610067668}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22498,7 +22500,7 @@ GameObject:
   m_Component:
   - component: {fileID: 610229758}
   - component: {fileID: 610229759}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22565,7 +22567,7 @@ GameObject:
   - component: {fileID: 612303914}
   - component: {fileID: 612303913}
   - component: {fileID: 612303912}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22677,7 +22679,7 @@ GameObject:
   - component: {fileID: 612732891}
   - component: {fileID: 612732890}
   - component: {fileID: 612732889}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22789,7 +22791,7 @@ GameObject:
   - component: {fileID: 613805511}
   - component: {fileID: 613805510}
   - component: {fileID: 613805509}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22901,7 +22903,7 @@ GameObject:
   - component: {fileID: 614129699}
   - component: {fileID: 614129698}
   - component: {fileID: 614129697}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23013,7 +23015,7 @@ GameObject:
   - component: {fileID: 620399593}
   - component: {fileID: 620399592}
   - component: {fileID: 620399591}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23125,7 +23127,7 @@ GameObject:
   - component: {fileID: 626735287}
   - component: {fileID: 626735286}
   - component: {fileID: 626735285}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23237,7 +23239,7 @@ GameObject:
   - component: {fileID: 629114120}
   - component: {fileID: 629114119}
   - component: {fileID: 629114118}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23486,7 +23488,7 @@ GameObject:
   - component: {fileID: 637625569}
   - component: {fileID: 637625568}
   - component: {fileID: 637625567}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23598,7 +23600,7 @@ GameObject:
   - component: {fileID: 640374235}
   - component: {fileID: 640374234}
   - component: {fileID: 640374233}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23710,7 +23712,7 @@ GameObject:
   - component: {fileID: 640394503}
   - component: {fileID: 640394502}
   - component: {fileID: 640394501}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23822,7 +23824,7 @@ GameObject:
   - component: {fileID: 647960425}
   - component: {fileID: 647960424}
   - component: {fileID: 647960423}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23934,7 +23936,7 @@ GameObject:
   - component: {fileID: 648882077}
   - component: {fileID: 648882076}
   - component: {fileID: 648882075}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24046,7 +24048,7 @@ GameObject:
   - component: {fileID: 650181432}
   - component: {fileID: 650181431}
   - component: {fileID: 650181430}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24158,7 +24160,7 @@ GameObject:
   - component: {fileID: 651851963}
   - component: {fileID: 651851962}
   - component: {fileID: 651851961}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24268,7 +24270,7 @@ GameObject:
   m_Component:
   - component: {fileID: 652498748}
   - component: {fileID: 652498749}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24335,7 +24337,7 @@ GameObject:
   - component: {fileID: 655467787}
   - component: {fileID: 655467786}
   - component: {fileID: 655467785}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24447,7 +24449,7 @@ GameObject:
   - component: {fileID: 657776155}
   - component: {fileID: 657776154}
   - component: {fileID: 657776153}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24557,7 +24559,7 @@ GameObject:
   m_Component:
   - component: {fileID: 658817605}
   - component: {fileID: 658817606}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24624,7 +24626,7 @@ GameObject:
   - component: {fileID: 661352172}
   - component: {fileID: 661352171}
   - component: {fileID: 661352170}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24736,7 +24738,7 @@ GameObject:
   - component: {fileID: 662304461}
   - component: {fileID: 662304460}
   - component: {fileID: 662304459}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24848,7 +24850,7 @@ GameObject:
   - component: {fileID: 663860016}
   - component: {fileID: 663860015}
   - component: {fileID: 663860014}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24960,7 +24962,7 @@ GameObject:
   - component: {fileID: 670371505}
   - component: {fileID: 670371504}
   - component: {fileID: 670371503}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25072,7 +25074,7 @@ GameObject:
   - component: {fileID: 671954842}
   - component: {fileID: 671954841}
   - component: {fileID: 671954840}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25182,7 +25184,7 @@ GameObject:
   m_Component:
   - component: {fileID: 675452031}
   - component: {fileID: 675452032}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25249,7 +25251,7 @@ GameObject:
   - component: {fileID: 675549826}
   - component: {fileID: 675549825}
   - component: {fileID: 675549824}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25361,7 +25363,7 @@ GameObject:
   - component: {fileID: 680519756}
   - component: {fileID: 680519755}
   - component: {fileID: 680519754}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25471,7 +25473,7 @@ GameObject:
   m_Component:
   - component: {fileID: 680875557}
   - component: {fileID: 680875558}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25538,7 +25540,7 @@ GameObject:
   - component: {fileID: 681563015}
   - component: {fileID: 681563014}
   - component: {fileID: 681563013}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25648,7 +25650,7 @@ GameObject:
   m_Component:
   - component: {fileID: 682727145}
   - component: {fileID: 682727146}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25715,7 +25717,7 @@ GameObject:
   - component: {fileID: 693590165}
   - component: {fileID: 693590164}
   - component: {fileID: 693590163}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25827,7 +25829,7 @@ GameObject:
   - component: {fileID: 696698041}
   - component: {fileID: 696698040}
   - component: {fileID: 696698039}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25939,7 +25941,7 @@ GameObject:
   - component: {fileID: 702015115}
   - component: {fileID: 702015114}
   - component: {fileID: 702015113}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26051,13 +26053,13 @@ GameObject:
   - component: {fileID: 702054054}
   - component: {fileID: 702054053}
   - component: {fileID: 702054052}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &702054051
 Transform:
   m_ObjectHideFlags: 0
@@ -26163,7 +26165,7 @@ GameObject:
   - component: {fileID: 704270081}
   - component: {fileID: 704270080}
   - component: {fileID: 704270079}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26275,7 +26277,7 @@ GameObject:
   - component: {fileID: 706337145}
   - component: {fileID: 706337144}
   - component: {fileID: 706337143}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26387,7 +26389,7 @@ GameObject:
   - component: {fileID: 708042641}
   - component: {fileID: 708042640}
   - component: {fileID: 708042639}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26499,7 +26501,7 @@ GameObject:
   - component: {fileID: 714233188}
   - component: {fileID: 714233187}
   - component: {fileID: 714233186}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26609,7 +26611,7 @@ GameObject:
   m_Component:
   - component: {fileID: 716890307}
   - component: {fileID: 716890308}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26650,9 +26652,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
   kareTipi: 0
-  kuzeyDuvar: 0
+  kuzeyDuvar: 1
   guneyDuvar: 0
-  doguDuvar: 0
+  doguDuvar: 1
   batiDuvar: 0
   floorVisual: {fileID: 1180219044}
   blockVisual: {fileID: 1796390105}
@@ -26676,7 +26678,7 @@ GameObject:
   - component: {fileID: 717396476}
   - component: {fileID: 717396475}
   - component: {fileID: 717396474}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26788,7 +26790,7 @@ GameObject:
   - component: {fileID: 725353053}
   - component: {fileID: 725353052}
   - component: {fileID: 725353051}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26900,7 +26902,7 @@ GameObject:
   - component: {fileID: 726038494}
   - component: {fileID: 726038493}
   - component: {fileID: 726038492}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27012,7 +27014,7 @@ GameObject:
   - component: {fileID: 735364285}
   - component: {fileID: 735364284}
   - component: {fileID: 735364283}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27156,9 +27158,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beae831721ab635419af55b63d67abba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  planlamaSuresi: 5
-  player1: {fileID: 0}
-  player2: {fileID: 0}
+  planlamaSuresi: 20
+  player1: {fileID: 298688821}
+  player2: {fileID: 199649640}
   kalanSure: 0
   mevcutDurum: 0
 --- !u!1 &746933911
@@ -27173,7 +27175,7 @@ GameObject:
   - component: {fileID: 746933915}
   - component: {fileID: 746933914}
   - component: {fileID: 746933913}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27273,6 +27275,62 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 746933911}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &747635574
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 747635576}
+  - component: {fileID: 747635575}
+  m_Layer: 0
+  m_Name: MouseManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &747635575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747635574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 490a942c6ab6f94418837061c94c356f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseController
+  gridLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  piyonLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  kareBoyutu: 1
+  ghostPrefab: {fileID: 3265767421437962225, guid: ab7b4b9c7d855154196bdad6edd3433f, type: 3}
+  seciliPiyon: {fileID: 298688821}
+  sanalX: 0
+  sanalZ: 0
+  eylemKuyrugu: []
+--- !u!4 &747635576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747635574}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.21252, y: 0.42577, z: 3.02683}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &757165074
 GameObject:
   m_ObjectHideFlags: 0
@@ -27285,7 +27343,7 @@ GameObject:
   - component: {fileID: 757165078}
   - component: {fileID: 757165077}
   - component: {fileID: 757165076}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27397,7 +27455,7 @@ GameObject:
   - component: {fileID: 761810916}
   - component: {fileID: 761810915}
   - component: {fileID: 761810914}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27509,7 +27567,7 @@ GameObject:
   - component: {fileID: 762701454}
   - component: {fileID: 762701453}
   - component: {fileID: 762701452}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27619,7 +27677,7 @@ GameObject:
   m_Component:
   - component: {fileID: 766940645}
   - component: {fileID: 766940646}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27662,8 +27720,8 @@ MonoBehaviour:
   kareTipi: 0
   kuzeyDuvar: 0
   guneyDuvar: 0
-  doguDuvar: 0
-  batiDuvar: 0
+  doguDuvar: 1
+  batiDuvar: 1
   floorVisual: {fileID: 493069427}
   blockVisual: {fileID: 1955481959}
   wallNorth: {fileID: 244977535}
@@ -27686,7 +27744,7 @@ GameObject:
   - component: {fileID: 769475245}
   - component: {fileID: 769475244}
   - component: {fileID: 769475243}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27796,7 +27854,7 @@ GameObject:
   m_Component:
   - component: {fileID: 772675364}
   - component: {fileID: 772675365}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27863,7 +27921,7 @@ GameObject:
   - component: {fileID: 772901346}
   - component: {fileID: 772901345}
   - component: {fileID: 772901344}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27975,7 +28033,7 @@ GameObject:
   - component: {fileID: 774185238}
   - component: {fileID: 774185237}
   - component: {fileID: 774185236}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28131,7 +28189,7 @@ GameObject:
   m_Component:
   - component: {fileID: 775732772}
   - component: {fileID: 775732773}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28196,7 +28254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 778212831}
   - component: {fileID: 778212832}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28263,7 +28321,7 @@ GameObject:
   - component: {fileID: 779225439}
   - component: {fileID: 779225438}
   - component: {fileID: 779225437}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28373,7 +28431,7 @@ GameObject:
   m_Component:
   - component: {fileID: 779915689}
   - component: {fileID: 779915690}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28440,7 +28498,7 @@ GameObject:
   - component: {fileID: 779972386}
   - component: {fileID: 779972385}
   - component: {fileID: 779972384}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28552,7 +28610,7 @@ GameObject:
   - component: {fileID: 780343936}
   - component: {fileID: 780343935}
   - component: {fileID: 780343934}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28664,7 +28722,7 @@ GameObject:
   - component: {fileID: 783443546}
   - component: {fileID: 783443545}
   - component: {fileID: 783443544}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28776,7 +28834,7 @@ GameObject:
   - component: {fileID: 784894282}
   - component: {fileID: 784894281}
   - component: {fileID: 784894280}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28888,7 +28946,7 @@ GameObject:
   - component: {fileID: 785326413}
   - component: {fileID: 785326412}
   - component: {fileID: 785326411}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28998,7 +29056,7 @@ GameObject:
   m_Component:
   - component: {fileID: 785947885}
   - component: {fileID: 785947886}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29065,7 +29123,7 @@ GameObject:
   - component: {fileID: 790515369}
   - component: {fileID: 790515368}
   - component: {fileID: 790515367}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29177,7 +29235,7 @@ GameObject:
   - component: {fileID: 794302678}
   - component: {fileID: 794302677}
   - component: {fileID: 794302676}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29289,7 +29347,7 @@ GameObject:
   - component: {fileID: 800434645}
   - component: {fileID: 800434644}
   - component: {fileID: 800434643}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29401,7 +29459,7 @@ GameObject:
   - component: {fileID: 804280126}
   - component: {fileID: 804280125}
   - component: {fileID: 804280124}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29513,7 +29571,7 @@ GameObject:
   - component: {fileID: 805408088}
   - component: {fileID: 805408087}
   - component: {fileID: 805408086}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29625,7 +29683,7 @@ GameObject:
   - component: {fileID: 805746998}
   - component: {fileID: 805746997}
   - component: {fileID: 805746996}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29735,7 +29793,7 @@ GameObject:
   m_Component:
   - component: {fileID: 806921369}
   - component: {fileID: 806921370}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29802,7 +29860,7 @@ GameObject:
   - component: {fileID: 813949281}
   - component: {fileID: 813949280}
   - component: {fileID: 813949279}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29914,7 +29972,7 @@ GameObject:
   - component: {fileID: 816357034}
   - component: {fileID: 816357033}
   - component: {fileID: 816357032}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30026,7 +30084,7 @@ GameObject:
   - component: {fileID: 817949535}
   - component: {fileID: 817949534}
   - component: {fileID: 817949533}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30136,7 +30194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 821929591}
   - component: {fileID: 821929592}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30203,7 +30261,7 @@ GameObject:
   - component: {fileID: 823210500}
   - component: {fileID: 823210499}
   - component: {fileID: 823210498}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30315,7 +30373,7 @@ GameObject:
   - component: {fileID: 828960606}
   - component: {fileID: 828960605}
   - component: {fileID: 828960604}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30427,7 +30485,7 @@ GameObject:
   - component: {fileID: 831250220}
   - component: {fileID: 831250219}
   - component: {fileID: 831250218}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30586,7 +30644,7 @@ GameObject:
   m_Component:
   - component: {fileID: 836078261}
   - component: {fileID: 836078262}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30653,7 +30711,7 @@ GameObject:
   - component: {fileID: 836196712}
   - component: {fileID: 836196711}
   - component: {fileID: 836196710}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30765,7 +30823,7 @@ GameObject:
   - component: {fileID: 838710110}
   - component: {fileID: 838710109}
   - component: {fileID: 838710108}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30877,13 +30935,13 @@ GameObject:
   - component: {fileID: 842758118}
   - component: {fileID: 842758117}
   - component: {fileID: 842758116}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &842758115
 Transform:
   m_ObjectHideFlags: 0
@@ -30989,7 +31047,7 @@ GameObject:
   - component: {fileID: 848837767}
   - component: {fileID: 848837766}
   - component: {fileID: 848837765}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31101,7 +31159,7 @@ GameObject:
   - component: {fileID: 849531434}
   - component: {fileID: 849531433}
   - component: {fileID: 849531432}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31211,7 +31269,7 @@ GameObject:
   m_Component:
   - component: {fileID: 850525025}
   - component: {fileID: 850525026}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31278,7 +31336,7 @@ GameObject:
   - component: {fileID: 859185116}
   - component: {fileID: 859185115}
   - component: {fileID: 859185114}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31390,7 +31448,7 @@ GameObject:
   - component: {fileID: 860538382}
   - component: {fileID: 860538381}
   - component: {fileID: 860538380}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31502,7 +31560,7 @@ GameObject:
   - component: {fileID: 866820529}
   - component: {fileID: 866820528}
   - component: {fileID: 866820527}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31614,7 +31672,7 @@ GameObject:
   - component: {fileID: 874266351}
   - component: {fileID: 874266350}
   - component: {fileID: 874266349}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31726,7 +31784,7 @@ GameObject:
   - component: {fileID: 887232737}
   - component: {fileID: 887232736}
   - component: {fileID: 887232735}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31836,7 +31894,7 @@ GameObject:
   m_Component:
   - component: {fileID: 892068853}
   - component: {fileID: 892068854}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31903,7 +31961,7 @@ GameObject:
   - component: {fileID: 893387422}
   - component: {fileID: 893387421}
   - component: {fileID: 893387420}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32015,7 +32073,7 @@ GameObject:
   - component: {fileID: 900017344}
   - component: {fileID: 900017343}
   - component: {fileID: 900017342}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32127,7 +32185,7 @@ GameObject:
   - component: {fileID: 902780320}
   - component: {fileID: 902780319}
   - component: {fileID: 902780318}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32239,7 +32297,7 @@ GameObject:
   - component: {fileID: 909163919}
   - component: {fileID: 909163918}
   - component: {fileID: 909163917}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32351,7 +32409,7 @@ GameObject:
   - component: {fileID: 910661648}
   - component: {fileID: 910661647}
   - component: {fileID: 910661646}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32463,7 +32521,7 @@ GameObject:
   - component: {fileID: 914415843}
   - component: {fileID: 914415842}
   - component: {fileID: 914415841}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32573,7 +32631,7 @@ GameObject:
   m_Component:
   - component: {fileID: 925910423}
   - component: {fileID: 925910424}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32742,7 +32800,7 @@ GameObject:
   - component: {fileID: 928903452}
   - component: {fileID: 928903451}
   - component: {fileID: 928903450}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32854,7 +32912,7 @@ GameObject:
   - component: {fileID: 928979035}
   - component: {fileID: 928979034}
   - component: {fileID: 928979033}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32966,7 +33024,7 @@ GameObject:
   - component: {fileID: 930423577}
   - component: {fileID: 930423576}
   - component: {fileID: 930423575}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33151,7 +33209,7 @@ GameObject:
   m_Component:
   - component: {fileID: 938550749}
   - component: {fileID: 938550750}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33218,7 +33276,7 @@ GameObject:
   - component: {fileID: 950037736}
   - component: {fileID: 950037735}
   - component: {fileID: 950037734}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33330,7 +33388,7 @@ GameObject:
   - component: {fileID: 954984903}
   - component: {fileID: 954984902}
   - component: {fileID: 954984901}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33442,7 +33500,7 @@ GameObject:
   - component: {fileID: 961832898}
   - component: {fileID: 961832897}
   - component: {fileID: 961832896}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33554,7 +33612,7 @@ GameObject:
   - component: {fileID: 963848969}
   - component: {fileID: 963848968}
   - component: {fileID: 963848967}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33666,7 +33724,7 @@ GameObject:
   - component: {fileID: 969649222}
   - component: {fileID: 969649221}
   - component: {fileID: 969649220}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33778,7 +33836,7 @@ GameObject:
   - component: {fileID: 969987168}
   - component: {fileID: 969987167}
   - component: {fileID: 969987166}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33890,7 +33948,7 @@ GameObject:
   - component: {fileID: 971682376}
   - component: {fileID: 971682375}
   - component: {fileID: 971682374}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34000,7 +34058,7 @@ GameObject:
   m_Component:
   - component: {fileID: 972721851}
   - component: {fileID: 972721852}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34065,7 +34123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 973063500}
   - component: {fileID: 973063501}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34132,7 +34190,7 @@ GameObject:
   - component: {fileID: 975139756}
   - component: {fileID: 975139755}
   - component: {fileID: 975139754}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34244,7 +34302,7 @@ GameObject:
   - component: {fileID: 977898912}
   - component: {fileID: 977898911}
   - component: {fileID: 977898910}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34356,7 +34414,7 @@ GameObject:
   - component: {fileID: 983329593}
   - component: {fileID: 983329592}
   - component: {fileID: 983329591}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34468,7 +34526,7 @@ GameObject:
   - component: {fileID: 983541793}
   - component: {fileID: 983541792}
   - component: {fileID: 983541791}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34580,7 +34638,7 @@ GameObject:
   - component: {fileID: 988987924}
   - component: {fileID: 988987923}
   - component: {fileID: 988987922}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34692,7 +34750,7 @@ GameObject:
   - component: {fileID: 990315517}
   - component: {fileID: 990315516}
   - component: {fileID: 990315515}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34804,7 +34862,7 @@ GameObject:
   - component: {fileID: 993384466}
   - component: {fileID: 993384465}
   - component: {fileID: 993384464}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34991,7 +35049,7 @@ GameObject:
   m_Component:
   - component: {fileID: 997228486}
   - component: {fileID: 997228487}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35058,7 +35116,7 @@ GameObject:
   - component: {fileID: 1000673015}
   - component: {fileID: 1000673014}
   - component: {fileID: 1000673013}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35170,7 +35228,7 @@ GameObject:
   - component: {fileID: 1001444975}
   - component: {fileID: 1001444974}
   - component: {fileID: 1001444973}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35282,7 +35340,7 @@ GameObject:
   - component: {fileID: 1006151457}
   - component: {fileID: 1006151456}
   - component: {fileID: 1006151455}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35394,7 +35452,7 @@ GameObject:
   - component: {fileID: 1006848985}
   - component: {fileID: 1006848984}
   - component: {fileID: 1006848983}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35506,7 +35564,7 @@ GameObject:
   - component: {fileID: 1013982151}
   - component: {fileID: 1013982150}
   - component: {fileID: 1013982149}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35618,7 +35676,7 @@ GameObject:
   - component: {fileID: 1014698410}
   - component: {fileID: 1014698409}
   - component: {fileID: 1014698408}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35730,7 +35788,7 @@ GameObject:
   - component: {fileID: 1016879512}
   - component: {fileID: 1016879511}
   - component: {fileID: 1016879510}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35842,7 +35900,7 @@ GameObject:
   - component: {fileID: 1018390589}
   - component: {fileID: 1018390588}
   - component: {fileID: 1018390587}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35954,7 +36012,7 @@ GameObject:
   - component: {fileID: 1020545124}
   - component: {fileID: 1020545123}
   - component: {fileID: 1020545122}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36066,7 +36124,7 @@ GameObject:
   - component: {fileID: 1022046157}
   - component: {fileID: 1022046156}
   - component: {fileID: 1022046155}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36178,7 +36236,7 @@ GameObject:
   - component: {fileID: 1027411102}
   - component: {fileID: 1027411101}
   - component: {fileID: 1027411100}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36290,7 +36348,7 @@ GameObject:
   - component: {fileID: 1028874903}
   - component: {fileID: 1028874902}
   - component: {fileID: 1028874901}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36402,7 +36460,7 @@ GameObject:
   - component: {fileID: 1036044694}
   - component: {fileID: 1036044693}
   - component: {fileID: 1036044692}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36512,7 +36570,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1040083572}
   - component: {fileID: 1040083573}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36577,7 +36635,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1040931000}
   - component: {fileID: 1040931001}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36644,7 +36702,7 @@ GameObject:
   - component: {fileID: 1041202259}
   - component: {fileID: 1041202258}
   - component: {fileID: 1041202257}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36756,7 +36814,7 @@ GameObject:
   - component: {fileID: 1046967686}
   - component: {fileID: 1046967685}
   - component: {fileID: 1046967684}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36868,7 +36926,7 @@ GameObject:
   - component: {fileID: 1049433431}
   - component: {fileID: 1049433430}
   - component: {fileID: 1049433429}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36978,7 +37036,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1052535694}
   - component: {fileID: 1052535695}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37045,7 +37103,7 @@ GameObject:
   - component: {fileID: 1054360332}
   - component: {fileID: 1054360331}
   - component: {fileID: 1054360330}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37157,7 +37215,7 @@ GameObject:
   - component: {fileID: 1063699438}
   - component: {fileID: 1063699437}
   - component: {fileID: 1063699436}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37269,7 +37327,7 @@ GameObject:
   - component: {fileID: 1064763290}
   - component: {fileID: 1064763289}
   - component: {fileID: 1064763288}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37381,7 +37439,7 @@ GameObject:
   - component: {fileID: 1064964000}
   - component: {fileID: 1064963999}
   - component: {fileID: 1064963998}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37493,7 +37551,7 @@ GameObject:
   - component: {fileID: 1065249078}
   - component: {fileID: 1065249077}
   - component: {fileID: 1065249076}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37603,7 +37661,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1069613855}
   - component: {fileID: 1069613856}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37670,7 +37728,7 @@ GameObject:
   - component: {fileID: 1071219941}
   - component: {fileID: 1071219940}
   - component: {fileID: 1071219939}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37782,7 +37840,7 @@ GameObject:
   - component: {fileID: 1091547343}
   - component: {fileID: 1091547342}
   - component: {fileID: 1091547341}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37894,7 +37952,7 @@ GameObject:
   - component: {fileID: 1091739157}
   - component: {fileID: 1091739156}
   - component: {fileID: 1091739155}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38006,7 +38064,7 @@ GameObject:
   - component: {fileID: 1092808765}
   - component: {fileID: 1092808764}
   - component: {fileID: 1092808763}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38118,7 +38176,7 @@ GameObject:
   - component: {fileID: 1094925521}
   - component: {fileID: 1094925520}
   - component: {fileID: 1094925519}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38309,7 +38367,7 @@ GameObject:
   - component: {fileID: 1102755887}
   - component: {fileID: 1102755886}
   - component: {fileID: 1102755885}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38421,7 +38479,7 @@ GameObject:
   - component: {fileID: 1102968193}
   - component: {fileID: 1102968192}
   - component: {fileID: 1102968191}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38533,7 +38591,7 @@ GameObject:
   - component: {fileID: 1105082224}
   - component: {fileID: 1105082223}
   - component: {fileID: 1105082222}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38645,7 +38703,7 @@ GameObject:
   - component: {fileID: 1108571869}
   - component: {fileID: 1108571868}
   - component: {fileID: 1108571867}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38757,7 +38815,7 @@ GameObject:
   - component: {fileID: 1108600856}
   - component: {fileID: 1108600855}
   - component: {fileID: 1108600854}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38869,7 +38927,7 @@ GameObject:
   - component: {fileID: 1111034832}
   - component: {fileID: 1111034831}
   - component: {fileID: 1111034830}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38981,7 +39039,7 @@ GameObject:
   - component: {fileID: 1111618136}
   - component: {fileID: 1111618135}
   - component: {fileID: 1111618134}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39093,7 +39151,7 @@ GameObject:
   - component: {fileID: 1121411840}
   - component: {fileID: 1121411839}
   - component: {fileID: 1121411838}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39205,7 +39263,7 @@ GameObject:
   - component: {fileID: 1121451438}
   - component: {fileID: 1121451437}
   - component: {fileID: 1121451436}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39315,7 +39373,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1121672209}
   - component: {fileID: 1121672210}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39382,7 +39440,7 @@ GameObject:
   - component: {fileID: 1124043314}
   - component: {fileID: 1124043313}
   - component: {fileID: 1124043312}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39494,7 +39552,7 @@ GameObject:
   - component: {fileID: 1124126457}
   - component: {fileID: 1124126456}
   - component: {fileID: 1124126455}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39606,7 +39664,7 @@ GameObject:
   - component: {fileID: 1126884370}
   - component: {fileID: 1126884369}
   - component: {fileID: 1126884368}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39718,7 +39776,7 @@ GameObject:
   - component: {fileID: 1131197215}
   - component: {fileID: 1131197214}
   - component: {fileID: 1131197213}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39830,7 +39888,7 @@ GameObject:
   - component: {fileID: 1131487392}
   - component: {fileID: 1131487391}
   - component: {fileID: 1131487390}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39942,7 +40000,7 @@ GameObject:
   - component: {fileID: 1132132527}
   - component: {fileID: 1132132526}
   - component: {fileID: 1132132525}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40054,7 +40112,7 @@ GameObject:
   - component: {fileID: 1136018947}
   - component: {fileID: 1136018946}
   - component: {fileID: 1136018945}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40166,7 +40224,7 @@ GameObject:
   - component: {fileID: 1143336764}
   - component: {fileID: 1143336763}
   - component: {fileID: 1143336762}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40278,7 +40336,7 @@ GameObject:
   - component: {fileID: 1146014275}
   - component: {fileID: 1146014274}
   - component: {fileID: 1146014273}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40390,7 +40448,7 @@ GameObject:
   - component: {fileID: 1146399622}
   - component: {fileID: 1146399621}
   - component: {fileID: 1146399620}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40502,7 +40560,7 @@ GameObject:
   - component: {fileID: 1158691127}
   - component: {fileID: 1158691126}
   - component: {fileID: 1158691125}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40614,7 +40672,7 @@ GameObject:
   - component: {fileID: 1159745140}
   - component: {fileID: 1159745139}
   - component: {fileID: 1159745138}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40726,7 +40784,7 @@ GameObject:
   - component: {fileID: 1160875691}
   - component: {fileID: 1160875690}
   - component: {fileID: 1160875689}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40838,7 +40896,7 @@ GameObject:
   - component: {fileID: 1171003189}
   - component: {fileID: 1171003188}
   - component: {fileID: 1171003187}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40950,7 +41008,7 @@ GameObject:
   - component: {fileID: 1172625809}
   - component: {fileID: 1172625808}
   - component: {fileID: 1172625807}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41062,7 +41120,7 @@ GameObject:
   - component: {fileID: 1174951579}
   - component: {fileID: 1174951578}
   - component: {fileID: 1174951577}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41174,7 +41232,7 @@ GameObject:
   - component: {fileID: 1175006744}
   - component: {fileID: 1175006743}
   - component: {fileID: 1175006742}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41284,7 +41342,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1175612548}
   - component: {fileID: 1175612549}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41351,7 +41409,7 @@ GameObject:
   - component: {fileID: 1177204334}
   - component: {fileID: 1177204333}
   - component: {fileID: 1177204332}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41461,7 +41519,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1177233310}
   - component: {fileID: 1177233311}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41528,7 +41586,7 @@ GameObject:
   - component: {fileID: 1180219048}
   - component: {fileID: 1180219047}
   - component: {fileID: 1180219046}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41640,7 +41698,7 @@ GameObject:
   - component: {fileID: 1186340942}
   - component: {fileID: 1186340941}
   - component: {fileID: 1186340940}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41752,13 +41810,13 @@ GameObject:
   - component: {fileID: 1189096385}
   - component: {fileID: 1189096384}
   - component: {fileID: 1189096383}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1189096382
 Transform:
   m_ObjectHideFlags: 0
@@ -41864,7 +41922,7 @@ GameObject:
   - component: {fileID: 1193538686}
   - component: {fileID: 1193538685}
   - component: {fileID: 1193538684}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41974,7 +42032,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1197545883}
   - component: {fileID: 1197545884}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42041,7 +42099,7 @@ GameObject:
   - component: {fileID: 1204794185}
   - component: {fileID: 1204794184}
   - component: {fileID: 1204794183}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42153,7 +42211,7 @@ GameObject:
   - component: {fileID: 1205715145}
   - component: {fileID: 1205715144}
   - component: {fileID: 1205715143}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42265,7 +42323,7 @@ GameObject:
   - component: {fileID: 1223773371}
   - component: {fileID: 1223773370}
   - component: {fileID: 1223773369}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42377,7 +42435,7 @@ GameObject:
   - component: {fileID: 1225190830}
   - component: {fileID: 1225190829}
   - component: {fileID: 1225190828}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42489,7 +42547,7 @@ GameObject:
   - component: {fileID: 1231023017}
   - component: {fileID: 1231023016}
   - component: {fileID: 1231023015}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42601,7 +42659,7 @@ GameObject:
   - component: {fileID: 1239243299}
   - component: {fileID: 1239243298}
   - component: {fileID: 1239243297}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42713,7 +42771,7 @@ GameObject:
   - component: {fileID: 1250973882}
   - component: {fileID: 1250973881}
   - component: {fileID: 1250973880}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42825,7 +42883,7 @@ GameObject:
   - component: {fileID: 1256208792}
   - component: {fileID: 1256208791}
   - component: {fileID: 1256208790}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42937,7 +42995,7 @@ GameObject:
   - component: {fileID: 1257180115}
   - component: {fileID: 1257180114}
   - component: {fileID: 1257180113}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43049,7 +43107,7 @@ GameObject:
   - component: {fileID: 1260987437}
   - component: {fileID: 1260987436}
   - component: {fileID: 1260987435}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43161,7 +43219,7 @@ GameObject:
   - component: {fileID: 1268632192}
   - component: {fileID: 1268632191}
   - component: {fileID: 1268632190}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43273,7 +43331,7 @@ GameObject:
   - component: {fileID: 1273316195}
   - component: {fileID: 1273316194}
   - component: {fileID: 1273316193}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43383,7 +43441,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1278363540}
   - component: {fileID: 1278363541}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43450,7 +43508,7 @@ GameObject:
   - component: {fileID: 1282352153}
   - component: {fileID: 1282352152}
   - component: {fileID: 1282352151}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43562,7 +43620,7 @@ GameObject:
   - component: {fileID: 1282439576}
   - component: {fileID: 1282439575}
   - component: {fileID: 1282439574}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43674,7 +43732,7 @@ GameObject:
   - component: {fileID: 1284005985}
   - component: {fileID: 1284005984}
   - component: {fileID: 1284005983}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43784,7 +43842,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1286663821}
   - component: {fileID: 1286663822}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43851,7 +43909,7 @@ GameObject:
   - component: {fileID: 1287242757}
   - component: {fileID: 1287242756}
   - component: {fileID: 1287242755}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43963,7 +44021,7 @@ GameObject:
   - component: {fileID: 1293158039}
   - component: {fileID: 1293158038}
   - component: {fileID: 1293158037}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44075,7 +44133,7 @@ GameObject:
   - component: {fileID: 1295322280}
   - component: {fileID: 1295322279}
   - component: {fileID: 1295322278}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44187,7 +44245,7 @@ GameObject:
   - component: {fileID: 1298531836}
   - component: {fileID: 1298531835}
   - component: {fileID: 1298531834}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44299,7 +44357,7 @@ GameObject:
   - component: {fileID: 1303182083}
   - component: {fileID: 1303182082}
   - component: {fileID: 1303182081}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44411,7 +44469,7 @@ GameObject:
   - component: {fileID: 1304827310}
   - component: {fileID: 1304827309}
   - component: {fileID: 1304827308}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44523,7 +44581,7 @@ GameObject:
   - component: {fileID: 1309713732}
   - component: {fileID: 1309713731}
   - component: {fileID: 1309713730}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44635,7 +44693,7 @@ GameObject:
   - component: {fileID: 1322070039}
   - component: {fileID: 1322070038}
   - component: {fileID: 1322070037}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44747,7 +44805,7 @@ GameObject:
   - component: {fileID: 1322469315}
   - component: {fileID: 1322469314}
   - component: {fileID: 1322469313}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44857,7 +44915,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1322811590}
   - component: {fileID: 1322811591}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44924,7 +44982,7 @@ GameObject:
   - component: {fileID: 1327020474}
   - component: {fileID: 1327020473}
   - component: {fileID: 1327020472}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45036,7 +45094,7 @@ GameObject:
   - component: {fileID: 1339322258}
   - component: {fileID: 1339322257}
   - component: {fileID: 1339322256}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45148,7 +45206,7 @@ GameObject:
   - component: {fileID: 1340736222}
   - component: {fileID: 1340736221}
   - component: {fileID: 1340736220}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45260,7 +45318,7 @@ GameObject:
   - component: {fileID: 1346367900}
   - component: {fileID: 1346367899}
   - component: {fileID: 1346367898}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45372,7 +45430,7 @@ GameObject:
   - component: {fileID: 1350277418}
   - component: {fileID: 1350277417}
   - component: {fileID: 1350277416}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45484,7 +45542,7 @@ GameObject:
   - component: {fileID: 1352560955}
   - component: {fileID: 1352560954}
   - component: {fileID: 1352560953}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45596,7 +45654,7 @@ GameObject:
   - component: {fileID: 1354172308}
   - component: {fileID: 1354172307}
   - component: {fileID: 1354172306}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45706,7 +45764,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1356765444}
   - component: {fileID: 1356765445}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45773,7 +45831,7 @@ GameObject:
   - component: {fileID: 1359810379}
   - component: {fileID: 1359810378}
   - component: {fileID: 1359810377}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45883,7 +45941,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1360467418}
   - component: {fileID: 1360467419}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45950,7 +46008,7 @@ GameObject:
   - component: {fileID: 1360978356}
   - component: {fileID: 1360978355}
   - component: {fileID: 1360978354}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46060,7 +46118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1363075452}
   - component: {fileID: 1363075453}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46127,7 +46185,7 @@ GameObject:
   - component: {fileID: 1366910576}
   - component: {fileID: 1366910575}
   - component: {fileID: 1366910574}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46239,7 +46297,7 @@ GameObject:
   - component: {fileID: 1367665292}
   - component: {fileID: 1367665291}
   - component: {fileID: 1367665290}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46351,7 +46409,7 @@ GameObject:
   - component: {fileID: 1371009297}
   - component: {fileID: 1371009296}
   - component: {fileID: 1371009295}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46463,7 +46521,7 @@ GameObject:
   - component: {fileID: 1374232712}
   - component: {fileID: 1374232711}
   - component: {fileID: 1374232710}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46575,7 +46633,7 @@ GameObject:
   - component: {fileID: 1379419684}
   - component: {fileID: 1379419683}
   - component: {fileID: 1379419682}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46687,7 +46745,7 @@ GameObject:
   - component: {fileID: 1380299240}
   - component: {fileID: 1380299239}
   - component: {fileID: 1380299238}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46799,7 +46857,7 @@ GameObject:
   - component: {fileID: 1386570000}
   - component: {fileID: 1386569999}
   - component: {fileID: 1386569998}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46911,7 +46969,7 @@ GameObject:
   - component: {fileID: 1387402535}
   - component: {fileID: 1387402534}
   - component: {fileID: 1387402533}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47023,7 +47081,7 @@ GameObject:
   - component: {fileID: 1388539943}
   - component: {fileID: 1388539942}
   - component: {fileID: 1388539941}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47135,7 +47193,7 @@ GameObject:
   - component: {fileID: 1388591365}
   - component: {fileID: 1388591364}
   - component: {fileID: 1388591363}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47394,7 +47452,7 @@ GameObject:
   - component: {fileID: 1394225215}
   - component: {fileID: 1394225214}
   - component: {fileID: 1394225213}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47506,7 +47564,7 @@ GameObject:
   - component: {fileID: 1394728085}
   - component: {fileID: 1394728084}
   - component: {fileID: 1394728083}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47618,7 +47676,7 @@ GameObject:
   - component: {fileID: 1401555130}
   - component: {fileID: 1401555129}
   - component: {fileID: 1401555128}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47730,13 +47788,13 @@ GameObject:
   - component: {fileID: 1403332982}
   - component: {fileID: 1403332981}
   - component: {fileID: 1403332980}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1403332979
 Transform:
   m_ObjectHideFlags: 0
@@ -47842,7 +47900,7 @@ GameObject:
   - component: {fileID: 1404249869}
   - component: {fileID: 1404249868}
   - component: {fileID: 1404249867}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47954,7 +48012,7 @@ GameObject:
   - component: {fileID: 1407886654}
   - component: {fileID: 1407886653}
   - component: {fileID: 1407886652}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48064,7 +48122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1408092667}
   - component: {fileID: 1408092668}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48131,7 +48189,7 @@ GameObject:
   - component: {fileID: 1408639290}
   - component: {fileID: 1408639289}
   - component: {fileID: 1408639288}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48241,7 +48299,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1408932059}
   - component: {fileID: 1408932060}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48308,7 +48366,7 @@ GameObject:
   - component: {fileID: 1415731709}
   - component: {fileID: 1415731708}
   - component: {fileID: 1415731707}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48420,7 +48478,7 @@ GameObject:
   - component: {fileID: 1419715897}
   - component: {fileID: 1419715896}
   - component: {fileID: 1419715895}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48532,7 +48590,7 @@ GameObject:
   - component: {fileID: 1422347836}
   - component: {fileID: 1422347835}
   - component: {fileID: 1422347834}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48642,7 +48700,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1423731275}
   - component: {fileID: 1423731276}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48709,7 +48767,7 @@ GameObject:
   - component: {fileID: 1424809224}
   - component: {fileID: 1424809223}
   - component: {fileID: 1424809222}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48821,7 +48879,7 @@ GameObject:
   - component: {fileID: 1425152451}
   - component: {fileID: 1425152450}
   - component: {fileID: 1425152449}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48933,7 +48991,7 @@ GameObject:
   - component: {fileID: 1432154512}
   - component: {fileID: 1432154511}
   - component: {fileID: 1432154510}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49121,7 +49179,7 @@ GameObject:
   - component: {fileID: 1445836566}
   - component: {fileID: 1445836565}
   - component: {fileID: 1445836564}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49233,7 +49291,7 @@ GameObject:
   - component: {fileID: 1446580642}
   - component: {fileID: 1446580641}
   - component: {fileID: 1446580640}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49345,7 +49403,7 @@ GameObject:
   - component: {fileID: 1446767600}
   - component: {fileID: 1446767599}
   - component: {fileID: 1446767598}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49457,7 +49515,7 @@ GameObject:
   - component: {fileID: 1447372750}
   - component: {fileID: 1447372749}
   - component: {fileID: 1447372748}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49569,7 +49627,7 @@ GameObject:
   - component: {fileID: 1450857235}
   - component: {fileID: 1450857234}
   - component: {fileID: 1450857233}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49681,7 +49739,7 @@ GameObject:
   - component: {fileID: 1451363362}
   - component: {fileID: 1451363361}
   - component: {fileID: 1451363360}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49793,7 +49851,7 @@ GameObject:
   - component: {fileID: 1459387301}
   - component: {fileID: 1459387300}
   - component: {fileID: 1459387299}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49903,7 +49961,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1459646830}
   - component: {fileID: 1459646831}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49970,7 +50028,7 @@ GameObject:
   - component: {fileID: 1460428616}
   - component: {fileID: 1460428615}
   - component: {fileID: 1460428614}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50082,7 +50140,7 @@ GameObject:
   - component: {fileID: 1460616102}
   - component: {fileID: 1460616101}
   - component: {fileID: 1460616100}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50192,7 +50250,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1463332111}
   - component: {fileID: 1463332112}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50259,7 +50317,7 @@ GameObject:
   - component: {fileID: 1464684438}
   - component: {fileID: 1464684437}
   - component: {fileID: 1464684436}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50371,7 +50429,7 @@ GameObject:
   - component: {fileID: 1466155762}
   - component: {fileID: 1466155761}
   - component: {fileID: 1466155760}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50483,7 +50541,7 @@ GameObject:
   - component: {fileID: 1466441059}
   - component: {fileID: 1466441058}
   - component: {fileID: 1466441057}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50595,7 +50653,7 @@ GameObject:
   - component: {fileID: 1469028055}
   - component: {fileID: 1469028054}
   - component: {fileID: 1469028053}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50707,7 +50765,7 @@ GameObject:
   - component: {fileID: 1470737702}
   - component: {fileID: 1470737701}
   - component: {fileID: 1470737700}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50817,7 +50875,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1471232906}
   - component: {fileID: 1471232907}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50884,7 +50942,7 @@ GameObject:
   - component: {fileID: 1479948800}
   - component: {fileID: 1479948799}
   - component: {fileID: 1479948798}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50996,7 +51054,7 @@ GameObject:
   - component: {fileID: 1487222091}
   - component: {fileID: 1487222090}
   - component: {fileID: 1487222089}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51106,7 +51164,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1490214290}
   - component: {fileID: 1490214291}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51173,7 +51231,7 @@ GameObject:
   - component: {fileID: 1491336643}
   - component: {fileID: 1491336642}
   - component: {fileID: 1491336641}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51285,7 +51343,7 @@ GameObject:
   - component: {fileID: 1493447579}
   - component: {fileID: 1493447578}
   - component: {fileID: 1493447577}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51397,7 +51455,7 @@ GameObject:
   - component: {fileID: 1494557574}
   - component: {fileID: 1494557573}
   - component: {fileID: 1494557572}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51509,7 +51567,7 @@ GameObject:
   - component: {fileID: 1497388253}
   - component: {fileID: 1497388252}
   - component: {fileID: 1497388251}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51621,7 +51679,7 @@ GameObject:
   - component: {fileID: 1498512492}
   - component: {fileID: 1498512491}
   - component: {fileID: 1498512490}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51733,7 +51791,7 @@ GameObject:
   - component: {fileID: 1502989286}
   - component: {fileID: 1502989285}
   - component: {fileID: 1502989284}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51845,7 +51903,7 @@ GameObject:
   - component: {fileID: 1506985314}
   - component: {fileID: 1506985313}
   - component: {fileID: 1506985312}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51957,7 +52015,7 @@ GameObject:
   - component: {fileID: 1522938313}
   - component: {fileID: 1522938312}
   - component: {fileID: 1522938311}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52069,7 +52127,7 @@ GameObject:
   - component: {fileID: 1523073528}
   - component: {fileID: 1523073527}
   - component: {fileID: 1523073526}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52181,7 +52239,7 @@ GameObject:
   - component: {fileID: 1527958974}
   - component: {fileID: 1527958973}
   - component: {fileID: 1527958972}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52293,7 +52351,7 @@ GameObject:
   - component: {fileID: 1529470072}
   - component: {fileID: 1529470071}
   - component: {fileID: 1529470070}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52405,7 +52463,7 @@ GameObject:
   - component: {fileID: 1531113873}
   - component: {fileID: 1531113872}
   - component: {fileID: 1531113871}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52517,7 +52575,7 @@ GameObject:
   - component: {fileID: 1531323333}
   - component: {fileID: 1531323332}
   - component: {fileID: 1531323331}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52629,7 +52687,7 @@ GameObject:
   - component: {fileID: 1532177054}
   - component: {fileID: 1532177053}
   - component: {fileID: 1532177052}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52741,7 +52799,7 @@ GameObject:
   - component: {fileID: 1533190276}
   - component: {fileID: 1533190275}
   - component: {fileID: 1533190274}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52853,7 +52911,7 @@ GameObject:
   - component: {fileID: 1538365364}
   - component: {fileID: 1538365363}
   - component: {fileID: 1538365362}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52965,7 +53023,7 @@ GameObject:
   - component: {fileID: 1538378277}
   - component: {fileID: 1538378276}
   - component: {fileID: 1538378275}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53077,7 +53135,7 @@ GameObject:
   - component: {fileID: 1553349156}
   - component: {fileID: 1553349155}
   - component: {fileID: 1553349154}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53189,7 +53247,7 @@ GameObject:
   - component: {fileID: 1556476443}
   - component: {fileID: 1556476442}
   - component: {fileID: 1556476441}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53301,7 +53359,7 @@ GameObject:
   - component: {fileID: 1558457555}
   - component: {fileID: 1558457554}
   - component: {fileID: 1558457553}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53413,7 +53471,7 @@ GameObject:
   - component: {fileID: 1558564627}
   - component: {fileID: 1558564626}
   - component: {fileID: 1558564625}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53525,7 +53583,7 @@ GameObject:
   - component: {fileID: 1560534719}
   - component: {fileID: 1560534718}
   - component: {fileID: 1560534717}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53637,7 +53695,7 @@ GameObject:
   - component: {fileID: 1564908413}
   - component: {fileID: 1564908412}
   - component: {fileID: 1564908411}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53749,7 +53807,7 @@ GameObject:
   - component: {fileID: 1568911644}
   - component: {fileID: 1568911643}
   - component: {fileID: 1568911642}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53861,7 +53919,7 @@ GameObject:
   - component: {fileID: 1569654441}
   - component: {fileID: 1569654440}
   - component: {fileID: 1569654439}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53973,7 +54031,7 @@ GameObject:
   - component: {fileID: 1571543609}
   - component: {fileID: 1571543608}
   - component: {fileID: 1571543607}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54085,7 +54143,7 @@ GameObject:
   - component: {fileID: 1586521503}
   - component: {fileID: 1586521502}
   - component: {fileID: 1586521501}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54197,7 +54255,7 @@ GameObject:
   - component: {fileID: 1594377124}
   - component: {fileID: 1594377123}
   - component: {fileID: 1594377122}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54387,7 +54445,7 @@ GameObject:
   - component: {fileID: 1601676426}
   - component: {fileID: 1601676425}
   - component: {fileID: 1601676424}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54499,7 +54557,7 @@ GameObject:
   - component: {fileID: 1602008208}
   - component: {fileID: 1602008207}
   - component: {fileID: 1602008206}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54611,7 +54669,7 @@ GameObject:
   - component: {fileID: 1602844286}
   - component: {fileID: 1602844285}
   - component: {fileID: 1602844284}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54723,7 +54781,7 @@ GameObject:
   - component: {fileID: 1603066931}
   - component: {fileID: 1603066930}
   - component: {fileID: 1603066929}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54833,7 +54891,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1605311940}
   - component: {fileID: 1605311941}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54900,7 +54958,7 @@ GameObject:
   - component: {fileID: 1605565540}
   - component: {fileID: 1605565539}
   - component: {fileID: 1605565538}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55012,7 +55070,7 @@ GameObject:
   - component: {fileID: 1609690227}
   - component: {fileID: 1609690226}
   - component: {fileID: 1609690225}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55124,7 +55182,7 @@ GameObject:
   - component: {fileID: 1611992709}
   - component: {fileID: 1611992708}
   - component: {fileID: 1611992707}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55236,7 +55294,7 @@ GameObject:
   - component: {fileID: 1619192557}
   - component: {fileID: 1619192556}
   - component: {fileID: 1619192555}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55348,7 +55406,7 @@ GameObject:
   - component: {fileID: 1619915507}
   - component: {fileID: 1619915506}
   - component: {fileID: 1619915505}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55460,7 +55518,7 @@ GameObject:
   - component: {fileID: 1621705393}
   - component: {fileID: 1621705392}
   - component: {fileID: 1621705391}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55572,7 +55630,7 @@ GameObject:
   - component: {fileID: 1636604705}
   - component: {fileID: 1636604704}
   - component: {fileID: 1636604703}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55684,7 +55742,7 @@ GameObject:
   - component: {fileID: 1641407763}
   - component: {fileID: 1641407762}
   - component: {fileID: 1641407761}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55796,7 +55854,7 @@ GameObject:
   - component: {fileID: 1642361773}
   - component: {fileID: 1642361772}
   - component: {fileID: 1642361771}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55908,7 +55966,7 @@ GameObject:
   - component: {fileID: 1644042574}
   - component: {fileID: 1644042573}
   - component: {fileID: 1644042572}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56020,7 +56078,7 @@ GameObject:
   - component: {fileID: 1644063039}
   - component: {fileID: 1644063038}
   - component: {fileID: 1644063037}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56130,7 +56188,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1644476506}
   - component: {fileID: 1644476507}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56197,7 +56255,7 @@ GameObject:
   - component: {fileID: 1644477193}
   - component: {fileID: 1644477192}
   - component: {fileID: 1644477191}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56309,7 +56367,7 @@ GameObject:
   - component: {fileID: 1647438818}
   - component: {fileID: 1647438817}
   - component: {fileID: 1647438816}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56421,7 +56479,7 @@ GameObject:
   - component: {fileID: 1649372687}
   - component: {fileID: 1649372686}
   - component: {fileID: 1649372685}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56533,7 +56591,7 @@ GameObject:
   - component: {fileID: 1649489474}
   - component: {fileID: 1649489473}
   - component: {fileID: 1649489472}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56645,7 +56703,7 @@ GameObject:
   - component: {fileID: 1650172931}
   - component: {fileID: 1650172930}
   - component: {fileID: 1650172929}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56757,7 +56815,7 @@ GameObject:
   - component: {fileID: 1650418815}
   - component: {fileID: 1650418814}
   - component: {fileID: 1650418813}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56869,7 +56927,7 @@ GameObject:
   - component: {fileID: 1653429528}
   - component: {fileID: 1653429527}
   - component: {fileID: 1653429526}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56981,7 +57039,7 @@ GameObject:
   - component: {fileID: 1655138902}
   - component: {fileID: 1655138901}
   - component: {fileID: 1655138900}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57093,7 +57151,7 @@ GameObject:
   - component: {fileID: 1662626399}
   - component: {fileID: 1662626398}
   - component: {fileID: 1662626397}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57205,7 +57263,7 @@ GameObject:
   - component: {fileID: 1666320525}
   - component: {fileID: 1666320524}
   - component: {fileID: 1666320523}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57317,7 +57375,7 @@ GameObject:
   - component: {fileID: 1667513265}
   - component: {fileID: 1667513264}
   - component: {fileID: 1667513263}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57427,7 +57485,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1671411127}
   - component: {fileID: 1671411128}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57494,7 +57552,7 @@ GameObject:
   - component: {fileID: 1673209124}
   - component: {fileID: 1673209123}
   - component: {fileID: 1673209122}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57604,7 +57662,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1673355409}
   - component: {fileID: 1673355410}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57669,9 +57727,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1675346678}
   - component: {fileID: 1675346679}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_5_4
-  m_TagString: Untagged
+  m_TagString: Engel
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -57709,7 +57767,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d58247c09ca31d640ad65744e0b9c6de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
-  kareTipi: 0
+  kareTipi: 2
   kuzeyDuvar: 0
   guneyDuvar: 0
   doguDuvar: 0
@@ -57736,7 +57794,7 @@ GameObject:
   - component: {fileID: 1678036709}
   - component: {fileID: 1678036708}
   - component: {fileID: 1678036707}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57846,7 +57904,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1685630328}
   - component: {fileID: 1685630329}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57913,7 +57971,7 @@ GameObject:
   - component: {fileID: 1693338794}
   - component: {fileID: 1693338793}
   - component: {fileID: 1693338792}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58023,7 +58081,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1693459384}
   - component: {fileID: 1693459385}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58166,7 +58224,7 @@ GameObject:
   - component: {fileID: 1696750582}
   - component: {fileID: 1696750581}
   - component: {fileID: 1696750580}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58278,7 +58336,7 @@ GameObject:
   - component: {fileID: 1697598526}
   - component: {fileID: 1697598525}
   - component: {fileID: 1697598524}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58390,7 +58448,7 @@ GameObject:
   - component: {fileID: 1702973620}
   - component: {fileID: 1702973619}
   - component: {fileID: 1702973618}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58502,7 +58560,7 @@ GameObject:
   - component: {fileID: 1706401942}
   - component: {fileID: 1706401941}
   - component: {fileID: 1706401940}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58614,7 +58672,7 @@ GameObject:
   - component: {fileID: 1706752141}
   - component: {fileID: 1706752140}
   - component: {fileID: 1706752139}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58726,7 +58784,7 @@ GameObject:
   - component: {fileID: 1710860926}
   - component: {fileID: 1710860925}
   - component: {fileID: 1710860924}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58838,7 +58896,7 @@ GameObject:
   - component: {fileID: 1713307471}
   - component: {fileID: 1713307470}
   - component: {fileID: 1713307469}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58950,7 +59008,7 @@ GameObject:
   - component: {fileID: 1714309029}
   - component: {fileID: 1714309028}
   - component: {fileID: 1714309027}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59062,7 +59120,7 @@ GameObject:
   - component: {fileID: 1715606666}
   - component: {fileID: 1715606665}
   - component: {fileID: 1715606664}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59174,7 +59232,7 @@ GameObject:
   - component: {fileID: 1716988975}
   - component: {fileID: 1716988974}
   - component: {fileID: 1716988973}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59286,7 +59344,7 @@ GameObject:
   - component: {fileID: 1720605104}
   - component: {fileID: 1720605103}
   - component: {fileID: 1720605102}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59398,7 +59456,7 @@ GameObject:
   - component: {fileID: 1722120762}
   - component: {fileID: 1722120761}
   - component: {fileID: 1722120760}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59510,7 +59568,7 @@ GameObject:
   - component: {fileID: 1725180101}
   - component: {fileID: 1725180100}
   - component: {fileID: 1725180099}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59622,7 +59680,7 @@ GameObject:
   - component: {fileID: 1726649963}
   - component: {fileID: 1726649962}
   - component: {fileID: 1726649961}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59732,7 +59790,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1727242872}
   - component: {fileID: 1727242873}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_9_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59799,7 +59857,7 @@ GameObject:
   - component: {fileID: 1728346969}
   - component: {fileID: 1728346968}
   - component: {fileID: 1728346967}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59911,7 +59969,7 @@ GameObject:
   - component: {fileID: 1728734229}
   - component: {fileID: 1728734228}
   - component: {fileID: 1728734227}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60021,7 +60079,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1730025002}
   - component: {fileID: 1730025003}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60088,7 +60146,7 @@ GameObject:
   - component: {fileID: 1730534480}
   - component: {fileID: 1730534479}
   - component: {fileID: 1730534478}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60198,7 +60256,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1733985633}
   - component: {fileID: 1733985634}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60265,7 +60323,7 @@ GameObject:
   - component: {fileID: 1738626458}
   - component: {fileID: 1738626457}
   - component: {fileID: 1738626456}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60377,7 +60435,7 @@ GameObject:
   - component: {fileID: 1739078584}
   - component: {fileID: 1739078583}
   - component: {fileID: 1739078582}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60489,7 +60547,7 @@ GameObject:
   - component: {fileID: 1741000869}
   - component: {fileID: 1741000868}
   - component: {fileID: 1741000867}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60601,7 +60659,7 @@ GameObject:
   - component: {fileID: 1749426924}
   - component: {fileID: 1749426923}
   - component: {fileID: 1749426922}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60713,7 +60771,7 @@ GameObject:
   - component: {fileID: 1749933071}
   - component: {fileID: 1749933070}
   - component: {fileID: 1749933069}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60825,7 +60883,7 @@ GameObject:
   - component: {fileID: 1755186050}
   - component: {fileID: 1755186049}
   - component: {fileID: 1755186048}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60937,7 +60995,7 @@ GameObject:
   - component: {fileID: 1755334942}
   - component: {fileID: 1755334941}
   - component: {fileID: 1755334940}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61049,7 +61107,7 @@ GameObject:
   - component: {fileID: 1759636371}
   - component: {fileID: 1759636370}
   - component: {fileID: 1759636369}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61161,7 +61219,7 @@ GameObject:
   - component: {fileID: 1761368770}
   - component: {fileID: 1761368769}
   - component: {fileID: 1761368768}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61271,7 +61329,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1768832825}
   - component: {fileID: 1768832826}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61338,7 +61396,7 @@ GameObject:
   - component: {fileID: 1770173952}
   - component: {fileID: 1770173951}
   - component: {fileID: 1770173950}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61450,7 +61508,7 @@ GameObject:
   - component: {fileID: 1771014576}
   - component: {fileID: 1771014575}
   - component: {fileID: 1771014574}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61562,7 +61620,7 @@ GameObject:
   - component: {fileID: 1771125402}
   - component: {fileID: 1771125401}
   - component: {fileID: 1771125400}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61674,7 +61732,7 @@ GameObject:
   - component: {fileID: 1773953722}
   - component: {fileID: 1773953721}
   - component: {fileID: 1773953720}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61786,7 +61844,7 @@ GameObject:
   - component: {fileID: 1783780817}
   - component: {fileID: 1783780816}
   - component: {fileID: 1783780815}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61898,7 +61956,7 @@ GameObject:
   - component: {fileID: 1785807636}
   - component: {fileID: 1785807635}
   - component: {fileID: 1785807634}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62008,7 +62066,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1786903501}
   - component: {fileID: 1786903502}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62073,7 +62131,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1787263445}
   - component: {fileID: 1787263446}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62140,7 +62198,7 @@ GameObject:
   - component: {fileID: 1788009979}
   - component: {fileID: 1788009978}
   - component: {fileID: 1788009977}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62252,7 +62310,7 @@ GameObject:
   - component: {fileID: 1790936148}
   - component: {fileID: 1790936147}
   - component: {fileID: 1790936146}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62364,7 +62422,7 @@ GameObject:
   - component: {fileID: 1793583385}
   - component: {fileID: 1793583384}
   - component: {fileID: 1793583383}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62476,7 +62534,7 @@ GameObject:
   - component: {fileID: 1796390109}
   - component: {fileID: 1796390108}
   - component: {fileID: 1796390107}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62588,7 +62646,7 @@ GameObject:
   - component: {fileID: 1798104014}
   - component: {fileID: 1798104013}
   - component: {fileID: 1798104012}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62700,7 +62758,7 @@ GameObject:
   - component: {fileID: 1799987120}
   - component: {fileID: 1799987119}
   - component: {fileID: 1799987118}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62812,7 +62870,7 @@ GameObject:
   - component: {fileID: 1800824492}
   - component: {fileID: 1800824491}
   - component: {fileID: 1800824490}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62924,7 +62982,7 @@ GameObject:
   - component: {fileID: 1803872372}
   - component: {fileID: 1803872371}
   - component: {fileID: 1803872370}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63036,7 +63094,7 @@ GameObject:
   - component: {fileID: 1804224667}
   - component: {fileID: 1804224666}
   - component: {fileID: 1804224665}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63148,7 +63206,7 @@ GameObject:
   - component: {fileID: 1806100562}
   - component: {fileID: 1806100561}
   - component: {fileID: 1806100560}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63258,7 +63316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1809446456}
   - component: {fileID: 1809446457}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63323,7 +63381,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1812437980}
   - component: {fileID: 1812437981}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63390,7 +63448,7 @@ GameObject:
   - component: {fileID: 1812795079}
   - component: {fileID: 1812795078}
   - component: {fileID: 1812795077}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63502,7 +63560,7 @@ GameObject:
   - component: {fileID: 1814120198}
   - component: {fileID: 1814120197}
   - component: {fileID: 1814120196}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63614,7 +63672,7 @@ GameObject:
   - component: {fileID: 1815124015}
   - component: {fileID: 1815124014}
   - component: {fileID: 1815124013}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63726,7 +63784,7 @@ GameObject:
   - component: {fileID: 1818612984}
   - component: {fileID: 1818612983}
   - component: {fileID: 1818612982}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63838,7 +63896,7 @@ GameObject:
   - component: {fileID: 1821043903}
   - component: {fileID: 1821043902}
   - component: {fileID: 1821043901}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63950,7 +64008,7 @@ GameObject:
   - component: {fileID: 1824005364}
   - component: {fileID: 1824005363}
   - component: {fileID: 1824005362}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64062,7 +64120,7 @@ GameObject:
   - component: {fileID: 1825211881}
   - component: {fileID: 1825211880}
   - component: {fileID: 1825211879}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64174,7 +64232,7 @@ GameObject:
   - component: {fileID: 1834383284}
   - component: {fileID: 1834383283}
   - component: {fileID: 1834383282}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64286,7 +64344,7 @@ GameObject:
   - component: {fileID: 1838404859}
   - component: {fileID: 1838404858}
   - component: {fileID: 1838404857}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64398,7 +64456,7 @@ GameObject:
   - component: {fileID: 1844841860}
   - component: {fileID: 1844841859}
   - component: {fileID: 1844841858}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64510,7 +64568,7 @@ GameObject:
   - component: {fileID: 1848422208}
   - component: {fileID: 1848422207}
   - component: {fileID: 1848422206}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64628,7 +64686,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1849896189
 Transform:
   m_ObjectHideFlags: 0
@@ -64734,7 +64792,7 @@ GameObject:
   - component: {fileID: 1850133688}
   - component: {fileID: 1850133687}
   - component: {fileID: 1850133686}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64846,7 +64904,7 @@ GameObject:
   - component: {fileID: 1853242430}
   - component: {fileID: 1853242429}
   - component: {fileID: 1853242428}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64958,7 +65016,7 @@ GameObject:
   - component: {fileID: 1854796371}
   - component: {fileID: 1854796370}
   - component: {fileID: 1854796369}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65178,7 +65236,7 @@ GameObject:
   - component: {fileID: 1856553391}
   - component: {fileID: 1856553390}
   - component: {fileID: 1856553389}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65290,7 +65348,7 @@ GameObject:
   - component: {fileID: 1857976258}
   - component: {fileID: 1857976257}
   - component: {fileID: 1857976256}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65402,7 +65460,7 @@ GameObject:
   - component: {fileID: 1859280243}
   - component: {fileID: 1859280242}
   - component: {fileID: 1859280241}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65514,7 +65572,7 @@ GameObject:
   - component: {fileID: 1860701178}
   - component: {fileID: 1860701177}
   - component: {fileID: 1860701176}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65626,7 +65684,7 @@ GameObject:
   - component: {fileID: 1860772625}
   - component: {fileID: 1860772624}
   - component: {fileID: 1860772623}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65738,13 +65796,13 @@ GameObject:
   - component: {fileID: 1865085769}
   - component: {fileID: 1865085768}
   - component: {fileID: 1865085767}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1865085766
 Transform:
   m_ObjectHideFlags: 0
@@ -65850,7 +65908,7 @@ GameObject:
   - component: {fileID: 1867096432}
   - component: {fileID: 1867096431}
   - component: {fileID: 1867096430}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65960,9 +66018,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1870427516}
   - component: {fileID: 1870427517}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_0
-  m_TagString: Untagged
+  m_TagString: Engel
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -66000,7 +66058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d58247c09ca31d640ad65744e0b9c6de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
-  kareTipi: 0
+  kareTipi: 2
   kuzeyDuvar: 0
   guneyDuvar: 0
   doguDuvar: 0
@@ -66027,7 +66085,7 @@ GameObject:
   - component: {fileID: 1872656893}
   - component: {fileID: 1872656892}
   - component: {fileID: 1872656891}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66139,7 +66197,7 @@ GameObject:
   - component: {fileID: 1875674575}
   - component: {fileID: 1875674574}
   - component: {fileID: 1875674573}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66251,7 +66309,7 @@ GameObject:
   - component: {fileID: 1876327001}
   - component: {fileID: 1876327000}
   - component: {fileID: 1876326999}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66363,7 +66421,7 @@ GameObject:
   - component: {fileID: 1878328931}
   - component: {fileID: 1878328930}
   - component: {fileID: 1878328929}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66473,7 +66531,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1886205236}
   - component: {fileID: 1886205237}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66540,7 +66598,7 @@ GameObject:
   - component: {fileID: 1886951766}
   - component: {fileID: 1886951765}
   - component: {fileID: 1886951764}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66650,7 +66708,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1892251463}
   - component: {fileID: 1892251464}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_1_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66717,7 +66775,7 @@ GameObject:
   - component: {fileID: 1893226519}
   - component: {fileID: 1893226518}
   - component: {fileID: 1893226517}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66827,7 +66885,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1895556913}
   - component: {fileID: 1895556914}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_8_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66892,7 +66950,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1895603981}
   - component: {fileID: 1895603982}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -66959,7 +67017,7 @@ GameObject:
   - component: {fileID: 1896518564}
   - component: {fileID: 1896518563}
   - component: {fileID: 1896518562}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67071,7 +67129,7 @@ GameObject:
   - component: {fileID: 1898984171}
   - component: {fileID: 1898984170}
   - component: {fileID: 1898984169}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67183,7 +67241,7 @@ GameObject:
   - component: {fileID: 1904229272}
   - component: {fileID: 1904229271}
   - component: {fileID: 1904229270}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67293,7 +67351,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1910908156}
   - component: {fileID: 1910908157}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67360,7 +67418,7 @@ GameObject:
   - component: {fileID: 1911794113}
   - component: {fileID: 1911794112}
   - component: {fileID: 1911794111}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67470,7 +67528,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1920076920}
   - component: {fileID: 1920076921}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67535,7 +67593,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1927058504}
   - component: {fileID: 1927058505}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67602,7 +67660,7 @@ GameObject:
   - component: {fileID: 1927997451}
   - component: {fileID: 1927997450}
   - component: {fileID: 1927997449}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67714,7 +67772,7 @@ GameObject:
   - component: {fileID: 1928210948}
   - component: {fileID: 1928210947}
   - component: {fileID: 1928210946}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67824,7 +67882,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1928295891}
   - component: {fileID: 1928295892}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67889,7 +67947,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1928993194}
   - component: {fileID: 1928993195}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67956,7 +68014,7 @@ GameObject:
   - component: {fileID: 1930008286}
   - component: {fileID: 1930008285}
   - component: {fileID: 1930008284}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68068,7 +68126,7 @@ GameObject:
   - component: {fileID: 1932864351}
   - component: {fileID: 1932864350}
   - component: {fileID: 1932864349}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68180,7 +68238,7 @@ GameObject:
   - component: {fileID: 1934616988}
   - component: {fileID: 1934616987}
   - component: {fileID: 1934616986}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68292,7 +68350,7 @@ GameObject:
   - component: {fileID: 1935860646}
   - component: {fileID: 1935860645}
   - component: {fileID: 1935860644}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68404,7 +68462,7 @@ GameObject:
   - component: {fileID: 1937065598}
   - component: {fileID: 1937065597}
   - component: {fileID: 1937065596}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68516,7 +68574,7 @@ GameObject:
   - component: {fileID: 1940705163}
   - component: {fileID: 1940705162}
   - component: {fileID: 1940705161}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68628,7 +68686,7 @@ GameObject:
   - component: {fileID: 1942917550}
   - component: {fileID: 1942917549}
   - component: {fileID: 1942917548}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68740,7 +68798,7 @@ GameObject:
   - component: {fileID: 1944171505}
   - component: {fileID: 1944171504}
   - component: {fileID: 1944171503}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68852,7 +68910,7 @@ GameObject:
   - component: {fileID: 1953848352}
   - component: {fileID: 1953848351}
   - component: {fileID: 1953848350}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68964,7 +69022,7 @@ GameObject:
   - component: {fileID: 1955481963}
   - component: {fileID: 1955481962}
   - component: {fileID: 1955481961}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69076,7 +69134,7 @@ GameObject:
   - component: {fileID: 1955545881}
   - component: {fileID: 1955545880}
   - component: {fileID: 1955545879}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69188,7 +69246,7 @@ GameObject:
   - component: {fileID: 1957598951}
   - component: {fileID: 1957598950}
   - component: {fileID: 1957598949}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69300,7 +69358,7 @@ GameObject:
   - component: {fileID: 1957885545}
   - component: {fileID: 1957885544}
   - component: {fileID: 1957885543}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69412,7 +69470,7 @@ GameObject:
   - component: {fileID: 1959123170}
   - component: {fileID: 1959123169}
   - component: {fileID: 1959123168}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69524,7 +69582,7 @@ GameObject:
   - component: {fileID: 1962681012}
   - component: {fileID: 1962681011}
   - component: {fileID: 1962681010}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69634,7 +69692,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1965128386}
   - component: {fileID: 1965128387}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_0_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69701,7 +69759,7 @@ GameObject:
   - component: {fileID: 1972002399}
   - component: {fileID: 1972002398}
   - component: {fileID: 1972002397}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69813,7 +69871,7 @@ GameObject:
   - component: {fileID: 1974148618}
   - component: {fileID: 1974148617}
   - component: {fileID: 1974148616}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69925,7 +69983,7 @@ GameObject:
   - component: {fileID: 1976188081}
   - component: {fileID: 1976188080}
   - component: {fileID: 1976188079}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70037,7 +70095,7 @@ GameObject:
   - component: {fileID: 1981028811}
   - component: {fileID: 1981028810}
   - component: {fileID: 1981028809}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70147,7 +70205,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1989616532}
   - component: {fileID: 1989616533}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70214,7 +70272,7 @@ GameObject:
   - component: {fileID: 1990623712}
   - component: {fileID: 1990623711}
   - component: {fileID: 1990623710}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70326,7 +70384,7 @@ GameObject:
   - component: {fileID: 1996585282}
   - component: {fileID: 1996585281}
   - component: {fileID: 1996585280}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70438,7 +70496,7 @@ GameObject:
   - component: {fileID: 1998974116}
   - component: {fileID: 1998974115}
   - component: {fileID: 1998974114}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70550,7 +70608,7 @@ GameObject:
   - component: {fileID: 1999478609}
   - component: {fileID: 1999478608}
   - component: {fileID: 1999478607}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70662,7 +70720,7 @@ GameObject:
   - component: {fileID: 2002152214}
   - component: {fileID: 2002152213}
   - component: {fileID: 2002152212}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70774,7 +70832,7 @@ GameObject:
   - component: {fileID: 2004269908}
   - component: {fileID: 2004269907}
   - component: {fileID: 2004269906}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70886,7 +70944,7 @@ GameObject:
   - component: {fileID: 2006159668}
   - component: {fileID: 2006159667}
   - component: {fileID: 2006159666}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70998,7 +71056,7 @@ GameObject:
   - component: {fileID: 2009060208}
   - component: {fileID: 2009060207}
   - component: {fileID: 2009060206}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71110,7 +71168,7 @@ GameObject:
   - component: {fileID: 2010214121}
   - component: {fileID: 2010214120}
   - component: {fileID: 2010214119}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71222,7 +71280,7 @@ GameObject:
   - component: {fileID: 2010355580}
   - component: {fileID: 2010355579}
   - component: {fileID: 2010355578}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71334,7 +71392,7 @@ GameObject:
   - component: {fileID: 2011142087}
   - component: {fileID: 2011142086}
   - component: {fileID: 2011142085}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71446,7 +71504,7 @@ GameObject:
   - component: {fileID: 2022758160}
   - component: {fileID: 2022758159}
   - component: {fileID: 2022758158}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71556,7 +71614,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2022933785}
   - component: {fileID: 2022933786}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_7_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71623,7 +71681,7 @@ GameObject:
   - component: {fileID: 2024224439}
   - component: {fileID: 2024224438}
   - component: {fileID: 2024224437}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71735,7 +71793,7 @@ GameObject:
   - component: {fileID: 2024244943}
   - component: {fileID: 2024244942}
   - component: {fileID: 2024244941}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71847,7 +71905,7 @@ GameObject:
   - component: {fileID: 2027938580}
   - component: {fileID: 2027938579}
   - component: {fileID: 2027938578}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71959,7 +72017,7 @@ GameObject:
   - component: {fileID: 2031949514}
   - component: {fileID: 2031949513}
   - component: {fileID: 2031949512}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72071,7 +72129,7 @@ GameObject:
   - component: {fileID: 2034531058}
   - component: {fileID: 2034531057}
   - component: {fileID: 2034531056}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72183,7 +72241,7 @@ GameObject:
   - component: {fileID: 2037295271}
   - component: {fileID: 2037295270}
   - component: {fileID: 2037295269}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72295,7 +72353,7 @@ GameObject:
   - component: {fileID: 2043622287}
   - component: {fileID: 2043622286}
   - component: {fileID: 2043622285}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72407,7 +72465,7 @@ GameObject:
   - component: {fileID: 2046664031}
   - component: {fileID: 2046664030}
   - component: {fileID: 2046664029}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72519,7 +72577,7 @@ GameObject:
   - component: {fileID: 2051300839}
   - component: {fileID: 2051300838}
   - component: {fileID: 2051300837}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72631,7 +72689,7 @@ GameObject:
   - component: {fileID: 2055917386}
   - component: {fileID: 2055917385}
   - component: {fileID: 2055917384}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72880,7 +72938,7 @@ GameObject:
   - component: {fileID: 2065087292}
   - component: {fileID: 2065087291}
   - component: {fileID: 2065087290}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72992,7 +73050,7 @@ GameObject:
   - component: {fileID: 2071556037}
   - component: {fileID: 2071556036}
   - component: {fileID: 2071556035}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73102,7 +73160,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2072403068}
   - component: {fileID: 2072403069}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_4_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73169,7 +73227,7 @@ GameObject:
   - component: {fileID: 2072729253}
   - component: {fileID: 2072729252}
   - component: {fileID: 2072729251}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73279,7 +73337,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2073568353}
   - component: {fileID: 2073568354}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_6_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73346,7 +73404,7 @@ GameObject:
   - component: {fileID: 2074628954}
   - component: {fileID: 2074628953}
   - component: {fileID: 2074628952}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73458,7 +73516,7 @@ GameObject:
   - component: {fileID: 2078026056}
   - component: {fileID: 2078026055}
   - component: {fileID: 2078026054}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73570,7 +73628,7 @@ GameObject:
   - component: {fileID: 2081116772}
   - component: {fileID: 2081116771}
   - component: {fileID: 2081116770}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73682,7 +73740,7 @@ GameObject:
   - component: {fileID: 2084967540}
   - component: {fileID: 2084967539}
   - component: {fileID: 2084967538}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73794,7 +73852,7 @@ GameObject:
   - component: {fileID: 2091227028}
   - component: {fileID: 2091227027}
   - component: {fileID: 2091227026}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73906,7 +73964,7 @@ GameObject:
   - component: {fileID: 2094179964}
   - component: {fileID: 2094179963}
   - component: {fileID: 2094179962}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74016,7 +74074,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2098495260}
   - component: {fileID: 2098495261}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_3_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74083,7 +74141,7 @@ GameObject:
   - component: {fileID: 2098528998}
   - component: {fileID: 2098528997}
   - component: {fileID: 2098528996}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74195,7 +74253,7 @@ GameObject:
   - component: {fileID: 2098968861}
   - component: {fileID: 2098968860}
   - component: {fileID: 2098968859}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74307,7 +74365,7 @@ GameObject:
   - component: {fileID: 2102619434}
   - component: {fileID: 2102619433}
   - component: {fileID: 2102619432}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74419,7 +74477,7 @@ GameObject:
   - component: {fileID: 2102797579}
   - component: {fileID: 2102797578}
   - component: {fileID: 2102797577}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74531,7 +74589,7 @@ GameObject:
   - component: {fileID: 2102822291}
   - component: {fileID: 2102822290}
   - component: {fileID: 2102822289}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74641,7 +74699,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2103820593}
   - component: {fileID: 2103820594}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Kare_2_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74683,7 +74741,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tile
   kareTipi: 0
   kuzeyDuvar: 0
-  guneyDuvar: 0
+  guneyDuvar: 1
   doguDuvar: 0
   batiDuvar: 0
   floorVisual: {fileID: 983541789}
@@ -74708,7 +74766,7 @@ GameObject:
   - component: {fileID: 2104489347}
   - component: {fileID: 2104489346}
   - component: {fileID: 2104489345}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FullBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74820,7 +74878,7 @@ GameObject:
   - component: {fileID: 2106635852}
   - component: {fileID: 2106635851}
   - component: {fileID: 2106635850}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74932,7 +74990,7 @@ GameObject:
   - component: {fileID: 2106704716}
   - component: {fileID: 2106704715}
   - component: {fileID: 2106704714}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75044,7 +75102,7 @@ GameObject:
   - component: {fileID: 2110666227}
   - component: {fileID: 2110666226}
   - component: {fileID: 2110666225}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75156,7 +75214,7 @@ GameObject:
   - component: {fileID: 2115291416}
   - component: {fileID: 2115291415}
   - component: {fileID: 2115291414}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75268,7 +75326,7 @@ GameObject:
   - component: {fileID: 2120567595}
   - component: {fileID: 2120567594}
   - component: {fileID: 2120567593}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75380,7 +75438,7 @@ GameObject:
   - component: {fileID: 2122942339}
   - component: {fileID: 2122942338}
   - component: {fileID: 2122942337}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75492,7 +75550,7 @@ GameObject:
   - component: {fileID: 2125050506}
   - component: {fileID: 2125050505}
   - component: {fileID: 2125050504}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75604,7 +75662,7 @@ GameObject:
   - component: {fileID: 2132528462}
   - component: {fileID: 2132528461}
   - component: {fileID: 2132528460}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75716,7 +75774,7 @@ GameObject:
   - component: {fileID: 2133486413}
   - component: {fileID: 2133486412}
   - component: {fileID: 2133486411}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75828,7 +75886,7 @@ GameObject:
   - component: {fileID: 2140157647}
   - component: {fileID: 2140157646}
   - component: {fileID: 2140157645}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75940,7 +75998,7 @@ GameObject:
   - component: {fileID: 2140583463}
   - component: {fileID: 2140583462}
   - component: {fileID: 2140583461}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76052,7 +76110,7 @@ GameObject:
   - component: {fileID: 2143540362}
   - component: {fileID: 2143540361}
   - component: {fileID: 2143540360}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76164,7 +76222,7 @@ GameObject:
   - component: {fileID: 2146164508}
   - component: {fileID: 2146164507}
   - component: {fileID: 2146164506}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76279,3 +76337,4 @@ SceneRoots:
   - {fileID: 1855657884}
   - {fileID: 1097551092}
   - {fileID: 179572779}
+  - {fileID: 747635576}
