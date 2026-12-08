@@ -304,9 +304,10 @@ namespace Forecasters.Kurallar
 
         // Kare merkezinden hedef kare merkezine düz atış. İlk Tam Blok'ta ya da kenar duvarında durur.
         // Köşeyi sadece sıyıran çizgi engellenmez. Çukur atışı engellemez. Başlangıç karesi dahil değil.
-        public static AtisYolu AtisYoluHesapla(Harita harita, Koordinat baslangic, Koordinat hedef)
+        public static AtisYolu AtisYoluHesapla(Harita harita, Koordinat baslangic, Koordinat hedef, Func<Koordinat, Koordinat, bool> engel = null)
         {
             var yol = new AtisYolu();
+            if (engel == null) engel = (a, b) => Engelli(harita, a, b);
             if (baslangic == hedef) return yol;
 
             double dx = hedef.X - baslangic.X, dz = hedef.Z - baslangic.Z;
@@ -322,7 +323,7 @@ namespace Forecasters.Kurallar
                 var k = new Koordinat((int)Math.Floor(px + 0.5), (int)Math.Floor(pz + 0.5));
                 if (k == simdiki) continue;
 
-                if (Engelli(harita, simdiki, k))
+                if (engel(simdiki, k))
                 {
                     yol.Engellendi = true;
                     return yol;
@@ -342,7 +343,7 @@ namespace Forecasters.Kurallar
         }
 
         // nereden -> nereye geçişte engel var mı (harita dışı, Tam Blok, kenar duvarı)
-        private static bool Engelli(Harita harita, Koordinat nereden, Koordinat nereye)
+        public static bool Engelli(Harita harita, Koordinat nereden, Koordinat nereye)
         {
             if (!harita.SinirIcinde(nereye)) return true;
             if (harita.KareTipiAl(nereye) == KareTipi.TamBlok) return true;
@@ -352,9 +353,10 @@ namespace Forecasters.Kurallar
 
         // Seken Lazer: hedef yönünde düz gider; engel/sınıra çarpınca seker (en fazla 4),
         // 4. sekmeden sonra ilk engelde söner. Geçtiği kareleri sırayla döndürür.
-        public static List<Koordinat> SekenLazerYolu(Harita harita, Koordinat baslangic, Koordinat hedef, int maxSekme = SekenLazerMaxSekme)
+        public static List<Koordinat> SekenLazerYolu(Harita harita, Koordinat baslangic, Koordinat hedef, int maxSekme = SekenLazerMaxSekme, Func<Koordinat, Koordinat, bool> engel = null)
         {
             var yol = new List<Koordinat>();
+            if (engel == null) engel = (a, b) => Engelli(harita, a, b);
             double dx = hedef.X - baslangic.X, dz = hedef.Z - baslangic.Z;
             double u = Math.Sqrt(dx * dx + dz * dz);
             if (u < 1e-9) return yol;
@@ -372,7 +374,7 @@ namespace Forecasters.Kurallar
                 var k = new Koordinat((int)Math.Floor(nx + 0.5), (int)Math.Floor(nz + 0.5));
                 if (k == simdiki) { px = nx; pz = nz; continue; }
 
-                if (Engelli(harita, simdiki, k))
+                if (engel(simdiki, k))
                 {
                     if (sekme >= maxSekme) break;
                     sekme++;
@@ -380,8 +382,8 @@ namespace Forecasters.Kurallar
                     if (xDegisti && zDegisti)
                     {
                         // Köşeden çarpma: hangi yandan engellendiğine bak
-                        bool xYan = Engelli(harita, simdiki, new Koordinat(k.X, simdiki.Z));
-                        bool zYan = Engelli(harita, simdiki, new Koordinat(simdiki.X, k.Z));
+                        bool xYan = engel(simdiki, new Koordinat(k.X, simdiki.Z));
+                        bool zYan = engel(simdiki, new Koordinat(simdiki.X, k.Z));
                         if (xYan || !zYan) dx = -dx;
                         if (zYan || !xYan) dz = -dz;
                     }

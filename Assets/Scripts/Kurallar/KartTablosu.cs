@@ -26,6 +26,12 @@ namespace Forecasters.Kurallar
         public HareketEtkisi HareketEtkisi = HareketEtkisi.Yok;
         public bool YonelimSecilir;
         public bool KalintiBirakir;
+        public EtkiZamani EtkiZamani = EtkiZamani.Anlik;
+        public int TickHasari;
+        public bool Stun;
+        public bool AtislariEngeller;
+        public OzelEtki OzelEtki = OzelEtki.Yok;
+        public int BonusHasar;
 
         // Görsel dosya adı (uzantısız); boşsa kart adı
         public string GorselAdi => string.IsNullOrWhiteSpace(Gorsel) ? Ad : Gorsel.Trim();
@@ -48,6 +54,12 @@ namespace Forecasters.Kurallar
             kart.hareketEtkisi = HareketEtkisi;
             kart.yonelimSecilir = YonelimSecilir;
             kart.kalintiBirakir = KalintiBirakir;
+            kart.etkiZamani = EtkiZamani;
+            kart.tickHasari = TickHasari;
+            kart.stunVerir = Stun;
+            kart.atislariEngeller = AtislariEngeller;
+            kart.ozelEtki = OzelEtki;
+            kart.bonusHasar = BonusHasar;
             kart.hasarEtkiYazisi = HasarEtki;
 
             if (HareketEtkisi != HareketEtkisi.Yok && Hasar == 0) kart.kartTipi = CardData.KartTipi.Hareket;
@@ -77,12 +89,18 @@ namespace Forecasters.Kurallar
         public const string ApSilerSutunu = "AP Siler";
         public const string ApCalarSutunu = "AP Çalar";
         public const string KalintiSutunu = "Kalıntı Bırakır";
+        public const string ZamanSutunu = "Etki Zamanı";
+        public const string TickHasariSutunu = "Tick Hasarı";
+        public const string StunSutunu = "Stun";
+        public const string EngelSutunu = "Atışları Engeller";
+        public const string OzelSutunu = "Özel Etki";
+        public const string BonusSutunu = "Bonus Hasar";
 
         public static readonly string[] Basliklar =
         {
             SinifSutunu, AdSutunu, KarakterSutunu, ApSutunu, HasarSutunu, AciklamaSutunu, GorselSutunu,
             HedefSutunu, MenzilSutunu, AlanSutunu, HareketSutunu, YonSutunu, KalkanSutunu, ApSilerSutunu, ApCalarSutunu,
-            KalintiSutunu
+            KalintiSutunu, ZamanSutunu, TickHasariSutunu, StunSutunu, EngelSutunu, OzelSutunu, BonusSutunu
         };
 
         private static readonly Dictionary<string, CardData.KartKategorisi> Kategoriler = new Dictionary<string, CardData.KartKategorisi>
@@ -120,6 +138,20 @@ namespace Forecasters.Kurallar
         {
             { "yok", HareketEtkisi.Yok }, { "", HareketEtkisi.Yok },
             { "hedefegider", HareketEtkisi.HedefeGider }, { "geriteper", HareketEtkisi.GeriTeper },
+        };
+
+        private static readonly Dictionary<string, EtkiZamani> Zamanlar = new Dictionary<string, EtkiZamani>
+        {
+            { "anlik", EtkiZamani.Anlik }, { "aksiyonboyu", EtkiZamani.AksiyonBoyu },
+            { "aksiyonsonu", EtkiZamani.AksiyonSonu }, { "tuzak", EtkiZamani.Tuzak },
+        };
+
+        private static readonly Dictionary<string, OzelEtki> OzelEtkiler = new Dictionary<string, OzelEtki>
+        {
+            { "yok", OzelEtki.Yok }, { "yansiticikalkan", OzelEtki.YansiticiKalkan },
+            { "manakalkani", OzelEtki.ManaKalkani }, { "delicimuhimmat", OzelEtki.DeliciMuhimmat },
+            { "izlimermi", OzelEtki.IzliMermi }, { "korediciatis", OzelEtki.KorEdiciAtis },
+            { "isaretfisegi", OzelEtki.IsaretFisegi }, { "kuyrukatisi", OzelEtki.KuyrukAtisi },
         };
 
         // Büyük/küçük harf, Türkçe karakter, boşluk ve tire farkını yok sayar
@@ -205,6 +237,14 @@ namespace Forecasters.Kurallar
                 tamam &= Esle(Hareketler, Al(HareketSutunu), out s.HareketEtkisi, no, HareketSutunu, hatalar);
                 s.YonelimSecilir = Evet(Al(YonSutunu));
                 s.KalintiBirakir = Evet(Al(KalintiSutunu));
+                s.Stun = Evet(Al(StunSutunu));
+                s.AtislariEngeller = Evet(Al(EngelSutunu));
+                tamam &= Sayi(Al(TickHasariSutunu), out s.TickHasari, no, TickHasariSutunu, hatalar);
+                tamam &= Sayi(Al(BonusSutunu), out s.BonusHasar, no, BonusSutunu, hatalar);
+                string zaman = Al(ZamanSutunu);
+                if (zaman != "") tamam &= Esle(Zamanlar, zaman, out s.EtkiZamani, no, ZamanSutunu, hatalar);
+                string ozel = Al(OzelSutunu);
+                if (ozel != "") tamam &= Esle(OzelEtkiler, ozel, out s.OzelEtki, no, OzelSutunu, hatalar);
 
                 // Hasar: sadece sayıysa (X, "5 kalkan" gibi yazılar 0 sayılır)
                 s.Hasar = int.TryParse(s.HasarEtki, NumberStyles.Integer, CultureInfo.InvariantCulture, out int hs) ? hs : 0;

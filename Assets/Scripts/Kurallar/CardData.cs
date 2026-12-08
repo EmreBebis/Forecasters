@@ -27,6 +27,14 @@ public class CardData : ScriptableObject
     public bool yonelimSecilir; // Ateş Duvarı, Baskı Ateşi, Sarmaşık: yatay/dikey
     public bool kalintiBirakir; // Büyü: hedef merkez kare oyun boyu Büyü Kalıntısı olur
 
+    [Header("Etki (kart tablosundan)")]
+    public EtkiZamani etkiZamani = EtkiZamani.Anlik;
+    public int tickHasari;          // Alanın tick başı hasarı; 0 ise ana hasar kullanılır
+    public bool stunVerir;
+    public bool atislariEngeller;   // Ateş Duvarı
+    public OzelEtki ozelEtki = OzelEtki.Yok;
+    public int bonusHasar;          // İzli Mermi +2, Kuyruk Atışı +3
+
     [Header("GDD - Stun ve AP Manipülasyonu")]
     public int stunMiktari; // Sersemleme (Tick) kaydırması
     public int apSiler; // Örn: EMP Mermisi (2 AP siler)

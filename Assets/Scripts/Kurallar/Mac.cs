@@ -9,41 +9,83 @@ namespace Forecasters.Kurallar
         Aksiyon
     }
 
-    // Bir tick içinde bir oyuncunun hamlesinin sonucu (sunum tarafı bunu oynatır)
+    // Bir tick içinde bir oyuncunun hamlesinin sonucu (sunum tarafı bunu oynatır).
+    // Hamle null ise oyuncu o tick sersemdir (Stun).
     public class TickOlayi
     {
         public int Tick { get; }
+        public int OyuncuNo { get; }
         public Hamle Hamle { get; }
         public Koordinat OncekiKonum { get; }
         public Koordinat SonrakiKonum { get; }
+        public bool Sersem => Hamle == null;
 
         public TickOlayi(int tick, Hamle hamle, Koordinat onceki, Koordinat sonraki)
         {
             Tick = tick;
             Hamle = hamle;
+            OyuncuNo = hamle.OyuncuNo;
             OncekiKonum = onceki;
             SonrakiKonum = sonraki;
         }
+
+        private TickOlayi(int tick, int oyuncuNo, Koordinat konum)
+        {
+            Tick = tick;
+            OyuncuNo = oyuncuNo;
+            OncekiKonum = SonrakiKonum = konum;
+        }
+
+        public static TickOlayi SersemOlayi(int tick, int oyuncuNo, Koordinat konum) => new TickOlayi(tick, oyuncuNo, konum);
     }
 
     // İki oyunculu maçın kural durumu: fazlar, turlar, kuyruklar ve tick çözümleme (GDD 2, 3.2).
-    // Unity'den bağımsız; ileride ağda host bu sınıfı çalıştıracak.
-    public class Mac
+    // Kart etkileri MacEtkileri.cs'de. Unity'den bağımsız; ileride ağda host bu sınıfı çalıştıracak.
+    public partial class Mac
     {
         public const int OyuncuSayisi = 2;
 
         public Harita Harita { get; }
+        public EtkiAyarlari Ayarlar { get; }
         public Faz Faz { get; private set; } = Faz.Hazirlik;
         public int TurNo { get; private set; }
         public int ToplamTick { get; private set; }
 
+        // Maç sonu (GDD 3.12): canı 0'a inen kaybeder, aynı anda ikisi de inerse berabere (Kazanan = 0)
+        public bool Bitti { get; private set; }
+        public int Kazanan { get; private set; }
+
         private readonly OyuncuDurumu[] oyuncular;
         private readonly OyuncuKuyrugu[] kuyruklar;
+
+        // Aksiyondaki zaman çizelgesi: kuyruğun kopyası; null = Stun tick'i (GDD 3.9)
+        private readonly List<Hamle>[] zaman = { new List<Hamle>(), new List<Hamle>() };
+        private readonly int[] planSayisi = new int[OyuncuSayisi];
 
         // Büyü Kalıntısı kareleri: oyun boyu kalır, Kalıntı Patlaması ya da İllüzyon Sıçraması tüketir.
         // Kendi başına hasar vermez.
         private readonly HashSet<Koordinat> kalintilar = new HashSet<Koordinat>();
         public IReadOnlyCollection<Koordinat> Kalintilar => kalintilar;
+
+        public Mac(Harita harita, OyuncuDurumu oyuncu1, OyuncuDurumu oyuncu2, EtkiAyarlari ayarlar = null)
+        {
+            Harita = harita ?? throw new ArgumentNullException(nameof(harita));
+            Ayarlar = ayarlar ?? new EtkiAyarlari();
+            oyuncular = new[] { oyuncu1, oyuncu2 };
+            kuyruklar = new[] { new OyuncuKuyrugu(oyuncu1), new OyuncuKuyrugu(oyuncu2) };
+        }
+
+        public OyuncuDurumu Oyuncu(int oyuncuNo) => oyuncular[Indeks(oyuncuNo)];
+        public OyuncuKuyrugu Kuyruk(int oyuncuNo) => kuyruklar[Indeks(oyuncuNo)];
+
+        // Aksiyondaki güncel zaman çizelgesi (Stun kaydırmaları dahil; null = sersem tick)
+        public IReadOnlyList<Hamle> Zaman(int oyuncuNo) => zaman[Indeks(oyuncuNo)];
+
+        private static int Indeks(int oyuncuNo)
+        {
+            if (oyuncuNo < 1 || oyuncuNo > OyuncuSayisi) throw new ArgumentOutOfRangeException(nameof(oyuncuNo));
+            return oyuncuNo - 1;
+        }
 
         public void KalintiEkle(Koordinat k)
         {
@@ -65,22 +107,6 @@ namespace Forecasters.Kurallar
             return sonuc;
         }
 
-        public Mac(Harita harita, OyuncuDurumu oyuncu1, OyuncuDurumu oyuncu2)
-        {
-            Harita = harita ?? throw new ArgumentNullException(nameof(harita));
-            oyuncular = new[] { oyuncu1, oyuncu2 };
-            kuyruklar = new[] { new OyuncuKuyrugu(oyuncu1), new OyuncuKuyrugu(oyuncu2) };
-        }
-
-        public OyuncuDurumu Oyuncu(int oyuncuNo) => oyuncular[Indeks(oyuncuNo)];
-        public OyuncuKuyrugu Kuyruk(int oyuncuNo) => kuyruklar[Indeks(oyuncuNo)];
-
-        private static int Indeks(int oyuncuNo)
-        {
-            if (oyuncuNo < 1 || oyuncuNo > OyuncuSayisi) throw new ArgumentOutOfRangeException(nameof(oyuncuNo));
-            return oyuncuNo - 1;
-        }
-
         // Yeni hazırlık aşaması: ilk tur hariç tur başı AP eklenir, kuyruklar boşalır.
         public void HazirlikBaslat()
         {
@@ -90,6 +116,7 @@ namespace Forecasters.Kurallar
                 foreach (var o in oyuncular) o.TurBasiYenile();
             }
             foreach (var k in kuyruklar) k.Temizle();
+            foreach (var z in zaman) z.Clear();
             ToplamTick = 0;
             Faz = Faz.Hazirlik;
         }
@@ -99,32 +126,65 @@ namespace Forecasters.Kurallar
         {
             Faz = Faz.Aksiyon;
             ToplamTick = 0;
-            foreach (var k in kuyruklar) ToplamTick = Math.Max(ToplamTick, k.Sayi);
+            for (int i = 0; i < OyuncuSayisi; i++)
+            {
+                zaman[i].Clear();
+                zaman[i].AddRange(kuyruklar[i].Hamleler);
+                planSayisi[i] = zaman[i].Count;
+                ToplamTick = Math.Max(ToplamTick, planSayisi[i]);
+
+                // Kör / Fişek işaretleri biten hazırlık aşaması içindi
+                oyuncular[i].KorEdildi = false;
+                oyuncular[i].FisekIsaretli = false;
+            }
             return ToplamTick;
         }
 
-        // İki oyuncunun N. hamlesi aynı anda işlenir. Tick içi sıra: önce hareketler, sonra diğer etkiler.
+        // Kanca, İllüzyon Sıçraması ve Havalanma atlar: yol üstündeki alanlar sayılmaz, sadece varılan kare
+        private static bool Atlar(CardData kart) =>
+            kart != null && (kart.hedefTipi == HedefTipi.Kanca || kart.hedefTipi == HedefTipi.Kalinti || kart.hedefTipi == HedefTipi.Sicrama);
+
+        // İki oyuncunun N. hamlesi aynı anda işlenir. Tick içi sıra: önce hareketler, sonra kart etkileri ve hasar.
         // Kuyruğu biten oyuncu olduğu karede bekler (olay üretmez).
         public List<TickOlayi> TickOynat(int tick)
         {
             if (Faz != Faz.Aksiyon) throw new InvalidOperationException("Tick sadece aksiyon aşamasında oynatılır.");
 
             var olaylar = new List<TickOlayi>();
+            SonEtkiler = new List<EtkiOlayi>();
+            if (Bitti) return olaylar;
+
+            var hamle = new Hamle[OyuncuSayisi];
+            var sersem = new bool[OyuncuSayisi];
+            var onceki = new Koordinat[OyuncuSayisi];
+            var yurudu = new bool[OyuncuSayisi];
+            for (int i = 0; i < OyuncuSayisi; i++)
+            {
+                onceki[i] = oyuncular[i].Konum;
+                if (tick < zaman[i].Count)
+                {
+                    hamle[i] = zaman[i][tick];
+                    sersem[i] = hamle[i] == null;
+                }
+            }
 
             // 1) Hareketler (temel hareket ve konum değiştiren kartlar)
             for (int i = 0; i < OyuncuSayisi; i++)
             {
-                var kuyruk = kuyruklar[i];
-                if (tick >= kuyruk.Sayi) continue;
-                Hamle h = kuyruk.Hamleler[tick];
+                if (sersem[i])
+                {
+                    olaylar.Add(TickOlayi.SersemOlayi(tick, i + 1, oyuncular[i].Konum));
+                    continue;
+                }
+                Hamle h = hamle[i];
+                if (h == null) continue;
                 bool hareketKarti = h.Tip == HamleTipi.Kart && h.KonumDegistirir;
                 if (h.Tip != HamleTipi.Hareket && !hareketKarti) continue;
 
                 OyuncuDurumu o = oyuncular[i];
-                Koordinat onceki = o.Konum;
                 if (h.Tip == HamleTipi.Hareket)
                 {
-                    if (Harita.TemelAdimGecerliMi(onceki, h.Hedef)) o.Konum = h.Hedef;
+                    if (Harita.TemelAdimGecerliMi(onceki[i], h.Hedef)) o.Konum = h.Hedef;
                 }
                 else if (h.Kart.hedefTipi == HedefTipi.Kalinti)
                 {
@@ -135,30 +195,21 @@ namespace Forecasters.Kurallar
                 {
                     o.Konum = h.SonKonum;
                 }
-                olaylar.Add(new TickOlayi(tick, h, onceki, o.Konum));
+                yurudu[i] = o.Konum != onceki[i] && (h.Tip == HamleTipi.Hareket || !Atlar(h.Kart));
+                olaylar.Add(new TickOlayi(tick, h, onceki[i], o.Konum));
             }
 
-            // 2) Diğer kartlar (hasar vb. etkiler kart etkileri adımında eklenecek)
-            // Önce patlamalar (o tick'te var olan kalıntıları tüketir), sonra yeni kalıntılar
-            var yeniKalintilar = new List<Koordinat>();
-            bool patlama = false;
+            // 2) Diğer kartlar
             for (int i = 0; i < OyuncuSayisi; i++)
             {
-                var kuyruk = kuyruklar[i];
-                if (tick >= kuyruk.Sayi) continue;
-                Hamle h = kuyruk.Hamleler[tick];
-                if (h.Tip != HamleTipi.Kart || h.KonumDegistirir) continue;
-
+                Hamle h = hamle[i];
+                if (h == null || h.Tip != HamleTipi.Kart || h.KonumDegistirir) continue;
                 Koordinat konum = oyuncular[i].Konum;
                 olaylar.Add(new TickOlayi(tick, h, konum, konum));
-
-                if (h.Kart == null) continue;
-                if (h.Kart.alanSekli == AlanSekli.KalintiPatlamasi) patlama = true;
-                Koordinat? merkez = HedefKurallari.KalintiMerkezi(Harita, h.Kart, h.Baslangic, h.Hedef);
-                if (merkez.HasValue) yeniKalintilar.Add(merkez.Value);
             }
-            if (patlama) kalintilar.Clear();
-            foreach (Koordinat k in yeniKalintilar) KalintiEkle(k);
+
+            // 3) Kart etkileri, alanlar, tuzaklar, hasar, stun
+            EtkileriCoz(tick, hamle, onceki, yurudu);
 
             return olaylar;
         }

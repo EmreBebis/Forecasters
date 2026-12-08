@@ -27,6 +27,12 @@ MonoBehaviour:
   hareketEtkisi: 0
   yonelimSecilir: 0
   kalintiBirakir: 0
+  etkiZamani: 3
+  tickHasari: 0
+  stunVerir: 1
+  atislariEngeller: 0
+  ozelEtki: 0
+  bonusHasar: 0
   stunMiktari: 0
   apSiler: 0
   apCalar: 0

@@ -33,5 +33,17 @@ Sütunlar (büyük/küçük harf ve Türkçe karakter farkı önemsiz):
 - Hareket Etkisi ..... Yok | Hedefe Gider | Geri Teper  (kart oyuncuyu taşıyor mu)
 - Yön Seçilir ........ Evet ise oynarken fare tekeriyle yatay/dikey değişir (duvar, hat)
 - Kalkan, AP Siler, AP Çalar ... sayı (boş = 0)
+- Kalıntı Bırakır .... Evet ise büyü, hedef merkez karesinde Büyü Kalıntısı bırakır
+- Etki Zamanı ........ Anlık (boş) | Aksiyon Boyu | Aksiyon Sonu | Tuzak
+    Anlık        : kendi tick'inde bir kez işler (saldırı, kalkan, buff)
+    Aksiyon Boyu : alan kurulur, aksiyon sonuna kadar içinde olan/içinden geçen rakibe her tick hasar verir
+    Aksiyon Sonu : aksiyon aşamasının en sonunda işler (Gecikmeli Yıldırım)
+    Tuzak        : rakip basana kadar haritada kalır, basınca tetiklenip silinir
+- Tick Hasarı ........ alanın tick başı hasarı; boşsa Hasar/Etki sayısı kullanılır (Zehir Bulutu: 1)
+- Stun ............... Evet ise isabet eden rakip sersemler (kuyruğu 1 tick kayar)
+- Atışları Engeller .. Evet ise alan mermi/lazer atışlarını durdurur (Ateş Duvarı)
+- Özel Etki .......... Yok | Yansıtıcı Kalkan | Mana Kalkanı | Delici Mühimmat | İzli Mermi |
+                       Kör Edici Atış | İşaret Fişeği | Kuyruk Atışı
+- Bonus Hasar ........ İzli Mermi'nin sonraki atışa eklediği (+2), Kuyruk Atışı'nın son hamledeki eki (+3)
 
 '#' ile başlayan satırlar yorumdur.

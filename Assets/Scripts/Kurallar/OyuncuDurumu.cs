@@ -2,12 +2,13 @@ using System;
 
 namespace Forecasters.Kurallar
 {
-    // Bir oyuncunun kural durumu (HP, AP). Unity'ye bağımlı değil; testlerden ve ileride ağ host'undan kullanılır.
+    // Bir oyuncunun kural durumu (HP, AP, kalkanlar, işaretler). Unity'ye bağımlı değil; testlerden ve ileride ağ host'undan kullanılır.
     public class OyuncuDurumu
     {
         public int OyuncuNo { get; }
         public int MaxHp { get; }
         public int Hp { get; private set; }
+        public bool Oldu => Hp <= 0;
 
         // Piyonun haritadaki gerçek konumu (aksiyonda güncellenir)
         public Koordinat Konum { get; set; }
@@ -21,6 +22,29 @@ namespace Forecasters.Kurallar
 
         // Bir sonraki tur başında +3'e ek olarak verilecek AP (Stun iadesi, Sifon kazancı vb.)
         public int SonrakiTurEkAp { get; private set; }
+
+        // Enerji Sifonu'nun bir sonraki tur başı kazancından çaldığı AP
+        public int SonrakiTurApKesinti { get; private set; }
+
+        // ---------- Savunma ve işaretler (GDD 3.8, 3.11) ----------
+
+        // Katmanlı Kalkan: kalıcı; tavana (20) ulaşınca Ağır Kalkan
+        public int Kalkan { get; private set; }
+        public bool AgirKalkan { get; private set; }
+
+        // Kendi tick'inden aksiyon sonuna kadar
+        public bool YansiticiAktif { get; set; }
+        public bool ManaKalkaniAktif { get; set; }
+
+        // Delici Mühimmat: kalan delici atış sayısı (tur aşırı taşınır)
+        public int DeliciHak { get; set; }
+
+        // İzli Mermi: bu oyuncuya yapılacak sonraki atışa eklenecek hasar (aksiyon sonunda silinir)
+        public int IzliBonus { get; set; }
+
+        // Sonraki hazırlık aşamasında: rakibin elini göremez / ilk hamlesi rakibe görünür
+        public bool KorEdildi { get; set; }
+        public bool FisekIsaretli { get; set; }
 
         public OyuncuDurumu(int oyuncuNo, int maxHp, int baslangicAp, int turBasiAp, int apTavani)
         {
@@ -53,17 +77,61 @@ namespace Forecasters.Kurallar
             Ap = Math.Min(ApTavani, Ap + miktar);
         }
 
+        // EMP / Mana Kalkanı: havuzda ne kadar varsa o kadar düşer. Düşen miktarı döndürür.
+        public int ApSil(int miktar)
+        {
+            int silinen = Math.Min(Math.Max(0, miktar), Ap);
+            Ap -= silinen;
+            return silinen;
+        }
+
         public void SonrakiTuraApEkle(int miktar)
         {
             if (miktar <= 0) return;
             SonrakiTurEkAp += miktar;
         }
 
+        // Enerji Sifonu: bir sonraki tur başında kazanılacak +3'ten çalar. Çalınan miktarı döndürür.
+        public int SonrakiTurApCal(int miktar)
+        {
+            int calinan = Math.Min(Math.Max(0, miktar), Math.Max(0, TurBasiAp - SonrakiTurApKesinti));
+            SonrakiTurApKesinti += calinan;
+            return calinan;
+        }
+
         // Her yeni hazırlık aşamasının başında (ilk tur hariç) çağrılır. Tavanı aşan kısım kaybolur.
         public void TurBasiYenile()
         {
-            Ap = Math.Min(ApTavani, Ap + TurBasiAp + SonrakiTurEkAp);
+            int kazanc = Math.Max(0, TurBasiAp - SonrakiTurApKesinti) + SonrakiTurEkAp;
+            Ap = Math.Min(ApTavani, Ap + kazanc);
             SonrakiTurEkAp = 0;
+            SonrakiTurApKesinti = 0;
+        }
+
+        // ---------- Can ve kalkan ----------
+
+        public void HpDus(int miktar)
+        {
+            if (miktar <= 0) return;
+            Hp = Math.Max(0, Hp - miktar);
+        }
+
+        public void KalkanEkle(int miktar, EtkiAyarlari a)
+        {
+            if (miktar <= 0) return;
+            Kalkan = Math.Min(a.kalkanTavani, Kalkan + miktar);
+            if (Kalkan >= a.agirKalkanEsigi) AgirKalkan = true;
+        }
+
+        public void KalkanDus(int miktar)
+        {
+            Kalkan = Math.Max(0, Kalkan - Math.Max(0, miktar));
+        }
+
+        public void KalkanKir()
+        {
+            Kalkan = 0;
+            AgirKalkan = false;
         }
     }
 }
