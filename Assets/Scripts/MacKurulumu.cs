@@ -10,6 +10,11 @@ public static class MacKurulumu
     // Oyun sahnesinde elle kurulmuş haritanın kaydı (geçmişte "Sahne haritası" olarak durur)
     public static HaritaVerisi SahneHaritasi;
 
+    // Oyuncuların menüden seçtiği desteler; null = oyun sahnesindeki DeckManager destesi
+    public static KayitliDeste Deste1, Deste2;
+
+    public static KayitliDeste Deste(int oyuncuNo) => oyuncuNo == 1 ? Deste1 : Deste2;
+
     public static string KarakterAdi(CardData.KarakterSinifi k) =>
         k == CardData.KarakterSinifi.Buyucu ? "Büyücü" : k == CardData.KarakterSinifi.KeskinNisanci ? "Keskin Nişancı" : "";
 

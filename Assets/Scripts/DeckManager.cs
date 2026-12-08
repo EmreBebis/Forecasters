@@ -10,7 +10,7 @@ public class DeckManager : MonoBehaviour
 {
     public static DeckManager instance;
 
-    [Header("Desteler (Forecasters > Deste Düzenleyici ile atanır)")]
+    [Header("Desteler (menüden seçilmediyse bunlar; Forecasters > Deste Düzenleyici ile atanır)")]
     public DesteTanimi oyuncu1Destesi;
     public DesteTanimi oyuncu2Destesi;
     public int elBoyutu = Deste<CardData>.VarsayilanElBoyutu;
@@ -22,6 +22,7 @@ public class DeckManager : MonoBehaviour
     public GameObject kartSablonuPrefab;
 
     private readonly Deste<CardData>[] desteler = new Deste<CardData>[2];
+    private readonly CardData.KarakterSinifi[] karakterler = new CardData.KarakterSinifi[2];
 
     void Awake()
     {
@@ -29,9 +30,22 @@ public class DeckManager : MonoBehaviour
         int tohum = System.Environment.TickCount;
         for (int i = 0; i < desteler.Length; i++)
         {
-            DesteTanimi tanim = DesteTanimiGetir(i + 1);
-            if (tanim == null) Debug.LogWarning($"DeckManager: Oyuncu {i + 1} için deste atanmamış.");
-            desteler[i] = new Deste<CardData>(tanim != null ? tanim.KartListesi() : new List<CardData>(), tohum + i * 7919);
+            List<CardData> liste;
+            KayitliDeste secilen = MacKurulumu.Deste(i + 1);
+            if (secilen != null)
+            {
+                // Menüden seçilen kayıtlı deste
+                liste = secilen.KartListesi(OyunVerisi.KartBul);
+                karakterler[i] = secilen.karakter;
+            }
+            else
+            {
+                DesteTanimi tanim = DesteTanimiGetir(i + 1);
+                if (tanim == null) Debug.LogWarning($"DeckManager: Oyuncu {i + 1} için deste atanmamış.");
+                liste = tanim != null ? tanim.KartListesi() : new List<CardData>();
+                karakterler[i] = tanim != null ? tanim.karakter : CardData.KarakterSinifi.Tumu;
+            }
+            desteler[i] = new Deste<CardData>(liste, tohum + i * 7919);
         }
     }
 
@@ -51,11 +65,7 @@ public class DeckManager : MonoBehaviour
     public DesteTanimi DesteTanimiGetir(int oyuncuNo) => oyuncuNo == 1 ? oyuncu1Destesi : oyuncu2Destesi;
 
     // Oyuncunun karakteri destesinden gelir
-    public CardData.KarakterSinifi Karakter(int oyuncuNo)
-    {
-        DesteTanimi tanim = DesteTanimiGetir(oyuncuNo);
-        return tanim != null ? tanim.karakter : CardData.KarakterSinifi.Tumu;
-    }
+    public CardData.KarakterSinifi Karakter(int oyuncuNo) => karakterler[oyuncuNo - 1];
 
     private void FazDegisti(OyunDurumu durum)
     {
