@@ -86,7 +86,10 @@ public class CardManager : MonoBehaviour
         DetayGoster(kart);
         KartSecildi?.Invoke();
 
+        // Kartın sahibinin piyonu seçilir: hedefler onun son konumundan gösterilir
         MouseController mc = FindAnyObjectByType<MouseController>();
+        if (mc != null) mc.PiyonSec(sahip, sessiz: true);
+
         if (!HedefKurallari.HedefGerekir(kart) && mc != null && GameManager.instance != null)
         {
             mc.KartiHedefle(GameManager.instance.KuyrukGetir(sahip).SanalKonum);

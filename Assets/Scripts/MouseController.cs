@@ -37,6 +37,9 @@ public class MouseController : MonoBehaviour
         if (gm == null || gm.Mac == null || Mouse.current == null) return;
         if (!gm.HazirliktaMi) return;
 
+        // Her zaman bir oyuncu seçili olsun (kimi kontrol ettiğin belli olsun)
+        if (seciliPiyon == null) PiyonSec(1, sessiz: true);
+
         bool sol = Mouse.current.leftButton.wasPressedThisFrame;
         bool sag = Mouse.current.rightButton.wasPressedThisFrame;
         if (!sol && !sag) return;
@@ -114,12 +117,22 @@ public class MouseController : MonoBehaviour
 
     // ---------- İşlemler (testlerden de çağrılabilir) ----------
 
-    public void PiyonSec(int oyuncuNo)
+    public void PiyonSec(int oyuncuNo, bool sessiz = false)
     {
+        if (gm == null) gm = GameManager.instance;
         seciliPiyon = gm.PiyonGetir(oyuncuNo);
         sonIslemYapanOyuncu = oyuncuNo;
-        Bildirim.Goster($"Oyuncu {oyuncuNo} seçildi");
+        if (sessiz) return;
+        string karakter = KarakterAdi(gm.OyuncuGetir(oyuncuNo)?.Karakter ?? CardData.KarakterSinifi.Tumu);
+        Bildirim.Goster($"Oyuncu {oyuncuNo}{karakter} seçildi");
     }
+
+    private static string KarakterAdi(CardData.KarakterSinifi k) => k switch
+    {
+        CardData.KarakterSinifi.Buyucu => " (Büyücü)",
+        CardData.KarakterSinifi.KeskinNisanci => " (Keskin Nişancı)",
+        _ => ""
+    };
 
     public EklemeSonucu HareketEkle(Koordinat hedef)
     {

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Forecasters.Kurallar;
 
-// Her oyuncunun kuyruğundaki hareketleri bir hayaletle önizler.
+// Her oyuncunun kuyruğundaki hareketleri (hareket kartları dahil) bir hayaletle önizler.
 // Kuyruk değiştikçe rota yeniden kurulur; aksiyon başlayınca hayaletler kaldırılır.
 public class HayaletYoneticisi : MonoBehaviour
 {
@@ -42,10 +42,14 @@ public class HayaletYoneticisi : MonoBehaviour
 
         if (gm.HazirliktaMi && piyon != null)
         {
+            // Her hamlenin bitiş karesi (hareket kartları dahil); yerinde kalan kart hamlesi bekleme olur
+            bool konumDegisti = false;
             foreach (Hamle h in gm.KuyrukGetir(no).Hamleler)
             {
-                if (h.Tip == HamleTipi.Hareket) noktalar.Add(piyon.KareMerkezi(h.Hedef));
+                noktalar.Add(piyon.KareMerkezi(h.SonKonum));
+                if (h.KonumDegistirir) konumDegisti = true;
             }
+            if (!konumDegisti) noktalar.Clear();
         }
 
         if (noktalar.Count == 0)
