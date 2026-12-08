@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Forecasters.Kurallar;
@@ -63,7 +64,7 @@ public class GameManager : MonoBehaviour
             o1.Karakter = DeckManager.instance.Karakter(1);
             o2.Karakter = DeckManager.instance.Karakter(2);
         }
-        Mac = new Mac(GridManager.instance.Model, o1, o2);
+        Mac = new Mac(GridManager.instance.Model, o1, o2, ayarlar.etki);
 
         HazirlikAsamasinaGec();
     }
@@ -116,21 +117,55 @@ public class GameManager : MonoBehaviour
 
     IEnumerator AksiyonuOynat(int tickSayisi)
     {
-        for (int t = 0; t < tickSayisi; t++)
+        for (int t = 0; t < tickSayisi && !Mac.Bitti; t++)
         {
             foreach (TickOlayi olay in Mac.TickOynat(t))
             {
-                Debug.Log($"<color=magenta>[Tick {t + 1}]</color> {olay.Hamle}");
+                Debug.Log($"<color=magenta>[Tick {t + 1}]</color> {(olay.Sersem ? $"Oyuncu {olay.OyuncuNo}: SERSEM" : olay.Hamle.ToString())}");
                 if (olay.SonrakiKonum != olay.OncekiKonum)
                 {
-                    GridMovement piyon = PiyonGetir(olay.Hamle.OyuncuNo);
+                    GridMovement piyon = PiyonGetir(olay.OyuncuNo);
                     if (piyon != null) piyon.KonumaGit(olay.SonrakiKonum);
                 }
             }
-            yield return new WaitForSeconds(ayarlar.tickSuresi);
+            // Piyonlar yeni karelerine varınca etkiler (hasar, kalkan, stun...) gösterilir
+            List<EtkiOlayi> etkiler = Mac.SonEtkiler;
+            yield return new WaitForSeconds(ayarlar.tickSuresi * 0.45f);
+            EtkileriBildir(etkiler);
+            yield return new WaitForSeconds(ayarlar.tickSuresi * 0.55f);
+        }
+
+        if (!Mac.Bitti)
+        {
+            // Aksiyon sonu: Gecikmeli Yıldırım patlar, alanlar silinir
+            List<EtkiOlayi> son = Mac.AksiyonSonu();
+            if (son.Count > 0)
+            {
+                EtkileriBildir(son);
+                yield return new WaitForSeconds(ayarlar.tickSuresi);
+            }
+        }
+
+        if (Mac.Bitti)
+        {
+            Debug.Log($"<color=yellow>--- MAÇ BİTTİ: {(Mac.Kazanan == 0 ? "Berabere" : $"Oyuncu {Mac.Kazanan} kazandı")} ---</color>");
+            MacBitti?.Invoke(Mac.Kazanan);
+            yield break;
         }
 
         HazirlikAsamasinaGec();
+    }
+
+    // Kart etkileri olunca (sunum katmanı dinler)
+    public event Action<List<EtkiOlayi>> EtkilerOldu;
+    // Maç bitti: kazanan oyuncu (0 = berabere)
+    public event Action<int> MacBitti;
+
+    private void EtkileriBildir(List<EtkiOlayi> etkiler)
+    {
+        foreach (EtkiOlayi e in etkiler) Debug.Log($"<color=orange>{e}</color>");
+        EtkilerOldu?.Invoke(etkiler);
+        KuyrukGuncellendi(); // AP yazısı (EMP, Mana Kalkanı)
     }
 
     // Girdi tarafı kuyruğa ekleme/geri alma yaptıktan sonra çağırır

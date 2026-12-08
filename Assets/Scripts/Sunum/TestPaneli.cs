@@ -16,6 +16,15 @@ public class TestPaneli : MonoBehaviour
     private Button gecButonu;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Baslat()
+    {
+        Kur();
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= SahneYuklendi;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += SahneYuklendi;
+    }
+
+    private static void SahneYuklendi(UnityEngine.SceneManagement.Scene s, UnityEngine.SceneManagement.LoadSceneMode m) => Kur();
+
     private static void Kur()
     {
         if (FindAnyObjectByType<GameManager>() == null || FindAnyObjectByType<TestPaneli>() != null) return;

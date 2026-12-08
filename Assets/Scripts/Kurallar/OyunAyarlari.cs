@@ -20,6 +20,9 @@ namespace Forecasters.Kurallar
         [Tooltip("Aksiyon aşamasında bir tick'in ekranda kaç saniye süreceği")]
         [Min(0.1f)] public float tickSuresi = 1f;
 
+        [Header("Kart Etkileri (kalkan, yansıtma, mesafe bonusu...)")]
+        public EtkiAyarlari etki = new EtkiAyarlari();
+
         public OyuncuDurumu YeniOyuncu(int oyuncuNo)
         {
             return new OyuncuDurumu(oyuncuNo, baslangicHp, baslangicAp, turBasiAp, apTavani);
