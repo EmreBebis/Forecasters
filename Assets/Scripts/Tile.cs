@@ -62,9 +62,15 @@ public class Tile : MonoBehaviour
         GorselleriGuncelle();
     }
 
+    // OnValidate içinde SetActive uyarı ürettiği için güncelleme bir sonraki editör karesine ertelenir
     private void OnValidate()
     {
-        GorselleriGuncelle();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.delayCall += () =>
+        {
+            if (this != null) GorselleriGuncelle();
+        };
+#endif
     }
 
     public void GorselleriGuncelle()

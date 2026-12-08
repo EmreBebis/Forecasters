@@ -193,11 +193,7 @@ public class MouseController : MonoBehaviour
 
     // ---------- Yardımcılar ----------
 
-    private static string KartAdi(CardData kart)
-    {
-        if (kart == null) return "Kart";
-        return string.IsNullOrEmpty(kart.kartAdi) ? kart.name : kart.kartAdi;
-    }
+    private static string KartAdi(CardData kart) => CardManager.KartAdi(kart);
 
     // Arayüz panellerinin görselleri ekranın çoğunu kapladığı için sadece tıklanabilir öğeler (kart, buton) sayılır
     private readonly List<RaycastResult> uiSonuclari = new List<RaycastResult>();
