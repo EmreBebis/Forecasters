@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: "Katmanl\u0131 Kalkan"
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: "Katmanl\u0131 Kalkan"
+  aciklama: "Kal\u0131c\u0131 5 kalkan verir (hasar\u0131n %50'sini emer). Toplam kalkan 20'ye ula\u015F\u0131rsa \"A\u011F\u0131r Kalkan\" formuna ge\xE7er."
+  hasarEtkiYazisi: 5 kalkan
+  kartGorseli: {fileID: 21300000, guid: 15f6c3ef148ed6547a2e1ec7efa3bbe4, type: 3}
+  sinifKisitlamasi: 0
+  kategori: 2
+  apBedeli: 2
+  hasar: 0
+  kalkan: 5
+  menzil: 0
+  hedefTipi: 1
+  alanSekli: 10
+  hareketEtkisi: 0
+  yonelimSecilir: 0
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 1

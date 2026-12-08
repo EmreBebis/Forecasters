@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: "\u0130ll\xFCzyon S\u0131\xE7ramas\u0131"
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: "\u0130ll\xFCzyon S\u0131\xE7ramas\u0131"
+  aciklama: "Haritadaki \"B\xFCy\xFC Kal\u0131nt\u0131s\u0131\" zeminlerinden birine an\u0131nda \u0131\u015F\u0131nlan\u0131r. Sonras\u0131nda o kal\u0131nt\u0131 yok olur."
+  hasarEtkiYazisi: X
+  kartGorseli: {fileID: 21300000, guid: 166411308f966dd48af26b0a65398eb2, type: 3}
+  sinifKisitlamasi: 1
+  kategori: 1
+  apBedeli: 3
+  hasar: 0
+  kalkan: 0
+  menzil: 0
+  hedefTipi: 7
+  alanSekli: 9
+  hareketEtkisi: 1
+  yonelimSecilir: 0
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 2

@@ -58,6 +58,11 @@ public class GameManager : MonoBehaviour
         OyuncuDurumu o2 = ayarlar.YeniOyuncu(2);
         o1.Konum = player1.Konum;
         o2.Konum = player2.Konum;
+        if (DeckManager.instance != null)
+        {
+            o1.Karakter = DeckManager.instance.Karakter(1);
+            o2.Karakter = DeckManager.instance.Karakter(2);
+        }
         Mac = new Mac(GridManager.instance.Model, o1, o2);
 
         HazirlikAsamasinaGec();

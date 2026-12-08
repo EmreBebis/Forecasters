@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: Havalanma
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: Havalanma
+  aciklama: "Karakteri havaland\u0131rarak normalde ge\xE7ilemeyen engellerin veya harita bo\u015Fluklar\u0131n\u0131n \xFCzerinden 1 Tick i\xE7erisinde atlamas\u0131n\u0131 sa\u011Flar."
+  hasarEtkiYazisi: X
+  kartGorseli: {fileID: 21300000, guid: 43182ad46ca9a45439790f5abca6bcd1, type: 3}
+  sinifKisitlamasi: 1
+  kategori: 1
+  apBedeli: 2
+  hasar: 0
+  kalkan: 0
+  menzil: 0
+  hedefTipi: 6
+  alanSekli: 9
+  hareketEtkisi: 1
+  yonelimSecilir: 0
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 2

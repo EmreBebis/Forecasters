@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: "Yans\u0131t\u0131c\u0131 Kalkan"
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: "Yans\u0131t\u0131c\u0131 Kalkan"
+  aciklama: "Aksiyon a\u015Famas\u0131 boyunca aktif kal\u0131r. O tur al\u0131nan ilk sald\u0131r\u0131y\u0131 engeller ve rakibe hasar olarak yans\u0131t\u0131r. Yans\u0131t\u0131lan hasar her zaman 6'd\u0131r."
+  hasarEtkiYazisi: 6
+  kartGorseli: {fileID: 21300000, guid: 77fee23ce2e75f44d9ef076490a70019, type: 3}
+  sinifKisitlamasi: 0
+  kategori: 2
+  apBedeli: 2
+  hasar: 6
+  kalkan: 0
+  menzil: 0
+  hedefTipi: 1
+  alanSekli: 10
+  hareketEtkisi: 0
+  yonelimSecilir: 0
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 0

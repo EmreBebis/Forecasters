@@ -10,17 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
-  m_Name: AlevDalgasi_Data
-  m_EditorClassIdentifier: Assembly-CSharp::CardData
-  kartAdi: "Alev Dalgas\u0131"
-  aciklama: "B\xFCy\xFCc\xFCn\xFCn \xF6n\xFCndeki 1 kareden ba\u015Flay\u0131p ileriye do\u011Fru 3 kare boyunca \"V\" \u015Feklinde (koni) yay\u0131lan alan b\xFCy\xFCs\xFC."
-  kartGorseli: {fileID: 457043109474937771, guid: f40d9e2c1b680eb4bb613ed87dc94f4e, type: 3}
-  sinifKisitlamasi: 1
-  kategori: 0
-  apBedeli: 2
-  hasar: 4
+  m_Name: "Bask\u0131 Ate\u015Fi"
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: "Bask\u0131 Ate\u015Fi"
+  aciklama: "Se\xE7ilen koridoru t\xFCm aksiyon a\u015Famas\u0131 boyunca kapat\u0131r. Oradan ge\xE7en veya duran rakibe an\u0131nda hasar verir. Koridorda kal\u0131nan her tick i\xE7in hasar verir. Yeni haz\u0131rl\u0131k a\u015Famas\u0131nda etkisi silinir."
+  hasarEtkiYazisi: 8
+  kartGorseli: {fileID: 21300000, guid: 8ddfa23d1b4cf1e40a187976cdbd6fe3, type: 3}
+  sinifKisitlamasi: 0
+  kategori: 2
+  apBedeli: 4
+  hasar: 8
   kalkan: 0
-  menzil: 3
+  menzil: 0
+  hedefTipi: 0
+  alanSekli: 4
+  hareketEtkisi: 0
+  yonelimSecilir: 1
   stunMiktari: 0
   apSiler: 0
   apCalar: 0

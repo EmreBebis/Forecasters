@@ -6651,22 +6651,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4363212a4d74858479305e4604752abf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeckManager
-  anaDeste:
-  - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
-  - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
-  - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
+  oyuncu1Destesi: {fileID: 11400000, guid: 8b4df55d993188e448a54ae22a094c7d, type: 2}
+  oyuncu2Destesi: {fileID: 11400000, guid: 79b35174dccbb1e498d3df2f839b75ac, type: 2}
   elBoyutu: 5
   desteSayaciText: {fileID: 484689514}
   oyuncu1ElPaneli: {fileID: 296120357}
@@ -18381,7 +18367,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 28
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -28330,6 +28316,7 @@ MonoBehaviour:
   detayResmi: {fileID: 934907182}
   seciliKart: {fileID: 0}
   seciliKartSahibi: 1
+  seciliGorunum: {fileID: 0}
 --- !u!4 &774447595
 Transform:
   m_ObjectHideFlags: 0

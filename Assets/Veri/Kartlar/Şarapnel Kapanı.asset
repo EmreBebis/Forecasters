@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: "\u015Earapnel Kapan\u0131"
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: "\u015Earapnel Kapan\u0131"
+  aciklama: "Biti\u015Fikteki kareye g\xF6r\xFCnmez tuzak kurar. Bas\u0131l\u0131rsa hasar ve Stun verir. Rakip bas\u0131nca tetiklenir ve haritadan silinir."
+  hasarEtkiYazisi: 4
+  kartGorseli: {fileID: 21300000, guid: 3407548f6818c3e48a3dad385bc653b5, type: 3}
+  sinifKisitlamasi: 2
+  kategori: 1
+  apBedeli: 2
+  hasar: 4
+  kalkan: 0
+  menzil: 0
+  hedefTipi: 2
+  alanSekli: 0
+  hareketEtkisi: 0
+  yonelimSecilir: 0
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 0

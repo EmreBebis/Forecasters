@@ -7,6 +7,7 @@ public class CardData : ScriptableObject
     [Header("Temel Bilgiler")]
     public string kartAdi;
     [TextArea(2, 3)] public string aciklama;
+    public string hasarEtkiYazisi; // Kartta görünen hasar/etki (ör. "4", "X", "5 kalkan")
     public Sprite kartGorseli;
 
     [Header("Deste ve Sınıf Kuralları")]

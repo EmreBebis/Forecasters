@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: "\u0130\u015Faret Fi\u015Fe\u011Fi"
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: "\u0130\u015Faret Fi\u015Fe\u011Fi"
+  aciklama: "Menzil s\u0131n\u0131r\u0131 olmaks\u0131z\u0131n 2x2'lik bir alana at\u0131l\u0131r. \u0130sabet eden rakibi i\u015Faretler; bir sonraki haz\u0131rl\u0131k a\u015Famas\u0131nda rakibin yapaca\u011F\u0131 ilk hamle haritada \u015Feffaf bir sil\xFCet olarak g\xF6r\xFCn\xFCr."
+  hasarEtkiYazisi: X
+  kartGorseli: {fileID: 21300000, guid: 92aec566d1cdd3a4294241b2954f6e22, type: 3}
+  sinifKisitlamasi: 2
+  kategori: 0
+  apBedeli: 1
+  hasar: 0
+  kalkan: 0
+  menzil: 0
+  hedefTipi: 0
+  alanSekli: 1
+  hareketEtkisi: 0
+  yonelimSecilir: 0
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 3

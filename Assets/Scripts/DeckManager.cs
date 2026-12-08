@@ -10,9 +10,9 @@ public class DeckManager : MonoBehaviour
 {
     public static DeckManager instance;
 
-    [Header("Deste")]
-    [Tooltip("İki oyuncu da şimdilik bu listeden kendi karıştırılmış destesini kurar")]
-    public List<CardData> anaDeste = new List<CardData>();
+    [Header("Desteler (Forecasters > Deste Düzenleyici ile atanır)")]
+    public DesteTanimi oyuncu1Destesi;
+    public DesteTanimi oyuncu2Destesi;
     public int elBoyutu = Deste<CardData>.VarsayilanElBoyutu;
 
     [Header("Arayüz Bağlantıları")]
@@ -28,7 +28,11 @@ public class DeckManager : MonoBehaviour
         instance = this;
         int tohum = System.Environment.TickCount;
         for (int i = 0; i < desteler.Length; i++)
-            desteler[i] = new Deste<CardData>(anaDeste, tohum + i * 7919);
+        {
+            DesteTanimi tanim = DesteTanimiGetir(i + 1);
+            if (tanim == null) Debug.LogWarning($"DeckManager: Oyuncu {i + 1} için deste atanmamış.");
+            desteler[i] = new Deste<CardData>(tanim != null ? tanim.KartListesi() : new List<CardData>(), tohum + i * 7919);
+        }
     }
 
     void Start()
@@ -43,6 +47,15 @@ public class DeckManager : MonoBehaviour
     }
 
     public Deste<CardData> DesteGetir(int oyuncuNo) => desteler[oyuncuNo - 1];
+
+    public DesteTanimi DesteTanimiGetir(int oyuncuNo) => oyuncuNo == 1 ? oyuncu1Destesi : oyuncu2Destesi;
+
+    // Oyuncunun karakteri destesinden gelir
+    public CardData.KarakterSinifi Karakter(int oyuncuNo)
+    {
+        DesteTanimi tanim = DesteTanimiGetir(oyuncuNo);
+        return tanim != null ? tanim.karakter : CardData.KarakterSinifi.Tumu;
+    }
 
     private void FazDegisti(OyunDurumu durum)
     {

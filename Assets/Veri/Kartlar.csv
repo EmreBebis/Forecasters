@@ -1,0 +1,27 @@
+﻿# Forecasters kart tablosu. Yeni kart = yeni satır, sonra Unity'de Forecasters > Kartları Güncelle.
+# Görsel boşsa Assets/Cards içinde kart adıyla aynı PNG aranır. Ayrıntı: Assets/Veri/KartTablosu_Okubeni.txt
+Kart Sınıfı;Kart Adı;Ait Olduğu Karakter;AP;Hasar/Etki;Açıklama;Görsel;Hedef Tipi;Menzil;Alan Şekli;Hareket Etkisi;Yön Seçilir;Kalkan;AP Siler;AP Çalar
+Standard;Yansıtıcı Kalkan;Tümü;2;6;Aksiyon aşaması boyunca aktif kalır. O tur alınan ilk saldırıyı engeller ve rakibe hasar olarak yansıtır. Yansıtılan hasar her zaman 6'dır.;;Kendine;;Yok;Yok;;;;
+Standard;Katmanlı Kalkan;Tümü;2;5 kalkan;"Kalıcı 5 kalkan verir (hasarın %50'sini emer). Toplam kalkan 20'ye ulaşırsa ""Ağır Kalkan"" formuna geçer.";;Kendine;;Yok;Yok;;5;;
+Standard;Baskı Ateşi;Tümü;4;8;Seçilen koridoru tüm aksiyon aşaması boyunca kapatır. Oradan geçen veya duran rakibe anında hasar verir. Koridorda kalınan her tick için hasar verir. Yeni hazırlık aşamasında etkisi silinir.;;Kare;;Hat;Yok;Evet;;;
+Standard;Çapraz İlerleme;Tümü;1;X;Çapraz şekilde 1 kare hareket etmeyi sağlar.;Fil;Çapraz;;Hareket;Hedefe Gider;;;;
+Character;İşaret Fişeği;Keskin Nişancı;1;X;"Menzil sınırı olmaksızın 2x2'lik bir alana atılır. İsabet eden rakibi işaretler; bir sonraki hazırlık aşamasında rakibin yapacağı ilk hamle haritada şeffaf bir silüet olarak görünür.";;Kare;;2x2;Yok;;;;
+Character;Seken Lazer;Keskin Nişancı;4;10;"Serbest açıyla ateşlenir; bir şeye çarpana kadar düz gider. Engellerden veya harita sınırından toplam en fazla 4 kez seker. Çarptığı ilk rakibe hasar verir ve durur.";;Kare;;Seken Lazer;Yok;;;;
+Special;Delici Mühimmat;Keskin Nişancı;1;X;"Kendini buff'lar; sonraki 3 atışı engelleri delip geçer. Etki tur aşırı taşınır; Tam Blok hariç engelleri ve rakibi delip yoluna devam eder.";;Kendine;;Yok;Yok;;;;
+Special;Geri Tepen Namlu;Keskin Nişancı;1;2;Ateşlenen yönün tam tersine 1 kare geri sıçratır. Pasif yeteneği desteklemek için mesafe açar.;;Kare;;Mermi Çizgisi;Geri Teper;;;;
+Special;İzli Mermi;Keskin Nişancı;1;2;Rakibi işaretler. Aynı aksiyon aşamasında bu hedefe yapılacak bir sonraki atışın hasarı +2 artar.;;Kare;;Mermi Çizgisi;Yok;;;;
+Special;Şarapnel Kapanı;Keskin Nişancı;2;4;Bitişikteki kareye görünmez tuzak kurar. Basılırsa hasar ve Stun verir. Rakip basınca tetiklenir ve haritadan silinir.;;Bitişik;;Tek Kare;Yok;;;;
+Special;EMP Mermisi;Keskin Nişancı;2;2;Hedefin 2 AP'sini anında siler.;;Kare;;Mermi Çizgisi;Yok;;;2;
+Special;Taktiksel Kanca;Keskin Nişancı;2;X;Hedeflenen engele atılır ve karakteri 1 Tick içerisinde o noktanın dibine hızla çeker.;;Kanca;;Hareket;Hedefe Gider;;;;
+Special;Kör Edici Atış;Keskin Nişancı;2;2;İsabet ederse, rakip bir sonraki hazırlık aşamasında senin elindeki kartları göremez.;;Kare;;Mermi Çizgisi;Yok;;;;
+Special;Kuyruk Atışı;Keskin Nişancı;2;2;Eğer eylem kuyruğunun tam olarak en sonuncu hamlesi olarak planlanırsa ekstra +3 hasar verir.;;Kare;;Mermi Çizgisi;Yok;;;;
+Character;Alev Dalgası;Büyücü;2;4;"Büyücünün önündeki 1 kareden başlayıp ileriye doğru 3 kare boyunca ""V"" şeklinde (koni) yayılan alan büyüsü.";;Yön;;Koni;Yok;;;;
+Character;Gecikmeli Yıldırım;Büyücü;3;10;Menzil içindeki tek bir kareye işaretlenir. Aksiyon aşamasının en sonunda patlar ve o karede olan hedefe hasar verir.;;Kare;4;Tek Kare;Yok;;;;
+Special;Sarmaşık Koridoru;Büyücü;4;6;Map'i kesen 2 sarmaşık hattı çeker (3 kare boşluklu). Geçen hasar ve Stun yer. Tur sonu silinir.;;Kare;;Sarmaşık Hatları;Yok;Evet;;;
+Special;Enerji Sifonu;Büyücü;2;2;3 kare menzili vardır. İsabet ederse hasar vurur ve rakibin bir sonraki tur kazanacağı 2 AP'yi çalar.;;Kare;3;Tek Kare;Yok;;;;2
+Special;Ateş Duvarı;Büyücü;2;4;İstenilen yönde 3x1 boyutunda kurulur. Fiziksel atışları engeller, içinden geçen hasar alır. Tur sonu silinir.;;Kare;4;Duvar 3x1;Yok;Evet;;;
+Special;Zehir Bulutu;Büyücü;2;X;5 kare uzağa kadar 2x2 alana atılır. İçinde kalınan veya geçilen her Tick için 1 hasar verir. Tur sonu silinir.;;Kare;5;2x2;Yok;;;;
+Special;Mana Kalkanı;Büyücü;1;X;O tur alınan hasarı Can yerine AP havuzundan düşürür (1 Hasar = 1 AP). AP biterse artan hasar cana yansır.;;Kendine;;Yok;Yok;;;;
+Special;İllüzyon Sıçraması;Büyücü;3;X;"Haritadaki ""Büyü Kalıntısı"" zeminlerinden birine anında ışınlanır. Sonrasında o kalıntı yok olur.";;Kalıntı;;Hareket;Hedefe Gider;;;;
+Special;Kalıntı Patlaması;Büyücü;3;4;"Haritadaki ""Büyü Kalıntısı"" zeminlerini patlatır. Kalıntı karesi ve bitişiğindeki hedefler hasar alır. Kalıntılar silinir.";;Kendine;;Kalıntı Patlaması;Yok;;;;
+Special;Havalanma;Büyücü;2;X;Karakteri havalandırarak normalde geçilemeyen engellerin veya harita boşluklarının üzerinden 1 Tick içerisinde atlamasını sağlar.;;Sıçrama;;Hareket;Hedefe Gider;;;;

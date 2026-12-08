@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: Geri Tepen Namlu
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: Geri Tepen Namlu
+  aciklama: "Ate\u015Flenen y\xF6n\xFCn tam tersine 1 kare geri s\u0131\xE7rat\u0131r. Pasif yetene\u011Fi desteklemek i\xE7in mesafe a\xE7ar."
+  hasarEtkiYazisi: 2
+  kartGorseli: {fileID: 21300000, guid: f7a8db9eb15e21f4aad2c799647548e8, type: 3}
+  sinifKisitlamasi: 2
+  kategori: 1
+  apBedeli: 1
+  hasar: 2
+  kalkan: 0
+  menzil: 0
+  hedefTipi: 0
+  alanSekli: 6
+  hareketEtkisi: 2
+  yonelimSecilir: 0
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 0

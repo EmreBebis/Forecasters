@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b4fd82d1c459134e9ee1a878329e31a, type: 3}
+  m_Name: "B\xFCy\xFCc\xFC Destesi"
+  m_EditorClassIdentifier: Forecasters.Kurallar::DesteTanimi
+  desteAdi: "B\xFCy\xFCc\xFC Destesi"
+  karakter: 1
+  kartlar:
+  - kart: {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: ac997a8ca6cdf5845a885ccea23b6bfe, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: 16db7533cfe0a534da4db25d3e9ea1bf, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: 82cb35577054eba47972c5ebbc009506, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: ffaea3dc3517813468bd7de22dc010c6, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: a2854278b8edc4e4e8a59403c0985681, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: a0805a1e4a5d50c418f996632c7256a4, type: 2}
+    adet: 1
+  - kart: {fileID: 11400000, guid: e5a72343e214e0642be9844dc0dcd696, type: 2}
+    adet: 4
+  - kart: {fileID: 11400000, guid: 68b5b8157670a004c9e4a752ff9ef048, type: 2}
+    adet: 4
+  - kart: {fileID: 11400000, guid: 3a07e4d7895c6254e83b14d2e19af83a, type: 2}
+    adet: 4
+  - kart: {fileID: 11400000, guid: 0bfd5452d5c17944a8c2f17c6f15512c, type: 2}
+    adet: 4
