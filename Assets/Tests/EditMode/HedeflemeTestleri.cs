@@ -175,6 +175,37 @@ public class HedeflemeTestleri
         Assert.AreEqual(9 * 5, yol.Count);
     }
 
+[Test]
+    public void AtisCizgisi_EngeldeBiter_SekmeNoktalariVar()
+    {
+        harita.KareTipiAyarla(K(4, 6), KareTipi.TamBlok);
+        var yol = HedefKurallari.AtisYoluHesapla(harita, K(4, 0), K(4, 9));
+        Assert.AreEqual(2, yol.Noktalar.Count);
+        Assert.AreEqual(4.0, yol.Noktalar[1].X, 0.01);
+        Assert.AreEqual(5.5, yol.Noktalar[1].Z, 0.05); // blokun yüzü
+
+        var acik = HedefKurallari.AtisYoluHesapla(harita, K(0, 0), K(3, 2));
+        Assert.IsFalse(acik.Engellendi);
+        Assert.AreEqual(3.0, acik.Noktalar[1].X, 1e-9);
+        Assert.AreEqual(2.0, acik.Noktalar[1].Z, 1e-9);
+
+        // Seken lazer: başlangıç + 4 sekme + sönme = 6 nokta
+        var lazer = HedefKurallari.SekenLazerIzi(harita, K(0, 0), K(9, 0));
+        Assert.AreEqual(6, lazer.Noktalar.Count);
+        Assert.AreEqual(9 * 5, lazer.Kareler.Count);
+        Assert.AreEqual(lazer.Kareler.Count, lazer.KareParcasi.Count);
+    }
+
+    [Test]
+    public void AtisYolu_KaredeBitir_CizgiKareMerkezindeBiter()
+    {
+        var lazer = HedefKurallari.SekenLazerIzi(harita, K(0, 0), K(9, 0));
+        lazer.KaredeBitir(10); // sekmeden sonra (7,0)
+        Assert.AreEqual(K(7, 0), lazer.Kareler[lazer.Kareler.Count - 1]);
+        Assert.AreEqual(3, lazer.Noktalar.Count);
+        Assert.AreEqual(7.0, lazer.Noktalar[2].X, 0.01);
+    }
+
     [Test]
     public void GeriTepenNamlu_AtisinTersineBirKare()
     {

@@ -363,6 +363,58 @@ public class EtkiTestleri
         Assert.IsNull(mac.Zaman(2)[2]);
     }
 
+    // ---------- Görsel olaylar ----------
+
+    [Test]
+    public void AlanSaldirisi_TaranKareleriBildirir_VursaDaIskalasaDa()
+    {
+        var koni = Kart(k => { k.hedefTipi = HedefTipi.Yon; k.alanSekli = AlanSekli.Koni; k.hasar = 3; });
+        Ekle(1, koni, K(1, 0));
+        mac.AksiyonBaslat();
+        mac.TickOynat(0);
+        var alan = mac.SonEtkiler.Find(e => e.Tip == OlayTipi.AlanVurdu);
+        Assert.IsNotNull(alan);
+        Assert.AreEqual(1, alan.KaynakNo);
+        Assert.AreEqual(1, alan.Miktar); // (3,0) koninin içinde
+        CollectionAssert.AreEquivalent(HedefKurallari.EtkiAlani(harita, koni, K(0, 0), K(1, 0), Yonelim.Yatay), alan.Kareler);
+        Assert.IsNotNull(mac.SonEtkiler.Find(e => e.Tip == OlayTipi.KartOynandi && e.OyuncuNo == 1));
+
+        Kur();
+        o2.Konum = K(9, 9);
+        Ekle(1, Kart(k => { k.hedefTipi = HedefTipi.Yon; k.alanSekli = AlanSekli.Koni; k.hasar = 3; }), K(0, 1));
+        mac.AksiyonBaslat();
+        mac.TickOynat(0);
+        alan = mac.SonEtkiler.Find(e => e.Tip == OlayTipi.AlanVurdu);
+        Assert.IsNotNull(alan);
+        Assert.AreEqual(0, alan.Miktar);
+        Assert.Greater(alan.Kareler.Count, 0);
+    }
+
+    [Test]
+    public void Atis_CizgisiRakipteBiter()
+    {
+        o2.Konum = K(3, 0);
+        Ekle(1, Mermi(2), K(6, 0));
+        mac.AksiyonBaslat();
+        mac.TickOynat(0);
+        var atis = mac.SonEtkiler.Find(e => e.Tip == OlayTipi.Atis);
+        Assert.AreEqual(1, atis.Miktar);
+        Assert.AreEqual(K(3, 0), atis.Kareler[atis.Kareler.Count - 1]);
+        Assert.AreEqual(3.0, atis.Noktalar[atis.Noktalar.Count - 1].X, 0.01);
+    }
+
+    [Test]
+    public void GecikmeliYildirim_AksiyonSonundaKaresiniBildirir()
+    {
+        var yildirim = Kart(k => { k.etkiZamani = EtkiZamani.AksiyonSonu; k.hasar = 10; k.menzil = 0; });
+        Ekle(1, yildirim, K(5, 5));
+        TumAksiyonuOyna();
+        var alan = mac.SonEtkiler.Find(e => e.Tip == OlayTipi.AlanVurdu);
+        Assert.IsNotNull(alan);
+        CollectionAssert.AreEqual(new[] { K(5, 5) }, alan.Kareler);
+        Assert.AreEqual(0, alan.Miktar);
+    }
+
     // ---------- Maç sonu (GDD 3.12) ----------
 
     [Test]

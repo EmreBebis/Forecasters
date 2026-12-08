@@ -10,7 +10,9 @@ using Forecasters.Kurallar;
 // - Kuyruğun bittiği karede şeffaf silüet durur (hamleler oradan devam eder)
 // - Piyon seçiliyken gidilebilecek bitişik kareler yeşil yanar
 // - Kart seçiliyken oynanabilir kareler sarı yanar; farenin altındaki geçerli karede etki alanı kırmızı önizlenir
-//   (atış kartlarında ve sınırsız menzilde sadece farenin altı)
+//   (sınırsız menzilde sadece farenin altı)
+// - Atış kartında karakterden çıkan nişan lazeri merminin gerçekten gidebileceği yolu çizer; mermi seçilen kareye
+//   ulaşamıyorsa (engel) kare soluk kırmızı olur
 // - Büyü kalıntıları mor görünür
 // - Kuyruktaki kartların etki alanı oyuncu renginde soluk görünür, hedefinde tick numaralı etiket durur
 public class GorselGeriBildirim : MonoBehaviour
@@ -20,6 +22,9 @@ public class GorselGeriBildirim : MonoBehaviour
     public Color hedefRengi = new Color(1f, 0.85f, 0.2f, 0.40f);
     public Color alanRengi = new Color(1f, 0.25f, 0.15f, 0.65f);
     public Color kalintiRengi = new Color(0.65f, 0.3f, 1f, 0.6f);
+    public Color ulasilamazRengi = new Color(1f, 0.35f, 0.3f, 0.22f);
+    public Color nisanLazeriRengi = new Color(1f, 0.2f, 0.15f, 0.95f);
+    public float nisanLazeriKalinligi = 0.06f;
     public Color oyuncu1Rengi = new Color(0.2f, 0.45f, 1f, 1f);
     public Color oyuncu2Rengi = new Color(1f, 0.25f, 0.2f, 1f);
     [Range(0f, 1f)] public float kuyrukAlanSaydamligi = 0.22f;
@@ -41,6 +46,10 @@ public class GorselGeriBildirim : MonoBehaviour
     private int kullanilanKare;
     private readonly Dictionary<Color, Material> malzemeler = new Dictionary<Color, Material>();
 
+    // Nişan lazerleri (havuz)
+    private readonly List<LineRenderer> cizgiler = new List<LineRenderer>();
+    private int kullanilanCizgi;
+
     // Etiketler (havuz)
     private readonly List<TextMeshPro> etiketler = new List<TextMeshPro>();
     private int kullanilanEtiket;
@@ -57,6 +66,8 @@ public class GorselGeriBildirim : MonoBehaviour
     public int HedefKareSayisi { get; private set; }
     public int AlanKareSayisi { get; private set; }
     public int HareketKareSayisi { get; private set; }
+    public bool? NisanUlasiyor { get; private set; }          // farenin altındaki atış hedefine mermi varıyor mu
+    public int NisanCizgiNoktaSayisi { get; private set; }
     public bool SiluetGorunuyor(int no) => siluetler[no - 1] != null && siluetler[no - 1].activeSelf;
     public Vector3 SiluetKonumu(int no) => siluetler[no - 1] != null ? siluetler[no - 1].transform.position : Vector3.zero;
     public Koordinat? ZorlaFareKaresi;
@@ -83,7 +94,10 @@ public class GorselGeriBildirim : MonoBehaviour
     {
         kullanilanKare = 0;
         kullanilanEtiket = 0;
+        kullanilanCizgi = 0;
         HedefKareSayisi = AlanKareSayisi = HareketKareSayisi = 0;
+        NisanUlasiyor = null;
+        NisanCizgiNoktaSayisi = 0;
 
         bool hazirlik = gm != null && gm.Mac != null && gm.HazirliktaMi;
         GridMovement secili = hazirlik && mc != null ? mc.seciliPiyon : null;
@@ -102,6 +116,7 @@ public class GorselGeriBildirim : MonoBehaviour
 
         for (int i = kullanilanKare; i < kareler.Count; i++) kareler[i].gameObject.SetActive(false);
         for (int i = kullanilanEtiket; i < etiketler.Count; i++) etiketler[i].gameObject.SetActive(false);
+        for (int i = kullanilanCizgi; i < cizgiler.Count; i++) cizgiler[i].gameObject.SetActive(false);
     }
 
     // ---------- Seçim ----------
@@ -121,12 +136,20 @@ public class GorselGeriBildirim : MonoBehaviour
             List<Koordinat> hedefler = HedefKurallari.GecerliHedefler(harita, kart, konum, kalintilar);
             bool fareGecerli = fare.HasValue && hedefler.Contains(fare.Value);
 
-            // Atış kartları (mermi / lazer) ve sınırsız menzilli kartlarda bütün harita geçerli olduğu için
-            // kareler tek tek yakılmaz; sadece farenin altındaki hedef gösterilir.
+            // Atış kartları (mermi / lazer): bütün harita geçerli olduğu için kareler tek tek yakılmaz.
+            // Farenin altındaki hedefe karakterden nişan lazeri çizilir; lazer merminin gerçekten gideceği yolu
+            // gösterir (engelde biter, Seken Lazer seker). Mermi seçilen kareye varamıyorsa kare soluk kırmızı olur.
             if (Atis(kart))
             {
-                if (fareGecerli) KareCiz(fare.Value, alanRengi, 0.02f);
-                AlanKareSayisi = fareGecerli ? 1 : 0;
+                if (!fareGecerli) return;
+                bool delici = DeliciKalir(sahip, gm.KuyrukGetir(sahip).Hamleler.Count);
+                AtisYolu iz = HedefKurallari.AtisIzi(harita, kart, konum, fare.Value, HedefKurallari.HaritaAtisEngeli(harita, delici));
+                bool ulasir = kart.alanSekli == AlanSekli.SekenLazer ? iz.Kareler.Contains(fare.Value) : !iz.Engellendi;
+                KareCiz(fare.Value, ulasir ? alanRengi : ulasilamazRengi, 0.02f);
+                CizgiCiz(iz.Noktalar, nisanLazeriRengi, nisanLazeriKalinligi);
+                AlanKareSayisi = 1;
+                NisanUlasiyor = ulasir;
+                NisanCizgiNoktaSayisi = iz.Noktalar.Count;
                 return;
             }
 
@@ -176,7 +199,15 @@ public class GorselGeriBildirim : MonoBehaviour
             Hamle h = hamleler[i];
             if (h.Tip != HamleTipi.Kart) continue;
             if (Atis(h.Kart))
-                KareCiz(h.Hedef, soluk, 0.005f); // atışta sadece hedef kare
+            {
+                // Atışta hedef kare ve merminin yolu soluk lazerle
+                KareCiz(h.Hedef, soluk, 0.005f);
+                AtisYolu iz = HedefKurallari.AtisIzi(harita, h.Kart, h.Baslangic, h.Hedef,
+                    HedefKurallari.HaritaAtisEngeli(harita, DeliciKalir(no, i)));
+                Color cizgi = renk;
+                cizgi.a = 0.45f;
+                CizgiCiz(iz.Noktalar, cizgi, nisanLazeriKalinligi * 0.7f);
+            }
             else
                 foreach (Koordinat k in HedefKurallari.EtkiAlani(harita, h.Kart, h.Baslangic, h.Hedef, h.Yonelim, kalintilar))
                     KareCiz(k, soluk, 0.005f);
@@ -199,7 +230,23 @@ public class GorselGeriBildirim : MonoBehaviour
 
     public int KalintiSayisi { get; private set; }
 
-    // Mermi / lazer atışı: yol kareleri gösterilmez (ışın efekti gelene kadar)
+    // Kuyruğun ilk "adet" hamlesinden sonra oynanacak atış delici mi:
+    // oyuncunun kalan Delici hakkı + kuyruktaki Delici Mühimmat kartları, önceki atışlar düşülür
+    private bool DeliciKalir(int no, int adet)
+    {
+        int hak = gm.OyuncuGetir(no).DeliciHak;
+        IReadOnlyList<Hamle> hamleler = gm.KuyrukGetir(no).Hamleler;
+        for (int i = 0; i < adet && i < hamleler.Count; i++)
+        {
+            CardData k = hamleler[i].Tip == HamleTipi.Kart ? hamleler[i].Kart : null;
+            if (k == null) continue;
+            if (k.ozelEtki == OzelEtki.DeliciMuhimmat) hak += gm.Mac.Ayarlar.deliciAtisSayisi;
+            else if (Atis(k) && hak > 0) hak--;
+        }
+        return hak > 0;
+    }
+
+    // Mermi / lazer atışı: yol kareleri değil, lazer çizgisi gösterilir
     private static bool Atis(CardData kart) =>
         kart != null && (kart.alanSekli == AlanSekli.MermiCizgisi || kart.alanSekli == AlanSekli.SekenLazer);
 
@@ -358,6 +405,19 @@ public class GorselGeriBildirim : MonoBehaviour
         Vector3 p = GridManager.instance.DunyaKonumu(k);
         kare.transform.position = new Vector3(p.x, zeminUstu + 0.01f + ekYukseklik, p.z);
         kare.sharedMaterial = Malzeme(renk);
+    }
+
+    private void CizgiCiz(List<Nokta> noktalar, Color renk, float kalinlik)
+    {
+        if (noktalar == null || noktalar.Count < 2) return;
+        if (kullanilanCizgi >= cizgiler.Count) cizgiler.Add(AtisCizimi.CizgiYap(transform, "NisanLazeri"));
+        LineRenderer lr = cizgiler[kullanilanCizgi++];
+        lr.gameObject.SetActive(true);
+        List<Vector3> d = AtisCizimi.Dunya(noktalar, zeminUstu + 0.5f);
+        lr.positionCount = d.Count;
+        lr.SetPositions(d.ToArray());
+        lr.widthMultiplier = kalinlik;
+        lr.startColor = lr.endColor = renk;
     }
 
     private void EtiketCiz(Koordinat k, string metin, Color renk, int no)

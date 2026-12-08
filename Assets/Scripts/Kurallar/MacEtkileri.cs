@@ -36,18 +36,23 @@ namespace Forecasters.Kurallar
         }
 
         private void Olay(int tick, OlayTipi tip, int etkilenen, int kaynak, int miktar, Koordinat kare, CardData kart = null,
-            List<Koordinat> kareler = null, HasarSonucu sonuc = null, Hamle hamle = null)
+            List<Koordinat> kareler = null, HasarSonucu sonuc = null, Hamle hamle = null, List<Nokta> noktalar = null)
         {
             SonEtkiler.Add(new EtkiOlayi
             {
                 Tick = tick, Tip = tip, OyuncuNo = etkilenen, KaynakNo = kaynak, Miktar = miktar, Kare = kare,
-                Kart = kart, Kareler = kareler, Sonuc = sonuc, Hamle = hamle
+                Kart = kart, Kareler = kareler, Sonuc = sonuc, Hamle = hamle, Noktalar = noktalar
             });
         }
 
         private void EtkileriCoz(int tick, Hamle[] hamle, Koordinat[] onceki, bool[] yurudu)
         {
             var darbeler = new List<Darbe>();
+
+            // Görsel: bu tick'te hangi kart oynandı
+            for (int i = 0; i < OyuncuSayisi; i++)
+                if (hamle[i] != null && hamle[i].Tip == HamleTipi.Kart && hamle[i].Kart != null)
+                    Olay(tick, OlayTipi.KartOynandi, i + 1, i + 1, 0, hamle[i].Hedef, hamle[i].Kart, hamle: hamle[i]);
 
             // a) Buff ve kalkanlar kendi tick'inde devreye girer (aynı tick'in hasarına da sayılır)
             for (int i = 0; i < OyuncuSayisi; i++)
@@ -196,12 +201,11 @@ namespace Forecasters.Kurallar
         // Delici mermi Tam Blok ve harita sınırı dışındaki her şeyden geçer.
         private Func<Koordinat, Koordinat, bool> AtisEngeli(bool delici)
         {
+            var harita = HedefKurallari.HaritaAtisEngeli(Harita, delici);
             return (nereden, nereye) =>
             {
-                if (!Harita.SinirIcinde(nereye)) return true;
-                if (Harita.KareTipiAl(nereye) == KareTipi.TamBlok) return true;
+                if (harita(nereden, nereye)) return true;
                 if (delici) return false;
-                if (Koordinat.Manhattan(nereden, nereye) == 1 && Harita.ArasindaDuvarVar(nereden, nereye)) return true;
                 foreach (AlanEtkisi a in alanlar)
                     if (a.AtislariEngeller && a.Kareler.Contains(nereye)) return true;
                 return false;
@@ -223,16 +227,13 @@ namespace Forecasters.Kurallar
                 if (delici) ben.DeliciHak--;
                 var engel = AtisEngeli(delici);
 
-                List<Koordinat> yol;
-                if (kart.alanSekli == AlanSekli.SekenLazer)
-                    yol = HedefKurallari.SekenLazerYolu(Harita, konum, h.Hedef, HedefKurallari.SekenLazerMaxSekme, engel);
-                else
-                    yol = HedefKurallari.AtisYoluHesapla(Harita, konum, h.Hedef, engel).Kareler;
+                AtisYolu iz = HedefKurallari.AtisIzi(Harita, kart, konum, h.Hedef, engel);
 
                 // Mermi çarptığı ilk rakipte durur (delici mermi delip geçer, ama vuracak başka rakip yok)
-                int vurus = yol.IndexOf(rakip.Konum);
-                if (vurus >= 0 && !delici) yol = yol.GetRange(0, vurus + 1);
-                Olay(tick, OlayTipi.Atis, r + 1, i + 1, 0, h.Hedef, kart, yol, hamle: h);
+                int vurus = iz.Kareler.IndexOf(rakip.Konum);
+                if (vurus >= 0 && !delici) iz.KaredeBitir(vurus);
+                Olay(tick, OlayTipi.Atis, r + 1, i + 1, vurus >= 0 ? 1 : 0, h.Hedef, kart, new List<Koordinat>(iz.Kareler), hamle: h,
+                    noktalar: new List<Nokta>(iz.Noktalar));
                 if (vurus < 0)
                 {
                     Olay(tick, OlayTipi.Iskaladi, r + 1, i + 1, 0, h.Hedef, kart, hamle: h);
@@ -250,7 +251,10 @@ namespace Forecasters.Kurallar
             if (kart.alanSekli == AlanSekli.Hareket || kart.alanSekli == AlanSekli.Yok) return;
 
             List<Koordinat> alan = HedefKurallari.EtkiAlani(Harita, kart, konum, GercekHedef(h, konum), h.Yonelim, kalintilar);
-            if (!alan.Contains(rakip.Konum))
+            bool degdi = alan.Contains(rakip.Konum);
+            if (alan.Count > 0 && (kart.hasar > 0 || kart.apSiler > 0 || kart.apCalar > 0 || kart.ozelEtki == OzelEtki.IsaretFisegi))
+                Olay(tick, OlayTipi.AlanVurdu, degdi ? r + 1 : 0, i + 1, degdi ? 1 : 0, GercekHedef(h, konum), kart, alan, hamle: h);
+            if (!degdi)
             {
                 if (kart.hasar > 0 || kart.ozelEtki == OzelEtki.IsaretFisegi)
                     Olay(tick, OlayTipi.Iskaladi, r + 1, i + 1, 0, h.Hedef, kart, alan, hamle: h);
@@ -380,7 +384,10 @@ namespace Forecasters.Kurallar
                 {
                     int i = g.OyuncuNo - 1, r = 1 - i;
                     Koordinat rakipKonum = oyuncular[r].Konum;
-                    if (rakipKonum == g.Hedef)
+                    bool degdi = rakipKonum == g.Hedef;
+                    Olay(tick, OlayTipi.AlanVurdu, degdi ? r + 1 : 0, i + 1, degdi ? 1 : 0, g.Hedef, g.Kart,
+                        new List<Koordinat> { g.Hedef }, hamle: g);
+                    if (degdi)
                         DarbeUygula(tick, new Darbe { Kaynak = i, Hedef = r, Miktar = g.Kart.hasar, Kart = g.Kart, Stun = g.Kart.stunVerir, Kare = g.Hedef }, stunlar);
                     else
                         Olay(tick, OlayTipi.Iskaladi, r + 1, i + 1, 0, g.Hedef, g.Kart, hamle: g);

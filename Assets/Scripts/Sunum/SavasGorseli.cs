@@ -10,7 +10,9 @@ using Forecasters.Kurallar;
 // - Piyonların üstünde can / kalkan ve durumlar (Yansıtıcı, Mana, Delici, İzli, Kör, İşaretli)
 // - Uçan yazılar: hasar, kalkanın emdiği, yansıtma, ıska, sersem, AP silme/çalma, tuzak
 // - Aksiyon boyu alanlar, tuzaklar ve bekleyen Gecikmeli Yıldırım haritada
-// - Mermi / lazer atışında kısa bir ışın
+// - Oynanan kartın adı karakterin üstünde
+// - Anlık alan saldırılarında (koni, 2x2, kalıntı patlaması, Gecikmeli) taranan kareler yanıp söner
+// - Mermi / lazer atışında nişancıdan çıkıp gerçek yolunu (sekmeler dahil) izleyen ışın, ucunda isabet / engel
 // - Sağdaki karakter panelinde iki oyuncunun durumu
 // - Maç sonu ekranı ve "Yeniden başla"
 // Sahneye elle eklenmez: GameManager olan sahnede kendiliğinden kurulur.
@@ -21,7 +23,10 @@ public class SavasGorseli : MonoBehaviour
     public Color alanRengi = new Color(1f, 0.5f, 0.1f, 0.5f);
     public Color yildirimRengi = new Color(1f, 0.95f, 0.2f, 0.55f);
     public float yaziSuresi = 1.3f;
-    public float isinSuresi = 0.45f;
+    public float isinSuresi = 1.0f;
+    public float isinUcusSuresi = 0.22f;   // ışının nişancıdan bitiş noktasına varması
+    public float isinKalinligi = 0.1f;
+    public float parlamaSuresi = 0.9f;
 
     private GameManager gm;
     private float zeminUstu = 0.05f;
@@ -32,13 +37,17 @@ public class SavasGorseli : MonoBehaviour
     private class UcanYazi { public TextMeshPro Yazi; public Vector3 Baslangic; public float Zaman; }
     private readonly List<UcanYazi> ucanYazilar = new List<UcanYazi>();
 
-    private class Isin { public LineRenderer Cizgi; public float Zaman; }
+    private class Isin { public LineRenderer Hale, Cekirdek; public List<Vector3> Tam; public Color Renk; public float Zaman; }
     private readonly List<Isin> isinlar = new List<Isin>();
-    private Material isinMalzemesi;
+
+    // Yanıp sönen kareler (alan saldırısı, isabet)
+    private class Parlama { public List<Koordinat> Kareler; public Koordinat? Vurulan; public Color Renk; public float Zaman; public float Sure; }
+    private readonly List<Parlama> parlamalar = new List<Parlama>();
 
     private readonly List<Renderer> kareler = new List<Renderer>();
     private int kullanilanKare;
-    private readonly Dictionary<Color, Material> malzemeler = new Dictionary<Color, Material>();
+    private Material kareMalzemesi;
+    private MaterialPropertyBlock kareBlok;
 
     // Testler için
     public int SonGosterilenOlaySayisi { get; private set; }
@@ -95,6 +104,7 @@ public class SavasGorseli : MonoBehaviour
 
         kullanilanKare = 0;
         AlanlariCiz();
+        ParlamalariCiz();
         for (int i = kullanilanKare; i < kareler.Count; i++) kareler[i].gameObject.SetActive(false);
 
         UcanYazilariGuncelle();
@@ -236,13 +246,54 @@ public class SavasGorseli : MonoBehaviour
         kare.gameObject.SetActive(true);
         Vector3 p = GridManager.instance.DunyaKonumu(k);
         kare.transform.position = new Vector3(p.x, zeminUstu + 0.01f + ek, p.z);
-        kare.sharedMaterial = Malzeme(renk);
+        // Tek malzeme, renk kare başına: sönen parlamalar her karede yeni malzeme üretmesin
+        if (kareMalzemesi == null) kareMalzemesi = SaydamMalzeme();
+        if (kareBlok == null) kareBlok = new MaterialPropertyBlock();
+        kare.sharedMaterial = kareMalzemesi;
+        kareBlok.SetColor("_BaseColor", renk);
+        kare.SetPropertyBlock(kareBlok);
     }
 
-    private Material Malzeme(Color renk)
+    // ---------- Parlamalar ----------
+
+    private void ParlamaEkle(List<Koordinat> kareler, Color renk, Koordinat? vurulan = null, float gecikme = 0f, float sure = -1f)
     {
-        if (malzemeler.TryGetValue(renk, out Material m) && m != null) return m;
-        m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+        if (kareler == null || kareler.Count == 0) return;
+        parlamalar.Add(new Parlama
+        {
+            Kareler = new List<Koordinat>(kareler), Vurulan = vurulan, Renk = renk,
+            Zaman = Time.time + gecikme, Sure = sure > 0f ? sure : parlamaSuresi
+        });
+    }
+
+    // Kısa bir parlayıp sönme: ilk anda hızla yanar, sonra yavaşça kaybolur
+    private void ParlamalariCiz()
+    {
+        for (int i = parlamalar.Count - 1; i >= 0; i--)
+        {
+            Parlama p = parlamalar[i];
+            float t = (Time.time - p.Zaman) / p.Sure;
+            if (t < 0f) continue;
+            if (t >= 1f)
+            {
+                parlamalar.RemoveAt(i);
+                continue;
+            }
+            float guc = t < 0.12f ? t / 0.12f : 1f - (t - 0.12f) / 0.88f;
+            Color renk = p.Renk;
+            renk.a = p.Renk.a * guc;
+            foreach (Koordinat k in p.Kareler) KareCiz(k, renk, 0.02f);
+            if (p.Vurulan.HasValue)
+            {
+                Color beyaz = new Color(1f, 1f, 1f, 0.75f * guc);
+                KareCiz(p.Vurulan.Value, beyaz, 0.022f);
+            }
+        }
+    }
+
+    private Material SaydamMalzeme()
+    {
+        var m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
         m.SetFloat("_Surface", 1f);
         m.SetFloat("_Blend", 0f);
         m.SetOverrideTag("RenderType", "Transparent");
@@ -251,8 +302,6 @@ public class SavasGorseli : MonoBehaviour
         m.SetInt("_ZWrite", 0);
         m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
         m.renderQueue = (int)RenderQueue.Transparent;
-        m.SetColor("_BaseColor", renk);
-        malzemeler[renk] = m;
         return m;
     }
 
@@ -288,7 +337,7 @@ public class SavasGorseli : MonoBehaviour
                     Yazi(Ust(), "YANSITILDI", Mavi, 1.1f);
                     break;
                 case OlayTipi.Iskaladi:
-                    Yazi(KareUstu(e.Kare), "ıska", Gri, 0.9f);
+                    if (!AtisMi(e.Kart)) Yazi(KareUstu(e.Kare), "ıska", Gri, 0.9f); // atışta ışının ucunda yazılır
                     break;
                 case OlayTipi.Stun:
                     Yazi(Ust(), "SERSEM!", Sari, 1.2f);
@@ -316,7 +365,24 @@ public class SavasGorseli : MonoBehaviour
                     break;
                 case OlayTipi.TuzakTetiklendi:
                     Yazi(Ust(), "TUZAK!", Kirmizi, 1.1f);
+                    ParlamaEkle(new List<Koordinat> { e.Kare }, ParlamaRengi(e.KaynakNo), e.Kare);
                     break;
+                case OlayTipi.KartOynandi:
+                    Yazi(Ust(), CardManager.KartAdi(e.Kart), Color.Lerp(Renk(e.KaynakNo), Color.white, 0.5f), 0.95f);
+                    break;
+                case OlayTipi.AlanVurdu:
+                    {
+                        Koordinat? vurulan = e.Miktar > 0 && e.OyuncuNo > 0 ? gm.OyuncuGetir(e.OyuncuNo).Konum : (Koordinat?)null;
+                        ParlamaEkle(e.Kareler, ParlamaRengi(e.KaynakNo), vurulan);
+                        break;
+                    }
+                case OlayTipi.AlanKuruldu:
+                    {
+                        Color c = ParlamaRengi(e.KaynakNo);
+                        c.a *= 0.7f;
+                        ParlamaEkle(e.Kareler, c, null, 0f, 0.6f);
+                        break;
+                    }
                 case OlayTipi.KalintiPatladi:
                     if (e.Kareler != null)
                         foreach (Koordinat k in e.Kareler) Yazi(KareUstu(k), "PATLAMA", Mor, 1f);
@@ -328,33 +394,64 @@ public class SavasGorseli : MonoBehaviour
         }
     }
 
+    private static bool AtisMi(CardData kart) =>
+        kart != null && (kart.alanSekli == AlanSekli.MermiCizgisi || kart.alanSekli == AlanSekli.SekenLazer);
+
+    // Alan saldırısının yanıp sönme rengi: büyüyü yapanın rengi, biraz açık
+    private Color ParlamaRengi(int no)
+    {
+        Color c = no >= 1 && no <= 2 ? Color.Lerp(Renk(no), Color.white, 0.25f) : alanRengi;
+        c.a = 0.8f;
+        return c;
+    }
+
+    // Nişancıdan çıkıp merminin gerçek yolunu (sekmeler dahil) izleyen ışın.
+    // Ucunda: isabet = kare parlar, engele çarptıysa "ENGEL", boşa gittiyse "ıska".
     private void IsinCiz(EtkiOlayi e)
     {
-        if (e.KaynakNo < 1 || e.KaynakNo > 2) return;
-        var go = new GameObject("AtisIsini");
-        go.transform.SetParent(transform, false);
-        var lr = go.AddComponent<LineRenderer>();
-        if (isinMalzemesi == null) isinMalzemesi = new Material(Shader.Find("Sprites/Default"));
-        lr.sharedMaterial = isinMalzemesi;
-        lr.shadowCastingMode = ShadowCastingMode.Off;
-        lr.widthMultiplier = 0.08f;
-        lr.numCapVertices = 2;
-        Color renk = Color.Lerp(Renk(e.KaynakNo), Color.white, 0.4f);
-        lr.startColor = lr.endColor = renk;
-
+        if (e.KaynakNo < 1 || e.KaynakNo > 2 || e.Noktalar == null || e.Noktalar.Count < 2) return;
         float y = zeminUstu + 0.5f;
-        var noktalar = new List<Vector3>();
-        GridMovement p = gm.PiyonGetir(e.KaynakNo);
-        noktalar.Add(new Vector3(p.transform.position.x, y, p.transform.position.z));
-        if (e.Kareler != null)
-            foreach (Koordinat k in e.Kareler)
-            {
-                Vector3 d = GridManager.instance.DunyaKonumu(k);
-                noktalar.Add(new Vector3(d.x, y, d.z));
-            }
-        lr.positionCount = noktalar.Count;
-        lr.SetPositions(noktalar.ToArray());
-        isinlar.Add(new Isin { Cizgi = lr, Zaman = Time.time });
+        List<Vector3> tam = AtisCizimi.Dunya(e.Noktalar, y);
+        Color renk = Color.Lerp(Renk(e.KaynakNo), Color.white, 0.2f);
+
+        LineRenderer hale = AtisCizimi.CizgiYap(transform, "AtisIsini_Hale");
+        hale.widthMultiplier = isinKalinligi * 2f;
+        LineRenderer cekirdek = AtisCizimi.CizgiYap(transform, "AtisIsini");
+        cekirdek.widthMultiplier = isinKalinligi;
+        isinlar.Add(new Isin { Hale = hale, Cekirdek = cekirdek, Tam = tam, Renk = renk, Zaman = Time.time });
+        IsinGuncelle(isinlar[isinlar.Count - 1], 0f);
+
+        Nokta son = e.Noktalar[e.Noktalar.Count - 1];
+        Vector3 uc = AtisCizimi.Dunya(son, zeminUstu + 0.6f);
+        if (e.Miktar > 0 && e.OyuncuNo > 0)
+        {
+            Koordinat vurulan = gm.OyuncuGetir(e.OyuncuNo).Konum;
+            ParlamaEkle(new List<Koordinat> { vurulan }, ParlamaRengi(e.KaynakNo), vurulan, isinUcusSuresi, 0.7f);
+            return;
+        }
+        bool hedefeVardi = System.Math.Abs(son.X - e.Kare.X) < 0.3 && System.Math.Abs(son.Z - e.Kare.Z) < 0.3;
+        bool engel = e.Kart != null && e.Kart.alanSekli == AlanSekli.MermiCizgisi && !hedefeVardi;
+        Yazi(uc, engel ? "ENGEL" : "ıska", engel ? Sari : Gri, 0.9f);
+    }
+
+    private void IsinGuncelle(Isin s, float gecen)
+    {
+        float oran = isinUcusSuresi <= 0f ? 1f : gecen / isinUcusSuresi;
+        List<Vector3> gorunen = AtisCizimi.Kismi(s.Tam, oran);
+        float t = gecen / isinSuresi;
+        float alfa = t < 0.55f ? 1f : Mathf.Clamp01(1f - (t - 0.55f) / 0.45f);
+
+        Color hale = s.Renk;
+        hale.a = 0.35f * alfa;
+        Color cekirdek = Color.Lerp(s.Renk, Color.white, 0.55f);
+        cekirdek.a = alfa;
+        foreach (var (lr, c) in new[] { (s.Hale, hale), (s.Cekirdek, cekirdek) })
+        {
+            if (lr == null) continue;
+            lr.positionCount = gorunen.Count;
+            lr.SetPositions(gorunen.ToArray());
+            lr.startColor = lr.endColor = c;
+        }
     }
 
     private void IsinlariGuncelle()
@@ -362,16 +459,15 @@ public class SavasGorseli : MonoBehaviour
         for (int i = isinlar.Count - 1; i >= 0; i--)
         {
             Isin s = isinlar[i];
-            float t = (Time.time - s.Zaman) / isinSuresi;
-            if (t >= 1f || s.Cizgi == null)
+            float gecen = Time.time - s.Zaman;
+            if (gecen >= isinSuresi || s.Cekirdek == null)
             {
-                if (s.Cizgi != null) Destroy(s.Cizgi.gameObject);
+                if (s.Hale != null) Destroy(s.Hale.gameObject);
+                if (s.Cekirdek != null) Destroy(s.Cekirdek.gameObject);
                 isinlar.RemoveAt(i);
                 continue;
             }
-            Color c = s.Cizgi.startColor;
-            c.a = 1f - t;
-            s.Cizgi.startColor = s.Cizgi.endColor = c;
+            IsinGuncelle(s, gecen);
         }
     }
 

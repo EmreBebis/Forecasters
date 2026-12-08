@@ -138,7 +138,9 @@ namespace Forecasters.Kurallar
         KorEdildi,
         FisekIsaretledi,
         KalintiPatladi,
-        MacBitti
+        MacBitti,
+        AlanVurdu,        // Anlık alan saldırısının taradığı kareler (Kareler); Miktar 1 = rakibe değdi
+        KartOynandi       // Tick'te oynanan kart (görsel: kart adı)
     }
 
     // Aksiyon aşamasında olan her şeyin kaydı (sunum katmanı bunları gösterir)
@@ -154,6 +156,7 @@ namespace Forecasters.Kurallar
         public List<Koordinat> Kareler;
         public HasarSonucu Sonuc;
         public Hamle Hamle;
+        public List<Nokta> Noktalar; // Atış: merminin/lazerin çizgisi (başlangıç, sekmeler, bitiş)
 
         public override string ToString() => $"[{Tick + 1}] {Tip} O{OyuncuNo} <- O{KaynakNo} {Miktar} {(Kart != null ? Kart.kartAdi : "")} {Kare}";
     }

@@ -47,10 +47,44 @@ namespace Forecasters.Kurallar
         Dikey    // Z ekseni boyunca
     }
 
+    // Kare koordinatlarıyla aynı düzlemde ondalıklı nokta (kare merkezi = tam sayı)
+    public struct Nokta
+    {
+        public double X, Z;
+        public Nokta(double x, double z) { X = x; Z = z; }
+        public override string ToString() => $"({X:0.##}, {Z:0.##})";
+    }
+
     public class AtisYolu
     {
         public List<Koordinat> Kareler { get; } = new List<Koordinat>();
         public bool Engellendi { get; set; }
+
+        // Görsel için merminin çizgisi: başlangıç, her sekme noktası, bitiş
+        public List<Nokta> Noktalar { get; } = new List<Nokta>();
+        // Her karenin çizginin hangi parçasında olduğu (Noktalar[i] -> Noktalar[i+1])
+        public List<int> KareParcasi { get; } = new List<int>();
+
+        // Mermi idx. karede durursa (rakibe çarptı): yol ve çizgi o karenin merkezinde biter
+        public void KaredeBitir(int idx)
+        {
+            if (idx < 0 || idx >= Kareler.Count) return;
+            Koordinat k = Kareler[idx];
+            int parca = KareParcasi.Count > idx ? KareParcasi[idx] : Math.Max(0, Noktalar.Count - 2);
+            Kareler.RemoveRange(idx + 1, Kareler.Count - idx - 1);
+            if (KareParcasi.Count > idx + 1) KareParcasi.RemoveRange(idx + 1, KareParcasi.Count - idx - 1);
+            if (Noktalar.Count >= 2 && parca + 1 < Noktalar.Count)
+            {
+                Nokta a = Noktalar[parca], b = Noktalar[parca + 1];
+                // Kare merkezinin çizgi üzerindeki izdüşümü
+                double dx = b.X - a.X, dz = b.Z - a.Z, u2 = dx * dx + dz * dz;
+                double t = u2 < 1e-12 ? 0 : ((k.X - a.X) * dx + (k.Z - a.Z) * dz) / u2;
+                t = Math.Max(0, Math.Min(1, t));
+                Noktalar.RemoveRange(parca + 1, Noktalar.Count - parca - 1);
+                Noktalar.Add(new Nokta(a.X + dx * t, a.Z + dz * t));
+            }
+            Engellendi = false;
+        }
     }
 
     // Kartların hedefleme ve alan kuralları (GDD 3.10). Unity'den bağımsız.
@@ -309,6 +343,7 @@ namespace Forecasters.Kurallar
             var yol = new AtisYolu();
             if (engel == null) engel = (a, b) => Engelli(harita, a, b);
             if (baslangic == hedef) return yol;
+            yol.Noktalar.Add(new Nokta(baslangic.X, baslangic.Z));
 
             double dx = hedef.X - baslangic.X, dz = hedef.Z - baslangic.Z;
             double uzunluk = Math.Sqrt(dx * dx + dz * dz);
@@ -326,11 +361,16 @@ namespace Forecasters.Kurallar
                 if (engel(simdiki, k))
                 {
                     yol.Engellendi = true;
+                    // Çizgi engelin yüzeyinde biter (bir önceki adım)
+                    double t0 = (double)(i - 1) / adim;
+                    yol.Noktalar.Add(new Nokta(baslangic.X + dx * t0, baslangic.Z + dz * t0));
                     return yol;
                 }
                 yol.Kareler.Add(k);
+                yol.KareParcasi.Add(0);
                 simdiki = k;
             }
+            yol.Noktalar.Add(new Nokta(hedef.X, hedef.Z));
             return yol;
         }
 
@@ -354,13 +394,19 @@ namespace Forecasters.Kurallar
         // Seken Lazer: hedef yönünde düz gider; engel/sınıra çarpınca seker (en fazla 4),
         // 4. sekmeden sonra ilk engelde söner. Geçtiği kareleri sırayla döndürür.
         public static List<Koordinat> SekenLazerYolu(Harita harita, Koordinat baslangic, Koordinat hedef, int maxSekme = SekenLazerMaxSekme, Func<Koordinat, Koordinat, bool> engel = null)
+            => SekenLazerIzi(harita, baslangic, hedef, maxSekme, engel).Kareler;
+
+        // Seken Lazer'in kareleri ve çizgisi (sekme noktalarıyla)
+        public static AtisYolu SekenLazerIzi(Harita harita, Koordinat baslangic, Koordinat hedef, int maxSekme = SekenLazerMaxSekme, Func<Koordinat, Koordinat, bool> engel = null)
         {
-            var yol = new List<Koordinat>();
+            var iz = new AtisYolu();
+            var yol = iz.Kareler;
             if (engel == null) engel = (a, b) => Engelli(harita, a, b);
             double dx = hedef.X - baslangic.X, dz = hedef.Z - baslangic.Z;
             double u = Math.Sqrt(dx * dx + dz * dz);
-            if (u < 1e-9) return yol;
+            if (u < 1e-9) return iz;
             dx /= u; dz /= u;
+            iz.Noktalar.Add(new Nokta(baslangic.X, baslangic.Z));
 
             const double adim = 0.02;
             double px = baslangic.X, pz = baslangic.Z;
@@ -376,7 +422,8 @@ namespace Forecasters.Kurallar
 
                 if (engel(simdiki, k))
                 {
-                    if (sekme >= maxSekme) break;
+                    iz.Noktalar.Add(new Nokta(px, pz)); // sekme ya da sönme noktası
+                    if (sekme >= maxSekme) { iz.Engellendi = true; return iz; }
                     sekme++;
                     bool xDegisti = k.X != simdiki.X, zDegisti = k.Z != simdiki.Z;
                     if (xDegisti && zDegisti)
@@ -395,8 +442,31 @@ namespace Forecasters.Kurallar
                 px = nx; pz = nz;
                 simdiki = k;
                 yol.Add(k);
+                iz.KareParcasi.Add(sekme);
             }
-            return yol;
+            iz.Noktalar.Add(new Nokta(px, pz));
+            return iz;
+        }
+
+        // Harita engelleri (Ateş Duvarı gibi aksiyon alanları hariç). Delici mermi Tam Blok ve
+        // harita sınırı dışındaki her şeyden geçer.
+        public static Func<Koordinat, Koordinat, bool> HaritaAtisEngeli(Harita harita, bool delici)
+        {
+            return (nereden, nereye) =>
+            {
+                if (!harita.SinirIcinde(nereye)) return true;
+                if (harita.KareTipiAl(nereye) == KareTipi.TamBlok) return true;
+                if (delici) return false;
+                return Koordinat.Manhattan(nereden, nereye) == 1 && harita.ArasindaDuvarVar(nereden, nereye);
+            };
+        }
+
+        // Mermi / lazer kartının konumdan hedefe gerçek yolu (kareler + çizgi)
+        public static AtisYolu AtisIzi(Harita harita, CardData kart, Koordinat konum, Koordinat hedef, Func<Koordinat, Koordinat, bool> engel = null)
+        {
+            if (kart != null && kart.alanSekli == AlanSekli.SekenLazer)
+                return SekenLazerIzi(harita, konum, hedef, SekenLazerMaxSekme, engel);
+            return AtisYoluHesapla(harita, konum, hedef, engel);
         }
     }
 }
