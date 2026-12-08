@@ -8,7 +8,9 @@ namespace Forecasters.Kurallar
         YetersizAp,
         GecersizAdim,     // Bitişik değil, engel, çukur, duvar ya da harita dışı
         HedefHaritaDisi,
-        KartYok
+        KartYok,
+        GecersizHedef,    // Kartın menzil/hedef kuralına uymuyor
+        SinifUyumsuz      // Kart oyuncunun karakterine ait değil
     }
 
     // Bir oyuncunun hazırlık aşamasında kurduğu gizli hamle kuyruğu (GDD 2.2, 3.2).
@@ -25,18 +27,8 @@ namespace Forecasters.Kurallar
             Oyuncu = oyuncu;
         }
 
-        // Rota kuyruktaki son hareketin hedefinden devam eder; hareket yoksa piyonun gerçek konumundan.
-        public Koordinat SanalKonum
-        {
-            get
-            {
-                for (int i = hamleler.Count - 1; i >= 0; i--)
-                {
-                    if (hamleler[i].Tip == HamleTipi.Hareket) return hamleler[i].Hedef;
-                }
-                return Oyuncu.Konum;
-            }
-        }
+        // Kuyruk bittiğinde oyuncunun bulunacağı kare (son hamlenin bitiş karesi; kuyruk boşsa gerçek konum)
+        public Koordinat SanalKonum => hamleler.Count > 0 ? hamleler[hamleler.Count - 1].SonKonum : Oyuncu.Konum;
 
         public EklemeSonucu HareketEkle(Harita harita, Koordinat hedef, int apBedeli)
         {
@@ -48,14 +40,21 @@ namespace Forecasters.Kurallar
             return EklemeSonucu.Eklendi;
         }
 
-        // Kartın menzil/şekil kuralları kart etkileri adımında eklenecek; şimdilik harita içindeki her kare hedeflenebilir.
-        public EklemeSonucu KartEkle(Harita harita, CardData kart, Koordinat hedef)
+        // Kart, kuyruğun son konumundan hedefleme kurallarına göre oynanır (GDD 3.10).
+        // Hedef gerektirmeyen (kendine) kartlarda hedef otomatik olarak son konumdur.
+        public EklemeSonucu KartEkle(Harita harita, CardData kart, Koordinat hedef, Yonelim yonelim = Yonelim.Yatay, ICollection<Koordinat> kalintilar = null)
         {
             if (kart == null) return EklemeSonucu.KartYok;
+            if (!HedefKurallari.SinifUygunMu(kart, Oyuncu.Karakter)) return EklemeSonucu.SinifUyumsuz;
+
+            Koordinat baslangic = SanalKonum;
+            if (!HedefKurallari.HedefGerekir(kart)) hedef = baslangic;
             if (!harita.SinirIcinde(hedef)) return EklemeSonucu.HedefHaritaDisi;
+            if (!HedefKurallari.HedefGecerliMi(harita, kart, baslangic, hedef, kalintilar)) return EklemeSonucu.GecersizHedef;
             if (!Oyuncu.ApHarca(kart.apBedeli)) return EklemeSonucu.YetersizAp;
 
-            hamleler.Add(Hamle.KartOyna(Oyuncu.OyuncuNo, kart, SanalKonum, hedef));
+            Koordinat son = HedefKurallari.SonrakiKonum(harita, kart, baslangic, hedef);
+            hamleler.Add(Hamle.KartOyna(Oyuncu.OyuncuNo, kart, baslangic, hedef, son, yonelim));
             return EklemeSonucu.Eklendi;
         }
 

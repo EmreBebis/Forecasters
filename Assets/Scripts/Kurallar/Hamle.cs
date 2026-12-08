@@ -17,11 +17,19 @@ namespace Forecasters.Kurallar
         public Koordinat Baslangic { get; }
         public Koordinat Hedef { get; }
 
+        // Hamle bitince oyuncunun bulunacağı kare (hareket kartları konumu değiştirir)
+        public Koordinat SonKonum { get; }
+
         // Kart hamlesiyse oynanan kart, değilse null
         public CardData Kart { get; }
 
-        private Hamle(HamleTipi tip, int oyuncuNo, int apBedeli, Koordinat baslangic, Koordinat hedef, CardData kart)
+        // Duvar / hat gibi alanların yönü
+        public Yonelim Yonelim { get; }
+
+        private Hamle(HamleTipi tip, int oyuncuNo, int apBedeli, Koordinat baslangic, Koordinat hedef, Koordinat sonKonum, CardData kart, Yonelim yonelim)
         {
+            SonKonum = sonKonum;
+            Yonelim = yonelim;
             Tip = tip;
             OyuncuNo = oyuncuNo;
             ApBedeli = apBedeli;
@@ -32,13 +40,15 @@ namespace Forecasters.Kurallar
 
         public static Hamle Hareket(int oyuncuNo, int apBedeli, Koordinat baslangic, Koordinat hedef)
         {
-            return new Hamle(HamleTipi.Hareket, oyuncuNo, apBedeli, baslangic, hedef, null);
+            return new Hamle(HamleTipi.Hareket, oyuncuNo, apBedeli, baslangic, hedef, hedef, null, Yonelim.Yatay);
         }
 
-        public static Hamle KartOyna(int oyuncuNo, CardData kart, Koordinat baslangic, Koordinat hedef)
+        public static Hamle KartOyna(int oyuncuNo, CardData kart, Koordinat baslangic, Koordinat hedef, Koordinat sonKonum, Yonelim yonelim = Yonelim.Yatay)
         {
-            return new Hamle(HamleTipi.Kart, oyuncuNo, kart.apBedeli, baslangic, hedef, kart);
+            return new Hamle(HamleTipi.Kart, oyuncuNo, kart.apBedeli, baslangic, hedef, sonKonum, kart, yonelim);
         }
+
+        public bool KonumDegistirir => SonKonum != Baslangic;
 
         public override string ToString()
         {

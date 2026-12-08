@@ -116,7 +116,7 @@ public class GameManager : MonoBehaviour
             foreach (TickOlayi olay in Mac.TickOynat(t))
             {
                 Debug.Log($"<color=magenta>[Tick {t + 1}]</color> {olay.Hamle}");
-                if (olay.Hamle.Tip == HamleTipi.Hareket)
+                if (olay.SonrakiKonum != olay.OncekiKonum)
                 {
                     GridMovement piyon = PiyonGetir(olay.Hamle.OyuncuNo);
                     if (piyon != null) piyon.KonumaGit(olay.SonrakiKonum);

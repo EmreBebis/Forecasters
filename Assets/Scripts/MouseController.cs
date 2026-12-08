@@ -157,8 +157,12 @@ public class MouseController : MonoBehaviour
                 Bildirim.Goster($"Yetersiz AP: {KartAdi(kart)} {kart.apBedeli} AP istiyor", new Color(1f, 0.6f, 0.2f));
                 KartSeciminiIptalEt();
                 break;
+            case EklemeSonucu.SinifUyumsuz:
+                Bildirim.Goster($"{KartAdi(kart)} bu karakterin kartı değil", new Color(1f, 0.6f, 0.2f));
+                KartSeciminiIptalEt();
+                break;
             default:
-                Bildirim.Goster("Geçersiz hedef", new Color(1f, 0.8f, 0.4f));
+                Bildirim.Goster("Bu kart oraya oynanamaz", new Color(1f, 0.8f, 0.4f));
                 break;
         }
         return sonuc;

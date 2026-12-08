@@ -12,6 +12,9 @@ namespace Forecasters.Kurallar
         // Piyonun haritadaki gerçek konumu (aksiyonda güncellenir)
         public Koordinat Konum { get; set; }
 
+        // Oyuncunun karakteri; Tumu = sınıf kısıtı yok (karakter seçilmemiş)
+        public CardData.KarakterSinifi Karakter { get; set; } = CardData.KarakterSinifi.Tumu;
+
         public int Ap { get; private set; }
         public int ApTavani { get; }
         public int TurBasiAp { get; }

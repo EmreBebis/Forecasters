@@ -86,27 +86,35 @@ namespace Forecasters.Kurallar
 
             var olaylar = new List<TickOlayi>();
 
-            // 1) Hareketler
+            // 1) Hareketler (temel hareket ve konum değiştiren kartlar)
             for (int i = 0; i < OyuncuSayisi; i++)
             {
                 var kuyruk = kuyruklar[i];
                 if (tick >= kuyruk.Sayi) continue;
                 Hamle h = kuyruk.Hamleler[tick];
-                if (h.Tip != HamleTipi.Hareket) continue;
+                bool hareketKarti = h.Tip == HamleTipi.Kart && h.KonumDegistirir;
+                if (h.Tip != HamleTipi.Hareket && !hareketKarti) continue;
 
                 OyuncuDurumu o = oyuncular[i];
                 Koordinat onceki = o.Konum;
-                if (Harita.TemelAdimGecerliMi(onceki, h.Hedef)) o.Konum = h.Hedef;
+                if (h.Tip == HamleTipi.Hareket)
+                {
+                    if (Harita.TemelAdimGecerliMi(onceki, h.Hedef)) o.Konum = h.Hedef;
+                }
+                else if (Harita.YurunebilirMi(h.SonKonum))
+                {
+                    o.Konum = h.SonKonum;
+                }
                 olaylar.Add(new TickOlayi(tick, h, onceki, o.Konum));
             }
 
-            // 2) Kartlar (etkileri kart etkileri adımında eklenecek; şimdilik sadece olay üretir)
+            // 2) Diğer kartlar (etkileri kart etkileri adımında eklenecek; şimdilik sadece olay üretir)
             for (int i = 0; i < OyuncuSayisi; i++)
             {
                 var kuyruk = kuyruklar[i];
                 if (tick >= kuyruk.Sayi) continue;
                 Hamle h = kuyruk.Hamleler[tick];
-                if (h.Tip != HamleTipi.Kart) continue;
+                if (h.Tip != HamleTipi.Kart || h.KonumDegistirir) continue;
 
                 Koordinat konum = oyuncular[i].Konum;
                 olaylar.Add(new TickOlayi(tick, h, konum, konum));

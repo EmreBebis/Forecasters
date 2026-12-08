@@ -1,0 +1,385 @@
+using System;
+using System.Collections.Generic;
+
+namespace Forecasters.Kurallar
+{
+    // Kartın nereye oynanabileceği
+    public enum HedefTipi
+    {
+        Kare,          // Menzil içindeki herhangi bir kare (menzil 0 = sınırsız)
+        Kendine,       // Hedef yok, oyuncunun kendi karesi
+        Bitisik,       // 4 yöndeki bitişik kare (arada duvar yok, yürünebilir)
+        Capraz,        // 4 çapraz bitişik kare (yürünebilir)
+        Yon,           // 4 yöndeki bitişik kare sadece yön belirler (koni gibi)
+        Kanca,         // 4 yönde düz hattaki ilk engelin dibindeki kare
+        Sicrama,       // 4 yönde 2 kare ötedeki yürünebilir kare (arada engel olabilir)
+        Kalinti        // Haritadaki büyü kalıntısı kareleri
+    }
+
+    // Kart oynandığında etkilenen alanın şekli
+    public enum AlanSekli
+    {
+        TekKare,
+        Kare2x2,          // Hedef sol alt köşe
+        Koni,             // Yön karesinden ileriye 3 kare, V şeklinde genişler
+        Duvar3x1,         // Hedef ortada, yatay ya da dikey
+        Hat,              // Hedefin bulunduğu tüm satır ya da sütun
+        SarmasikHatlari,  // Arasında 3 kare boşluk olan 2 paralel hat
+        MermiCizgisi,     // Oyuncudan hedefe düz atış, ilk engelde durur
+        SekenLazer,       // Hedef yönünde düz gider, engel/sınırdan en fazla 4 seker
+        KalintiPatlamasi, // Kalıntı kareleri ve bitişikleri
+        Hareket,          // Kartın götürdüğü kare
+        Yok
+    }
+
+    // Kart oynayan oyuncunun konumunu değiştiriyor mu
+    public enum HareketEtkisi
+    {
+        Yok,
+        HedefeGider,   // Çapraz İlerleme, Kanca, Havalanma, İllüzyon Sıçraması
+        GeriTeper      // Geri Tepen Namlu: atış yönünün tersine 1 kare
+    }
+
+    // Duvar / hat gibi alanların yönü
+    public enum Yonelim
+    {
+        Yatay,   // X ekseni boyunca
+        Dikey    // Z ekseni boyunca
+    }
+
+    public class AtisYolu
+    {
+        public List<Koordinat> Kareler { get; } = new List<Koordinat>();
+        public bool Engellendi { get; set; }
+    }
+
+    // Kartların hedefleme ve alan kuralları (GDD 3.10). Unity'den bağımsız.
+    public static class HedefKurallari
+    {
+        public const int SekenLazerMaxSekme = 4;
+
+        private static readonly Koordinat[] DortYon =
+        {
+            new Koordinat(1, 0), new Koordinat(-1, 0), new Koordinat(0, 1), new Koordinat(0, -1)
+        };
+
+        private static readonly Koordinat[] DortCapraz =
+        {
+            new Koordinat(1, 1), new Koordinat(1, -1), new Koordinat(-1, 1), new Koordinat(-1, -1)
+        };
+
+        private static Koordinat Topla(Koordinat a, Koordinat b) => new Koordinat(a.X + b.X, a.Z + b.Z);
+        private static Koordinat Fark(Koordinat a, Koordinat b) => new Koordinat(a.X - b.X, a.Z - b.Z);
+
+        public static bool HedefGerekir(CardData kart) => kart != null && kart.hedefTipi != HedefTipi.Kendine;
+
+        // Kart sınıfı oyuncunun karakterine uyuyor mu
+        public static bool SinifUygunMu(CardData kart, CardData.KarakterSinifi karakter)
+        {
+            if (kart == null) return false;
+            if (kart.sinifKisitlamasi == CardData.KarakterSinifi.Tumu) return true;
+            if (karakter == CardData.KarakterSinifi.Tumu) return true; // karakteri belirsiz oyuncu (testler)
+            return kart.sinifKisitlamasi == karakter;
+        }
+
+        public static List<Koordinat> GecerliHedefler(Harita harita, CardData kart, Koordinat konum, ICollection<Koordinat> kalintilar = null)
+        {
+            var sonuc = new List<Koordinat>();
+            for (int x = 0; x < harita.Genislik; x++)
+                for (int z = 0; z < harita.Uzunluk; z++)
+                {
+                    var k = new Koordinat(x, z);
+                    if (HedefGecerliMi(harita, kart, konum, k, kalintilar)) sonuc.Add(k);
+                }
+            return sonuc;
+        }
+
+        public static bool HedefGecerliMi(Harita harita, CardData kart, Koordinat konum, Koordinat hedef, ICollection<Koordinat> kalintilar = null)
+        {
+            if (kart == null || !harita.SinirIcinde(hedef)) return false;
+            int dx = hedef.X - konum.X;
+            int dz = hedef.Z - konum.Z;
+
+            switch (kart.hedefTipi)
+            {
+                case HedefTipi.Kendine:
+                    return hedef == konum;
+
+                case HedefTipi.Kare:
+                    if (kart.menzil > 0 && Koordinat.Chebyshev(konum, hedef) > kart.menzil) return false;
+                    if ((kart.alanSekli == AlanSekli.MermiCizgisi || kart.alanSekli == AlanSekli.SekenLazer) && hedef == konum) return false;
+                    if (kart.alanSekli == AlanSekli.Kare2x2 && !harita.SinirIcinde(new Koordinat(hedef.X + 1, hedef.Z + 1))) return false;
+                    return true;
+
+                case HedefTipi.Bitisik:
+                    return Koordinat.Manhattan(konum, hedef) == 1 && harita.YurunebilirMi(hedef) && !harita.ArasindaDuvarVar(konum, hedef);
+
+                case HedefTipi.Capraz:
+                    return Math.Abs(dx) == 1 && Math.Abs(dz) == 1 && harita.YurunebilirMi(hedef);
+
+                case HedefTipi.Yon:
+                    return Koordinat.Manhattan(konum, hedef) == 1;
+
+                case HedefTipi.Kanca:
+                    return KancaHedefleri(harita, konum).Contains(hedef);
+
+                case HedefTipi.Sicrama:
+                    return ((Math.Abs(dx) == 2 && dz == 0) || (dx == 0 && Math.Abs(dz) == 2)) && harita.YurunebilirMi(hedef);
+
+                case HedefTipi.Kalinti:
+                    return kalintilar != null && kalintilar.Contains(hedef);
+            }
+            return false;
+        }
+
+        // Kanca: her yönde engele (Tam Blok ya da kenar duvarı) kadar git, engelin dibindeki kare hedeftir.
+        // Harita sınırı engel sayılmaz.
+        public static List<Koordinat> KancaHedefleri(Harita harita, Koordinat konum)
+        {
+            var sonuc = new List<Koordinat>();
+            foreach (Koordinat yon in DortYon)
+            {
+                Koordinat simdiki = konum;
+                while (true)
+                {
+                    Koordinat sonraki = Topla(simdiki, yon);
+                    if (!harita.SinirIcinde(sonraki)) break;
+                    if (harita.ArasindaDuvarVar(simdiki, sonraki) || harita.KareTipiAl(sonraki) == KareTipi.TamBlok)
+                    {
+                        if (simdiki != konum && harita.YurunebilirMi(simdiki)) sonuc.Add(simdiki);
+                        break;
+                    }
+                    simdiki = sonraki;
+                }
+            }
+            return sonuc;
+        }
+
+        // Kart oynandıktan sonra oyuncunun bulunacağı kare
+        public static Koordinat SonrakiKonum(Harita harita, CardData kart, Koordinat konum, Koordinat hedef)
+        {
+            if (kart == null) return konum;
+            switch (kart.hareketEtkisi)
+            {
+                case HareketEtkisi.HedefeGider:
+                    return hedef;
+                case HareketEtkisi.GeriTeper:
+                    {
+                        Koordinat yon = SekizYon(konum, hedef);
+                        if (yon.X == 0 && yon.Z == 0) return konum;
+                        Koordinat geri = Fark(konum, yon);
+                        if (!harita.YurunebilirMi(geri)) return konum;
+                        if (Koordinat.Manhattan(konum, geri) == 1 && harita.ArasindaDuvarVar(konum, geri)) return konum;
+                        return geri;
+                    }
+            }
+            return konum;
+        }
+
+        // Hedefe doğru en yakın 8 yön (birim adım)
+        public static Koordinat SekizYon(Koordinat a, Koordinat b)
+        {
+            int dx = b.X - a.X, dz = b.Z - a.Z;
+            if (dx == 0 && dz == 0) return new Koordinat(0, 0);
+            double aci = Math.Atan2(dz, dx);
+            int dilim = (int)Math.Round(aci / (Math.PI / 4));
+            double a2 = dilim * (Math.PI / 4);
+            return new Koordinat((int)Math.Round(Math.Cos(a2)), (int)Math.Round(Math.Sin(a2)));
+        }
+
+        // Kartın etkileyeceği kareler (önizleme ve ileride çözümleme için)
+        public static List<Koordinat> EtkiAlani(Harita harita, CardData kart, Koordinat konum, Koordinat hedef, Yonelim yonelim, ICollection<Koordinat> kalintilar = null)
+        {
+            var alan = new List<Koordinat>();
+            if (kart == null) return alan;
+
+            void Ekle(int x, int z)
+            {
+                var k = new Koordinat(x, z);
+                if (harita.SinirIcinde(k) && !alan.Contains(k)) alan.Add(k);
+            }
+
+            switch (kart.alanSekli)
+            {
+                case AlanSekli.TekKare:
+                    Ekle(hedef.X, hedef.Z);
+                    break;
+
+                case AlanSekli.Kare2x2:
+                    Ekle(hedef.X, hedef.Z); Ekle(hedef.X + 1, hedef.Z);
+                    Ekle(hedef.X, hedef.Z + 1); Ekle(hedef.X + 1, hedef.Z + 1);
+                    break;
+
+                case AlanSekli.Koni:
+                    {
+                        Koordinat yon = Fark(hedef, konum);
+                        if (Koordinat.Manhattan(hedef, konum) != 1) break;
+                        Koordinat dik = new Koordinat(yon.Z, yon.X);
+                        for (int d = 1; d <= 3; d++)
+                            for (int s = -(d - 1); s <= d - 1; s++)
+                                Ekle(konum.X + yon.X * d + dik.X * s, konum.Z + yon.Z * d + dik.Z * s);
+                        break;
+                    }
+
+                case AlanSekli.Duvar3x1:
+                    for (int s = -1; s <= 1; s++)
+                    {
+                        if (yonelim == Yonelim.Yatay) Ekle(hedef.X + s, hedef.Z);
+                        else Ekle(hedef.X, hedef.Z + s);
+                    }
+                    break;
+
+                case AlanSekli.Hat:
+                    HatEkle(harita, hedef, yonelim, Ekle);
+                    break;
+
+                case AlanSekli.SarmasikHatlari:
+                    {
+                        HatEkle(harita, hedef, yonelim, Ekle);
+                        Koordinat ikinci = SarmasikIkinciHat(harita, hedef, yonelim);
+                        HatEkle(harita, ikinci, yonelim, Ekle);
+                        break;
+                    }
+
+                case AlanSekli.MermiCizgisi:
+                    alan.AddRange(AtisYoluHesapla(harita, konum, hedef).Kareler);
+                    break;
+
+                case AlanSekli.SekenLazer:
+                    foreach (Koordinat k in SekenLazerYolu(harita, konum, hedef)) Ekle(k.X, k.Z);
+                    break;
+
+                case AlanSekli.KalintiPatlamasi:
+                    if (kalintilar != null)
+                        foreach (Koordinat k in kalintilar)
+                            for (int x = -1; x <= 1; x++)
+                                for (int z = -1; z <= 1; z++)
+                                    Ekle(k.X + x, k.Z + z);
+                    break;
+
+                case AlanSekli.Hareket:
+                    {
+                        Koordinat son = SonrakiKonum(harita, kart, konum, hedef);
+                        Ekle(son.X, son.Z);
+                        break;
+                    }
+            }
+            return alan;
+        }
+
+        private static void HatEkle(Harita harita, Koordinat merkez, Yonelim yonelim, Action<int, int> ekle)
+        {
+            if (yonelim == Yonelim.Yatay)
+                for (int x = 0; x < harita.Genislik; x++) ekle(x, merkez.Z);
+            else
+                for (int z = 0; z < harita.Uzunluk; z++) ekle(merkez.X, z);
+        }
+
+        // İkinci hat birinciden 4 satır/sütun ötede (arada 3 boş kare); sığmazsa diğer tarafa
+        public static Koordinat SarmasikIkinciHat(Harita harita, Koordinat ilk, Yonelim yonelim)
+        {
+            if (yonelim == Yonelim.Yatay)
+            {
+                int z = ilk.Z + 4 < harita.Uzunluk ? ilk.Z + 4 : ilk.Z - 4;
+                return new Koordinat(ilk.X, z);
+            }
+            int x = ilk.X + 4 < harita.Genislik ? ilk.X + 4 : ilk.X - 4;
+            return new Koordinat(x, ilk.Z);
+        }
+
+        // Kare merkezinden hedef kare merkezine düz atış. İlk Tam Blok'ta ya da kenar duvarında durur.
+        // Köşeyi sadece sıyıran çizgi engellenmez. Çukur atışı engellemez. Başlangıç karesi dahil değil.
+        public static AtisYolu AtisYoluHesapla(Harita harita, Koordinat baslangic, Koordinat hedef)
+        {
+            var yol = new AtisYolu();
+            if (baslangic == hedef) return yol;
+
+            double dx = hedef.X - baslangic.X, dz = hedef.Z - baslangic.Z;
+            double uzunluk = Math.Sqrt(dx * dx + dz * dz);
+            int adim = Math.Max(1, (int)Math.Ceiling(uzunluk * 50));
+            Koordinat simdiki = baslangic;
+
+            for (int i = 1; i <= adim; i++)
+            {
+                double t = (double)i / adim;
+                double px = baslangic.X + dx * t, pz = baslangic.Z + dz * t;
+                if (KoseyeCokYakin(px, pz)) continue;
+                var k = new Koordinat((int)Math.Floor(px + 0.5), (int)Math.Floor(pz + 0.5));
+                if (k == simdiki) continue;
+
+                if (Engelli(harita, simdiki, k))
+                {
+                    yol.Engellendi = true;
+                    return yol;
+                }
+                yol.Kareler.Add(k);
+                simdiki = k;
+            }
+            return yol;
+        }
+
+        private static bool KoseyeCokYakin(double px, double pz)
+        {
+            const double eps = 0.02;
+            double fx = Math.Abs(px + 0.5 - Math.Round(px + 0.5));
+            double fz = Math.Abs(pz + 0.5 - Math.Round(pz + 0.5));
+            return fx < eps && fz < eps;
+        }
+
+        // nereden -> nereye geçişte engel var mı (harita dışı, Tam Blok, kenar duvarı)
+        private static bool Engelli(Harita harita, Koordinat nereden, Koordinat nereye)
+        {
+            if (!harita.SinirIcinde(nereye)) return true;
+            if (harita.KareTipiAl(nereye) == KareTipi.TamBlok) return true;
+            if (Koordinat.Manhattan(nereden, nereye) == 1 && harita.ArasindaDuvarVar(nereden, nereye)) return true;
+            return false;
+        }
+
+        // Seken Lazer: hedef yönünde düz gider; engel/sınıra çarpınca seker (en fazla 4),
+        // 4. sekmeden sonra ilk engelde söner. Geçtiği kareleri sırayla döndürür.
+        public static List<Koordinat> SekenLazerYolu(Harita harita, Koordinat baslangic, Koordinat hedef, int maxSekme = SekenLazerMaxSekme)
+        {
+            var yol = new List<Koordinat>();
+            double dx = hedef.X - baslangic.X, dz = hedef.Z - baslangic.Z;
+            double u = Math.Sqrt(dx * dx + dz * dz);
+            if (u < 1e-9) return yol;
+            dx /= u; dz /= u;
+
+            const double adim = 0.02;
+            double px = baslangic.X, pz = baslangic.Z;
+            Koordinat simdiki = baslangic;
+            int sekme = 0;
+
+            for (int i = 0; i < 100000; i++)
+            {
+                double nx = px + dx * adim, nz = pz + dz * adim;
+                if (KoseyeCokYakin(nx, nz)) { px = nx; pz = nz; continue; }
+                var k = new Koordinat((int)Math.Floor(nx + 0.5), (int)Math.Floor(nz + 0.5));
+                if (k == simdiki) { px = nx; pz = nz; continue; }
+
+                if (Engelli(harita, simdiki, k))
+                {
+                    if (sekme >= maxSekme) break;
+                    sekme++;
+                    bool xDegisti = k.X != simdiki.X, zDegisti = k.Z != simdiki.Z;
+                    if (xDegisti && zDegisti)
+                    {
+                        // Köşeden çarpma: hangi yandan engellendiğine bak
+                        bool xYan = Engelli(harita, simdiki, new Koordinat(k.X, simdiki.Z));
+                        bool zYan = Engelli(harita, simdiki, new Koordinat(simdiki.X, k.Z));
+                        if (xYan || !zYan) dx = -dx;
+                        if (zYan || !xYan) dz = -dz;
+                    }
+                    else if (xDegisti) dx = -dx;
+                    else dz = -dz;
+                    continue;
+                }
+
+                px = nx; pz = nz;
+                simdiki = k;
+                yol.Add(k);
+            }
+            return yol;
+        }
+    }
+}

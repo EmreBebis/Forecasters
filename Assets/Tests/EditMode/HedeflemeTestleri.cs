@@ -1,0 +1,243 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEngine;
+using Forecasters.Kurallar;
+
+public class HedeflemeTestleri
+{
+    private Harita harita;
+    private readonly List<CardData> olusturulan = new List<CardData>();
+
+    private static Koordinat K(int x, int z) => new Koordinat(x, z);
+
+    private CardData Kart(HedefTipi tip, AlanSekli alan = AlanSekli.TekKare, int menzil = 0, int ap = 1,
+        HareketEtkisi hareket = HareketEtkisi.Yok, CardData.KarakterSinifi sinif = CardData.KarakterSinifi.Tumu)
+    {
+        var k = ScriptableObject.CreateInstance<CardData>();
+        k.kartAdi = "Test";
+        k.hedefTipi = tip;
+        k.alanSekli = alan;
+        k.menzil = menzil;
+        k.apBedeli = ap;
+        k.hareketEtkisi = hareket;
+        k.sinifKisitlamasi = sinif;
+        olusturulan.Add(k);
+        return k;
+    }
+
+    [SetUp]
+    public void Kur()
+    {
+        harita = new Harita(10, 10);
+    }
+
+    [TearDown]
+    public void Temizle()
+    {
+        foreach (var k in olusturulan) Object.DestroyImmediate(k);
+        olusturulan.Clear();
+    }
+
+    [Test]
+    public void BuyucuMenzili_Chebyshev4_CaprazDahil()
+    {
+        var yildirim = Kart(HedefTipi.Kare, menzil: 4);
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, yildirim, K(4, 4), K(8, 8)));  // çaprazda 4
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, yildirim, K(4, 4), K(9, 4))); // 5 kare
+        Assert.AreEqual(81, HedefKurallari.GecerliHedefler(harita, yildirim, K(4, 4)).Count); // 9x9
+    }
+
+    [Test]
+    public void NisanciAtisi_Sinirsiz_KendiKaresiHaric()
+    {
+        var atis = Kart(HedefTipi.Kare, AlanSekli.MermiCizgisi);
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, atis, K(0, 0), K(9, 9)));
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, atis, K(0, 0), K(0, 0)));
+        Assert.AreEqual(99, HedefKurallari.GecerliHedefler(harita, atis, K(0, 0)).Count);
+    }
+
+    [Test]
+    public void Kare2x2_HaritayaSigmali()
+    {
+        var fisek = Kart(HedefTipi.Kare, AlanSekli.Kare2x2);
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, fisek, K(0, 0), K(8, 8)));
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, fisek, K(0, 0), K(9, 3)));
+        CollectionAssert.AreEquivalent(new[] { K(2, 3), K(3, 3), K(2, 4), K(3, 4) },
+            HedefKurallari.EtkiAlani(harita, fisek, K(0, 0), K(2, 3), Yonelim.Yatay));
+    }
+
+    [Test]
+    public void AlevDalgasi_DortYon_KoniUcSiraGenisler()
+    {
+        var alev = Kart(HedefTipi.Yon, AlanSekli.Koni);
+        Assert.AreEqual(4, HedefKurallari.GecerliHedefler(harita, alev, K(4, 4)).Count);
+        var alan = HedefKurallari.EtkiAlani(harita, alev, K(4, 4), K(4, 5), Yonelim.Yatay);
+        Assert.AreEqual(1 + 3 + 5, alan.Count);
+        CollectionAssert.Contains(alan, K(4, 5));
+        CollectionAssert.Contains(alan, K(2, 7));
+        CollectionAssert.Contains(alan, K(6, 7));
+        CollectionAssert.DoesNotContain(alan, K(4, 4));
+    }
+
+    [Test]
+    public void AtesDuvari_YatayDikey()
+    {
+        var duvar = Kart(HedefTipi.Kare, AlanSekli.Duvar3x1, menzil: 4);
+        CollectionAssert.AreEquivalent(new[] { K(4, 6), K(5, 6), K(6, 6) },
+            HedefKurallari.EtkiAlani(harita, duvar, K(4, 4), K(5, 6), Yonelim.Yatay));
+        CollectionAssert.AreEquivalent(new[] { K(5, 5), K(5, 6), K(5, 7) },
+            HedefKurallari.EtkiAlani(harita, duvar, K(4, 4), K(5, 6), Yonelim.Dikey));
+    }
+
+    [Test]
+    public void Sarmasik_IkiHatArasi3Bosluk()
+    {
+        var sarmasik = Kart(HedefTipi.Kare, AlanSekli.SarmasikHatlari);
+        var alan = HedefKurallari.EtkiAlani(harita, sarmasik, K(0, 0), K(3, 2), Yonelim.Yatay);
+        Assert.AreEqual(20, alan.Count);
+        CollectionAssert.Contains(alan, K(0, 2));
+        CollectionAssert.Contains(alan, K(9, 6));
+        // Sığmazsa diğer tarafa
+        Assert.AreEqual(4, HedefKurallari.SarmasikIkinciHat(harita, K(0, 8), Yonelim.Yatay).Z);
+    }
+
+    [Test]
+    public void Capraz_SadeceYurunebilirCaprazlar()
+    {
+        harita.KareTipiAyarla(K(5, 5), KareTipi.TamBlok);
+        var capraz = Kart(HedefTipi.Capraz, AlanSekli.Hareket, hareket: HareketEtkisi.HedefeGider);
+        var hedefler = HedefKurallari.GecerliHedefler(harita, capraz, K(4, 4));
+        Assert.AreEqual(3, hedefler.Count);
+        CollectionAssert.DoesNotContain(hedefler, K(5, 5));
+    }
+
+    [Test]
+    public void Bitisik_DuvarArkasiOlmaz()
+    {
+        harita.DuvarEkle(K(4, 4), Kenar.Kuzey);
+        var kapan = Kart(HedefTipi.Bitisik);
+        var hedefler = HedefKurallari.GecerliHedefler(harita, kapan, K(4, 4));
+        Assert.AreEqual(3, hedefler.Count);
+        CollectionAssert.DoesNotContain(hedefler, K(4, 5));
+    }
+
+    [Test]
+    public void Kanca_EngelinDibineCeker_SinirEngelDegil()
+    {
+        harita.KareTipiAyarla(K(4, 8), KareTipi.TamBlok);
+        harita.DuvarEkle(K(7, 4), Kenar.Dogu);
+        var hedefler = HedefKurallari.KancaHedefleri(harita, K(4, 4));
+        CollectionAssert.AreEquivalent(new[] { K(4, 7), K(7, 4) }, hedefler);
+    }
+
+    [Test]
+    public void Sicrama_IkiKareOte_EngelUstunden()
+    {
+        harita.KareTipiAyarla(K(4, 5), KareTipi.TamBlok);
+        harita.KareTipiAyarla(K(6, 4), KareTipi.Cukur);
+        var hava = Kart(HedefTipi.Sicrama, AlanSekli.Hareket, hareket: HareketEtkisi.HedefeGider);
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, hava, K(4, 4), K(4, 6)));
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, hava, K(4, 4), K(6, 4)));
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, hava, K(4, 4), K(5, 5)));
+    }
+
+    [Test]
+    public void AtisYolu_IlkEngeldeDurur_CukurEngellemez()
+    {
+        harita.KareTipiAyarla(K(4, 2), KareTipi.Cukur);
+        harita.KareTipiAyarla(K(4, 6), KareTipi.TamBlok);
+        var yol = HedefKurallari.AtisYoluHesapla(harita, K(4, 0), K(4, 9));
+        Assert.IsTrue(yol.Engellendi);
+        CollectionAssert.AreEqual(new[] { K(4, 1), K(4, 2), K(4, 3), K(4, 4), K(4, 5) }, yol.Kareler);
+    }
+
+    [Test]
+    public void AtisYolu_KoseyiSiyirmakEngellenmez()
+    {
+        // (0,0) -> (2,2) çizgisi (1,1) köşelerinden geçer; yandaki bloklar engellemez
+        harita.KareTipiAyarla(K(1, 0), KareTipi.TamBlok);
+        harita.KareTipiAyarla(K(0, 1), KareTipi.TamBlok);
+        var yol = HedefKurallari.AtisYoluHesapla(harita, K(0, 0), K(2, 2));
+        Assert.IsFalse(yol.Engellendi);
+        CollectionAssert.AreEqual(new[] { K(1, 1), K(2, 2) }, yol.Kareler);
+    }
+
+    [Test]
+    public void SekenLazer_SinirdanSeker_EnFazla4()
+    {
+        var yol = HedefKurallari.SekenLazerYolu(harita, K(0, 0), K(9, 0));
+        // Sağa gider, sınırdan sekip geri döner (düz hatta gidip gelir)
+        Assert.AreEqual(K(9, 0), yol[8]);
+        Assert.AreEqual(K(8, 0), yol[9]);
+        // 4 sekme: 9 + 9*4 kare
+        Assert.AreEqual(9 * 5, yol.Count);
+    }
+
+    [Test]
+    public void GeriTepenNamlu_AtisinTersineBirKare()
+    {
+        var namlu = Kart(HedefTipi.Kare, AlanSekli.MermiCizgisi, hareket: HareketEtkisi.GeriTeper);
+        Assert.AreEqual(K(3, 4), HedefKurallari.SonrakiKonum(harita, namlu, K(4, 4), K(9, 4)));
+        Assert.AreEqual(K(3, 3), HedefKurallari.SonrakiKonum(harita, namlu, K(4, 4), K(8, 8)));
+        // Arkada blok varsa yerinde kalır
+        harita.KareTipiAyarla(K(5, 4), KareTipi.TamBlok);
+        Assert.AreEqual(K(4, 4), HedefKurallari.SonrakiKonum(harita, namlu, K(4, 4), K(0, 4)));
+    }
+
+    [Test]
+    public void KartlarSanalKonumdanHedeflenir_HareketKartiSanalKonumuDegistirir()
+    {
+        var oyuncu = new OyuncuDurumu(1, 15, 10, 3, 10) { Konum = K(0, 0) };
+        var kuyruk = new OyuncuKuyrugu(oyuncu);
+        var yildirim = Kart(HedefTipi.Kare, menzil: 4);
+        var capraz = Kart(HedefTipi.Capraz, AlanSekli.Hareket, hareket: HareketEtkisi.HedefeGider);
+
+        Assert.AreEqual(EklemeSonucu.GecersizHedef, kuyruk.KartEkle(harita, yildirim, K(6, 0)));
+        kuyruk.HareketEkle(harita, K(1, 0), 1);
+        kuyruk.HareketEkle(harita, K(2, 0), 1);
+        Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.KartEkle(harita, yildirim, K(6, 0)));
+        Assert.AreEqual(K(2, 0), kuyruk.SanalKonum);
+        Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.KartEkle(harita, capraz, K(3, 1)));
+        Assert.AreEqual(K(3, 1), kuyruk.SanalKonum);
+        // Sonraki temel hareket çapraz karttan sonraki kareden devam eder
+        Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.HareketEkle(harita, K(3, 2), 1));
+    }
+
+    [Test]
+    public void KendineKart_HedefOtomatikSonKonum()
+    {
+        var oyuncu = new OyuncuDurumu(1, 15, 10, 3, 10) { Konum = K(2, 2) };
+        var kuyruk = new OyuncuKuyrugu(oyuncu);
+        var kalkan = Kart(HedefTipi.Kendine, AlanSekli.Yok);
+        Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.KartEkle(harita, kalkan, K(9, 9)));
+        Assert.AreEqual(K(2, 2), kuyruk.Hamleler[0].Hedef);
+    }
+
+    [Test]
+    public void SinifKisiti_BaskaKarakterinKartiOynanamaz()
+    {
+        var oyuncu = new OyuncuDurumu(1, 15, 10, 3, 10) { Konum = K(2, 2), Karakter = CardData.KarakterSinifi.KeskinNisanci };
+        var kuyruk = new OyuncuKuyrugu(oyuncu);
+        var buyu = Kart(HedefTipi.Kare, menzil: 4, sinif: CardData.KarakterSinifi.Buyucu);
+        var ortak = Kart(HedefTipi.Kendine, AlanSekli.Yok);
+        Assert.AreEqual(EklemeSonucu.SinifUyumsuz, kuyruk.KartEkle(harita, buyu, K(3, 3)));
+        Assert.AreEqual(10, oyuncu.Ap);
+        Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.KartEkle(harita, ortak, K(2, 2)));
+    }
+
+    [Test]
+    public void HareketKarti_AksiyondaPiyonuTasir()
+    {
+        var o1 = new OyuncuDurumu(1, 15, 10, 3, 10) { Konum = K(0, 0) };
+        var o2 = new OyuncuDurumu(2, 15, 10, 3, 10) { Konum = K(9, 9) };
+        var mac = new Mac(harita, o1, o2);
+        mac.HazirlikBaslat();
+        var hava = Kart(HedefTipi.Sicrama, AlanSekli.Hareket, hareket: HareketEtkisi.HedefeGider);
+        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).KartEkle(harita, hava, K(0, 2)));
+        mac.AksiyonBaslat();
+        var olaylar = mac.TickOynat(0);
+        Assert.AreEqual(K(0, 2), o1.Konum);
+        Assert.AreEqual(K(0, 0), olaylar[0].OncekiKonum);
+        Assert.AreEqual(K(0, 2), olaylar[0].SonrakiKonum);
+    }
+}
