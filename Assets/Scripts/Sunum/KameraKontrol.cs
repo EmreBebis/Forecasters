@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 // Yarı serbest kamera:
-// - Orta tuş basılı + sürükle: haritanın etrafında döner (yukarı-aşağı eğim sınırlı)
-// - Shift + orta tuş + sürükle: harita üzerinde kayar (harita sınırında durur)
+// - Orta tuş basılı + sürükle: harita üzerinde kayar (harita sınırında durur)
+// - Alt + orta tuş + sürükle: haritanın etrafında döner (yukarı-aşağı eğim sınırlı)
 // - Teker: yakınlaştır / uzaklaştır (sınırlı). Yönü seçilen bir kart (duvar / hat) seçiliyken teker yönü çevirir.
 // - Space: varsayılan kameraya döner
 // Bütün hareketler yumuşatılır. Sahneye elle eklenmez: GameManager olan sahnede ana kameraya kendiliğinden kurulur.
@@ -107,9 +107,9 @@ public class KameraKontrol : MonoBehaviour
             if (surukleniyor)
             {
                 Vector2 d = fare.delta.ReadValue();
-                bool shift = klavye != null && klavye.shiftKey.isPressed;
-                if (shift) Kaydir(d);
-                else Dondur(d);
+                bool alt = klavye != null && klavye.altKey.isPressed;
+                if (alt) Dondur(d);
+                else Kaydir(d);
             }
 
             float teker = fare.scroll.ReadValue().y;
