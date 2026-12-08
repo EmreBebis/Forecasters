@@ -17,6 +17,8 @@ namespace Forecasters.Kurallar
 
         [Header("Tur")]
         [Min(1f)] public float hazirlikSuresi = 45f;
+        [Tooltip("Aksiyon aşamasında bir tick'in ekranda kaç saniye süreceği")]
+        [Min(0.1f)] public float tickSuresi = 1f;
 
         public OyuncuDurumu YeniOyuncu(int oyuncuNo)
         {

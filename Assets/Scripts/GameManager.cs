@@ -1,10 +1,13 @@
-using UnityEngine;
+using System;
 using System.Collections;
+using UnityEngine;
 using TMPro;
 using Forecasters.Kurallar;
 
 public enum OyunDurumu { Planlama, Aksiyon }
 
+// Maçı sahnede yürütür: kural modelini (Mac) kurar, hazırlık sayacını işletir,
+// aksiyon aşamasında tick'leri sırayla oynatıp piyonları hareket ettirir.
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
@@ -22,13 +25,16 @@ public class GameManager : MonoBehaviour
     [Header("Canlı Takip (Sadece Bilgi İçin)")]
     public float kalanSure;
     public OyunDurumu mevcutDurum;
+    public int turNo;
     public int oyuncu1Ap;
     public int oyuncu2Ap;
 
-    public OyuncuDurumu Oyuncu1 { get; private set; }
-    public OyuncuDurumu Oyuncu2 { get; private set; }
+    public Mac Mac { get; private set; }
 
-    private bool ilkTur = true;
+    // Kuyruklar veya AP değiştiğinde (hayalet, arayüz vb. dinler)
+    public event Action KuyrukDegisti;
+    // Hazırlık veya aksiyon aşaması başladığında
+    public event Action<OyunDurumu> FazDegisti;
 
     void Awake()
     {
@@ -40,17 +46,21 @@ public class GameManager : MonoBehaviour
             ayarlar = ScriptableObject.CreateInstance<OyunAyarlari>();
         }
 
-        Oyuncu1 = ayarlar.YeniOyuncu(1);
-        Oyuncu2 = ayarlar.YeniOyuncu(2);
-
-        // Piyonların sahipliği GameManager'daki player1/player2 atamasından gelir
+        // Piyonların sahipliği player1/player2 atamasından gelir
         if (player1 != null) player1.oyuncuNo = 1;
         if (player2 != null) player2.oyuncuNo = 2;
     }
 
     void Start()
     {
-        PlanlamaAsamasinaGec();
+        // GridManager haritayı Awake'te kurar; maç burada (Start) kurulur.
+        OyuncuDurumu o1 = ayarlar.YeniOyuncu(1);
+        OyuncuDurumu o2 = ayarlar.YeniOyuncu(2);
+        o1.Konum = player1.Konum;
+        o2.Konum = player2.Konum;
+        Mac = new Mac(GridManager.instance.Model, o1, o2);
+
+        HazirlikAsamasinaGec();
     }
 
     void Update()
@@ -65,77 +75,72 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public OyuncuDurumu OyuncuGetir(int oyuncuNo)
+    public OyuncuDurumu OyuncuGetir(int oyuncuNo) => Mac?.Oyuncu(oyuncuNo);
+    public OyuncuKuyrugu KuyrukGetir(int oyuncuNo) => Mac?.Kuyruk(oyuncuNo);
+
+    public GridMovement PiyonGetir(int oyuncuNo)
     {
-        if (oyuncuNo == 1) return Oyuncu1;
-        if (oyuncuNo == 2) return Oyuncu2;
+        if (oyuncuNo == 1) return player1;
+        if (oyuncuNo == 2) return player2;
         return null;
     }
 
-    public void PlanlamaAsamasinaGec()
-    {
-        // İlk tur 5 AP ile başlar; sonraki her hazırlıkta +3 eklenir (tavan 10)
-        if (!ilkTur)
-        {
-            Oyuncu1.TurBasiYenile();
-            Oyuncu2.TurBasiYenile();
-        }
-        ilkTur = false;
+    public bool HazirliktaMi => mevcutDurum == OyunDurumu.Planlama && Mac != null && Mac.Faz == Faz.Hazirlik;
 
+    public void HazirlikAsamasinaGec()
+    {
+        Mac.HazirlikBaslat();
+        turNo = Mac.TurNo;
         mevcutDurum = OyunDurumu.Planlama;
         kalanSure = ayarlar.hazirlikSuresi;
-        ApGostergesiniGuncelle();
-        Debug.Log("<color=yellow>--- PLANLAMA AŞAMASI BAŞLADI ---</color>");
+        Debug.Log($"<color=yellow>--- TUR {turNo}: HAZIRLIK AŞAMASI ---</color>");
+        FazDegisti?.Invoke(mevcutDurum);
+        KuyrukGuncellendi();
     }
 
     public void AksiyonAsamasinaGec()
     {
+        if (mevcutDurum == OyunDurumu.Aksiyon) return;
         mevcutDurum = OyunDurumu.Aksiyon;
         kalanSure = 0;
-        Debug.Log("<color=red>--- AKSİYON AŞAMASI BAŞLADI ---</color>");
-        StartCoroutine(AksiyonlariOynat());
+        int tickSayisi = Mac.AksiyonBaslat();
+        Debug.Log($"<color=red>--- AKSİYON AŞAMASI ({tickSayisi} tick) ---</color>");
+        FazDegisti?.Invoke(mevcutDurum);
+        StartCoroutine(AksiyonuOynat(tickSayisi));
     }
 
-    public void ApGostergesiniGuncelle()
+    IEnumerator AksiyonuOynat(int tickSayisi)
     {
-        oyuncu1Ap = Oyuncu1.Ap;
-        oyuncu2Ap = Oyuncu2.Ap;
+        for (int t = 0; t < tickSayisi; t++)
+        {
+            foreach (TickOlayi olay in Mac.TickOynat(t))
+            {
+                Debug.Log($"<color=magenta>[Tick {t + 1}]</color> {olay.Hamle}");
+                if (olay.Hamle.Tip == HamleTipi.Hareket)
+                {
+                    GridMovement piyon = PiyonGetir(olay.Hamle.OyuncuNo);
+                    if (piyon != null) piyon.KonumaGit(olay.SonrakiKonum);
+                }
+            }
+            yield return new WaitForSeconds(ayarlar.tickSuresi);
+        }
+
+        HazirlikAsamasinaGec();
+    }
+
+    // Girdi tarafı kuyruğa ekleme/geri alma yaptıktan sonra çağırır
+    public void KuyrukGuncellendi()
+    {
+        if (Mac == null) return;
+        oyuncu1Ap = Mac.Oyuncu(1).Ap;
+        oyuncu2Ap = Mac.Oyuncu(2).Ap;
 
         if (apText != null)
         {
-            apText.text = $"Oyuncu 1 AP: {Oyuncu1.Ap}/{Oyuncu1.ApTavani}\nOyuncu 2 AP: {Oyuncu2.Ap}/{Oyuncu2.ApTavani}";
-        }
-    }
-
-    IEnumerator AksiyonlariOynat()
-    {
-        MouseController fareKontrol = FindFirstObjectByType<MouseController>();
-
-        if (fareKontrol != null && fareKontrol.eylemKuyrugu.Count > 0)
-        {
-            foreach (var hamle in fareKontrol.eylemKuyrugu)
-            {
-                string kartAdi = hamle.kart != null ? $" ({hamle.kart.kartAdi})" : "";
-                Debug.Log($"<color=magenta>[OYNATILIYOR]</color> Oyuncu {hamle.oyuncuNo}: {hamle.hamleTipi}{kartAdi}");
-
-                // PİYONU FİZİKSEL OLARAK HAREKET ETTİREN VE YENİ YERİNE SABİTLEYEN KISIM BURASI
-                if (hamle.hamleTipi == "Hareket" && hamle.piyon != null)
-                {
-                    hamle.piyon.guncelX = hamle.hedefX;
-                    hamle.piyon.guncelZ = hamle.hedefZ;
-                    hamle.piyon.PozisyonuGuncelle();
-                }
-
-                yield return new WaitForSeconds(1f);
-            }
-
-            fareKontrol.eylemKuyrugu.Clear();
-        }
-        else
-        {
-            Debug.Log("Kuyrukta hiç eylem yok, pas geçildi.");
+            OyuncuDurumu o1 = Mac.Oyuncu(1), o2 = Mac.Oyuncu(2);
+            apText.text = $"Oyuncu 1 AP: {o1.Ap}/{o1.ApTavani}\nOyuncu 2 AP: {o2.Ap}/{o2.ApTavani}";
         }
 
-        PlanlamaAsamasinaGec();
+        KuyrukDegisti?.Invoke();
     }
 }
