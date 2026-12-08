@@ -91,6 +91,8 @@ public class KameraKontrol : MonoBehaviour
 
     void Update()
     {
+        if (DuraklatmaMenusu.Acik) return;
+
         Mouse fare = Mouse.current;
         Keyboard klavye = Keyboard.current;
 

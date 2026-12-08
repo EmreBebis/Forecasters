@@ -37,7 +37,7 @@ public class MouseController : MonoBehaviour
     void Update()
     {
         if (gm == null || gm.Mac == null || Mouse.current == null) return;
-        if (!gm.HazirliktaMi) return;
+        if (!gm.HazirliktaMi || DuraklatmaMenusu.Acik) return;
 
         // Her zaman bir oyuncu seçili olsun (kimi kontrol ettiğin belli olsun)
         if (seciliPiyon == null) PiyonSec(1, sessiz: true);
