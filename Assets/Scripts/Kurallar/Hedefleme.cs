@@ -128,6 +128,51 @@ namespace Forecasters.Kurallar
             return sonuc;
         }
 
+        // Menzili olan kare hedefli kartlar (atışlar hariç): hedef menzil içine kıstırılır
+        public static bool MenzilliKare(CardData kart) =>
+            kart != null && kart.hedefTipi == HedefTipi.Kare && kart.menzil > 0 &&
+            kart.alanSekli != AlanSekli.MermiCizgisi && kart.alanSekli != AlanSekli.SekenLazer;
+
+        // Kartın menzili: haritadaki, karakterin karesi dahil menzil - 1 kare uzaklıktaki bütün kareler
+        // (alanlı kartta alanın her karesi bunların içinde kalmalı)
+        public static List<Koordinat> MenzilKareleri(Harita harita, CardData kart, Koordinat konum)
+        {
+            var sonuc = new List<Koordinat>();
+            if (!MenzilliKare(kart)) return sonuc;
+            for (int x = 0; x < harita.Genislik; x++)
+                for (int z = 0; z < harita.Uzunluk; z++)
+                {
+                    var k = new Koordinat(x, z);
+                    if (Koordinat.Chebyshev(konum, k) <= kart.menzil - 1) sonuc.Add(k);
+                }
+            return sonuc;
+        }
+
+        // Fare hangi karede olursa olsun alan menzilin içinde kalır: fare karesi geçerliyse o, değilse
+        // alanı fareye en yakın geçerli hedef (önce alanı fareyi içeren, sonra hedefi fareye en yakın olan).
+        // Menzilli kare kartı değilse fare karesi geçerliyse o, değilse null.
+        public static Koordinat? KistirilmisHedef(Harita harita, CardData kart, Koordinat konum, Koordinat fare,
+            ICollection<Koordinat> kalintilar = null, Yonelim yonelim = Yonelim.Yatay)
+        {
+            if (HedefGecerliMi(harita, kart, konum, fare, kalintilar, yonelim)) return fare;
+            if (!MenzilliKare(kart)) return null;
+
+            Koordinat? enIyi = null;
+            int enIyiAlan = int.MaxValue, enIyiCheb = int.MaxValue, enIyiMan = int.MaxValue;
+            foreach (Koordinat h in GecerliHedefler(harita, kart, konum, kalintilar, yonelim))
+            {
+                int alanUzakligi = int.MaxValue;
+                foreach (Koordinat k in SabitAlan(kart, h, yonelim))
+                    alanUzakligi = Math.Min(alanUzakligi, Koordinat.Chebyshev(fare, k));
+                int cheb = Koordinat.Chebyshev(fare, h), man = Koordinat.Manhattan(fare, h);
+                bool daha = alanUzakligi < enIyiAlan ||
+                            (alanUzakligi == enIyiAlan && (cheb < enIyiCheb || (cheb == enIyiCheb && man < enIyiMan)));
+                if (!daha) continue;
+                enIyi = h; enIyiAlan = alanUzakligi; enIyiCheb = cheb; enIyiMan = man;
+            }
+            return enIyi;
+        }
+
         // Alanlı kartlarda (2x2, 3x1 duvar) alanın tamamı haritada ve menzil içinde olmalı: alan kırpılmaz,
         // menzil dışına taşan hedef seçilemez. Duvarın yönü bu yüzden hedefin geçerliliğini etkiler.
         public static bool HedefGecerliMi(Harita harita, CardData kart, Koordinat konum, Koordinat hedef, ICollection<Koordinat> kalintilar = null, Yonelim yonelim = Yonelim.Yatay)

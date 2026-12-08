@@ -366,4 +366,56 @@ public class HedeflemeTestleri
         Assert.AreEqual(K(6, 6), o1.Konum);
         CollectionAssert.AreEquivalent(new[] { K(3, 8) }, mac.Kalintilar);
     }
+
+    // ---------- Menzil gösterimi ve kıstırma ----------
+
+    [Test]
+    public void MenzilKareleri_MenzilinTamami_AtisVeSinirsizHaric()
+    {
+        var zehir = Kart(HedefTipi.Kare, AlanSekli.Kare2x2, menzil: 5);
+        Assert.AreEqual(81, HedefKurallari.MenzilKareleri(harita, zehir, K(4, 4)).Count); // 9x9
+        Assert.AreEqual(25, HedefKurallari.MenzilKareleri(harita, zehir, K(0, 0)).Count); // köşede 5x5
+        Assert.AreEqual(0, HedefKurallari.MenzilKareleri(harita, Kart(HedefTipi.Kare, AlanSekli.MermiCizgisi, menzil: 5), K(4, 4)).Count);
+        Assert.AreEqual(0, HedefKurallari.MenzilKareleri(harita, Kart(HedefTipi.Kare, AlanSekli.Kare2x2), K(4, 4)).Count);
+    }
+
+    [Test]
+    public void Kistirma_GecerliFareKaresiDegismez()
+    {
+        var zehir = Kart(HedefTipi.Kare, AlanSekli.Kare2x2, menzil: 5);
+        Assert.AreEqual(K(5, 5), HedefKurallari.KistirilmisHedef(harita, zehir, K(4, 4), K(5, 5)));
+    }
+
+    [Test]
+    public void Kistirma_MenzilKenarinda2x2IceriKayar()
+    {
+        // Menzil 5, konum (4,4): menzil x 0-8. Fare en sağ sütunda (8,5): alan (7,5)-(8,6) olur, fare içinde kalır
+        var zehir = Kart(HedefTipi.Kare, AlanSekli.Kare2x2, menzil: 5);
+        Assert.AreEqual(K(7, 5), HedefKurallari.KistirilmisHedef(harita, zehir, K(4, 4), K(8, 5)));
+        // Sağ üst köşe: iki yönde de içeri kayar
+        Assert.AreEqual(K(7, 7), HedefKurallari.KistirilmisHedef(harita, zehir, K(4, 4), K(8, 8)));
+    }
+
+    [Test]
+    public void Kistirma_FareMenzilDisindaysaEnYakinGecerliAlan()
+    {
+        var zehir = Kart(HedefTipi.Kare, AlanSekli.Kare2x2, menzil: 3); // konum (2,2): menzil 0-4
+        Koordinat? h = HedefKurallari.KistirilmisHedef(harita, zehir, K(2, 2), K(9, 3));
+        Assert.AreEqual(K(3, 3), h);
+        foreach (Koordinat k in HedefKurallari.SabitAlan(zehir, h.Value, Yonelim.Yatay))
+            Assert.LessOrEqual(Koordinat.Chebyshev(K(2, 2), k), 2);
+    }
+
+    [Test]
+    public void Kistirma_DuvarYonuneGoreKayar_MenzilsizKartlarKistirilmaz()
+    {
+        var duvar = Kart(HedefTipi.Kare, AlanSekli.Duvar3x1, menzil: 4); // konum (4,4): menzil 1-7
+        Assert.AreEqual(K(6, 7), HedefKurallari.KistirilmisHedef(harita, duvar, K(4, 4), K(7, 7), null, Yonelim.Yatay));
+        Assert.AreEqual(K(7, 6), HedefKurallari.KistirilmisHedef(harita, duvar, K(4, 4), K(7, 7), null, Yonelim.Dikey));
+
+        var sinirsiz = Kart(HedefTipi.Kare, AlanSekli.Kare2x2);
+        Assert.IsNull(HedefKurallari.KistirilmisHedef(harita, sinirsiz, K(4, 4), K(9, 9)));
+        var kanca = Kart(HedefTipi.Bitisik);
+        Assert.IsNull(HedefKurallari.KistirilmisHedef(harita, kanca, K(4, 4), K(9, 9)));
+    }
 }

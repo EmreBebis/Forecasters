@@ -110,7 +110,7 @@ public class MouseController : MonoBehaviour
 
             // Kart seçiliyken piyona tıklamak o piyonun karesini hedeflemektir
             Koordinat? hedef = tiklananPiyon != null ? tiklananPiyon.Konum : tiklananKare;
-            if (hedef.HasValue) KartiHedefle(hedef.Value);
+            if (hedef.HasValue) KartiHedefle(KistirilmisHedef(secili, sahip, hedef.Value));
             return;
         }
 
@@ -252,6 +252,15 @@ public class MouseController : MonoBehaviour
                 break;
         }
         return sonuc;
+    }
+
+    // Menzilli alan kartında tıklanan kare, alanı menzilin içinde kalacak hedefe kıstırılır (önizlemeyle aynı)
+    private Koordinat KistirilmisHedef(CardData kart, int sahip, Koordinat tiklanan)
+    {
+        Koordinat konum = gm.KuyrukGetir(sahip).SanalKonum;
+        Koordinat? k = HedefKurallari.KistirilmisHedef(gm.Mac.Harita, kart, konum, tiklanan,
+            gm.Mac.PlanlamaKalintilari(sahip), CardManager.instance.yonelim);
+        return k ?? tiklanan;
     }
 
     public void KartSeciminiIptalEt()

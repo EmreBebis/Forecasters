@@ -180,15 +180,26 @@ public class GorselGeriBildirim : MonoBehaviour
                 return;
             }
 
-            if (!SinirsizKare(kart))
+            // Menzilli kare kartlarında sarı kareler menzilin tamamıdır; alan fare nerede olursa olsun
+            // menzilin içine kıstırılır (menzil kenarında 2x2 içeri kayar)
+            if (HedefKurallari.MenzilliKare(kart))
+            {
+                List<Koordinat> menzil = HedefKurallari.MenzilKareleri(harita, kart, konum);
+                foreach (Koordinat k in menzil) KareCiz(k, hedefRengi, 0.01f);
+                HedefKareSayisi = menzil.Count;
+            }
+            else if (!SinirsizKare(kart))
             {
                 foreach (Koordinat k in hedefler) KareCiz(k, hedefRengi, 0.01f);
                 HedefKareSayisi = hedefler.Count;
             }
 
-            if (fareGecerli)
+            Koordinat? alanHedefi = fare.HasValue
+                ? HedefKurallari.KistirilmisHedef(harita, kart, konum, fare.Value, kalintilar, cm.yonelim)
+                : null;
+            if (alanHedefi.HasValue)
             {
-                List<Koordinat> alan = HedefKurallari.EtkiAlani(harita, kart, konum, fare.Value, cm.yonelim, kalintilar);
+                List<Koordinat> alan = HedefKurallari.EtkiAlani(harita, kart, konum, alanHedefi.Value, cm.yonelim, kalintilar);
                 foreach (Koordinat k in alan) KareCiz(k, alanRengi, 0.02f);
                 AlanKareSayisi = alan.Count;
             }
