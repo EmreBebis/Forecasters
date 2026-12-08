@@ -1,9 +1,12 @@
 using UnityEngine;
+using Forecasters.Kurallar;
 
+// Sahnedeki tek bir kare. Tipi ve kenar duvarları Inspector'dan ayarlanır;
+// oyun başında GridManager bu bilgileri Harita modeline okur.
 public class Tile : MonoBehaviour
 {
     public enum TileType { Normal, Cukur, TamBlok }
-    
+
     [Header("Karenin Durumu")]
     public TileType kareTipi = TileType.Normal;
 
@@ -27,13 +30,35 @@ public class Tile : MonoBehaviour
     public Material matEngel;
     public Material matDuvar;
 
-    private int gridX, gridZ;
+    public KareTipi ModelTipi
+    {
+        get
+        {
+            switch (kareTipi)
+            {
+                case TileType.Cukur: return KareTipi.Cukur;
+                case TileType.TamBlok: return KareTipi.TamBlok;
+                default: return KareTipi.Normal;
+            }
+        }
+    }
 
-    // GridManager kareyi yaratırken koordinatları buraya gönderecek
+    public Kenar ModelDuvarlari
+    {
+        get
+        {
+            Kenar k = Kenar.Yok;
+            if (kuzeyDuvar) k |= Kenar.Kuzey;
+            if (guneyDuvar) k |= Kenar.Guney;
+            if (doguDuvar) k |= Kenar.Dogu;
+            if (batiDuvar) k |= Kenar.Bati;
+            return k;
+        }
+    }
+
+    // GridManager kareyi yaratırken çağırır (konum zaten verilmiş olur)
     public void Init(int x, int z)
     {
-        gridX = x;
-        gridZ = z;
         GorselleriGuncelle();
     }
 
@@ -44,59 +69,38 @@ public class Tile : MonoBehaviour
 
     public void GorselleriGuncelle()
     {
-        // --- TAG OTOMASYONU EKLENDİ ---
-        // Eğer kare Normal değilse (Çukur veya TamBlok ise) otomatik olarak Engel tag'ini alır.
-        if (kareTipi == TileType.Normal)
-        {
-            gameObject.tag = "Untagged";
-        }
-        else
-        {
-            gameObject.tag = "Engel";
-        }
-        // ------------------------------
+        // Satranç deseni için koordinat konumdan hesaplanır
+        int gx = Mathf.RoundToInt(transform.position.x);
+        int gz = Mathf.RoundToInt(transform.position.z);
 
-        // Zemin Görseli ve Satranç Deseni
         if (floorVisual != null)
         {
             floorVisual.SetActive(kareTipi == TileType.Normal);
             MeshRenderer mr = floorVisual.GetComponent<MeshRenderer>();
             if (mr != null && matZemin1 != null && matZemin2 != null)
             {
-                // x ve z toplamı çift sayıysa 1. materyal, tek sayıysa 2. materyal
-                mr.material = ((gridX + gridZ) % 2 == 0) ? matZemin1 : matZemin2;
+                mr.sharedMaterial = ((gx + gz) % 2 == 0) ? matZemin1 : matZemin2;
             }
         }
 
-        // Tam Blok Görseli
         if (blockVisual != null)
         {
             blockVisual.SetActive(kareTipi == TileType.TamBlok);
             MeshRenderer mr = blockVisual.GetComponent<MeshRenderer>();
-            if (mr != null && matEngel != null) mr.material = matEngel;
-        }
-
-        // Çukur Durumu
-        if (kareTipi == TileType.Cukur)
-        {
-            if (floorVisual != null) floorVisual.SetActive(false);
-            if (blockVisual != null) blockVisual.SetActive(false);
-        }
-
-        // Duvarları Ayarlama Metodu
-        void DuvarAyarla(GameObject duvarObj, bool aktifMi)
-        {
-            if (duvarObj != null)
-            {
-                duvarObj.SetActive(aktifMi);
-                MeshRenderer mr = duvarObj.GetComponent<MeshRenderer>();
-                if (mr != null && matDuvar != null) mr.material = matDuvar;
-            }
+            if (mr != null && matEngel != null) mr.sharedMaterial = matEngel;
         }
 
         DuvarAyarla(wallNorth, kuzeyDuvar);
         DuvarAyarla(wallSouth, guneyDuvar);
         DuvarAyarla(wallEast, doguDuvar);
         DuvarAyarla(wallWest, batiDuvar);
+    }
+
+    private void DuvarAyarla(GameObject duvarObj, bool aktifMi)
+    {
+        if (duvarObj == null) return;
+        duvarObj.SetActive(aktifMi);
+        MeshRenderer mr = duvarObj.GetComponent<MeshRenderer>();
+        if (mr != null && matDuvar != null) mr.sharedMaterial = matDuvar;
     }
 }

@@ -1,0 +1,100 @@
+using System;
+
+namespace Forecasters.Kurallar
+{
+    public enum KareTipi
+    {
+        Normal,   // Yürünebilir
+        Cukur,    // Yürünemez, atışlar geçer
+        TamBlok   // Yürünemez, atış geçirmez
+    }
+
+    // Bir karenin hangi kenarında duvar olduğu
+    [Flags]
+    public enum Kenar
+    {
+        Yok = 0,
+        Kuzey = 1,  // +Z
+        Guney = 2,  // -Z
+        Dogu = 4,   // +X
+        Bati = 8    // -X
+    }
+
+    // Oyun haritasının kural modeli (GDD 4.1). Unity'den bağımsız.
+    public class Harita
+    {
+        public int Genislik { get; }
+        public int Uzunluk { get; }
+
+        private readonly KareTipi[,] tipler;
+        private readonly Kenar[,] duvarlar;
+
+        public Harita(int genislik, int uzunluk)
+        {
+            if (genislik < 1 || uzunluk < 1) throw new ArgumentOutOfRangeException();
+            Genislik = genislik;
+            Uzunluk = uzunluk;
+            tipler = new KareTipi[genislik, uzunluk];
+            duvarlar = new Kenar[genislik, uzunluk];
+        }
+
+        public bool SinirIcinde(Koordinat k)
+        {
+            return k.X >= 0 && k.X < Genislik && k.Z >= 0 && k.Z < Uzunluk;
+        }
+
+        public KareTipi KareTipiAl(Koordinat k)
+        {
+            if (!SinirIcinde(k)) throw new ArgumentOutOfRangeException(nameof(k), k.ToString());
+            return tipler[k.X, k.Z];
+        }
+
+        public void KareTipiAyarla(Koordinat k, KareTipi tip)
+        {
+            if (!SinirIcinde(k)) throw new ArgumentOutOfRangeException(nameof(k), k.ToString());
+            tipler[k.X, k.Z] = tip;
+        }
+
+        public Kenar DuvarlariAl(Koordinat k)
+        {
+            if (!SinirIcinde(k)) throw new ArgumentOutOfRangeException(nameof(k), k.ToString());
+            return duvarlar[k.X, k.Z];
+        }
+
+        public void DuvarEkle(Koordinat k, Kenar kenar)
+        {
+            if (!SinirIcinde(k)) throw new ArgumentOutOfRangeException(nameof(k), k.ToString());
+            duvarlar[k.X, k.Z] |= kenar;
+        }
+
+        public bool YurunebilirMi(Koordinat k)
+        {
+            return SinirIcinde(k) && tipler[k.X, k.Z] == KareTipi.Normal;
+        }
+
+        // Yan yana iki kare arasında (bir tarafın kenarında) duvar var mı?
+        public bool ArasindaDuvarVar(Koordinat a, Koordinat b)
+        {
+            if (Koordinat.Manhattan(a, b) != 1) return false;
+
+            Kenar aTarafi, bTarafi;
+            if (b.X > a.X) { aTarafi = Kenar.Dogu; bTarafi = Kenar.Bati; }
+            else if (b.X < a.X) { aTarafi = Kenar.Bati; bTarafi = Kenar.Dogu; }
+            else if (b.Z > a.Z) { aTarafi = Kenar.Kuzey; bTarafi = Kenar.Guney; }
+            else { aTarafi = Kenar.Guney; bTarafi = Kenar.Kuzey; }
+
+            bool aDuvar = SinirIcinde(a) && (duvarlar[a.X, a.Z] & aTarafi) != 0;
+            bool bDuvar = SinirIcinde(b) && (duvarlar[b.X, b.Z] & bTarafi) != 0;
+            return aDuvar || bDuvar;
+        }
+
+        // Temel hareket: sağ/sol/ileri/geri 1 kare (GDD 3.1). Hedef yürünebilir olmalı ve arada duvar olmamalı.
+        public bool TemelAdimGecerliMi(Koordinat nereden, Koordinat nereye)
+        {
+            if (!SinirIcinde(nereden)) return false;
+            if (Koordinat.Manhattan(nereden, nereye) != 1) return false;
+            if (!YurunebilirMi(nereye)) return false;
+            return !ArasindaDuvarVar(nereden, nereye);
+        }
+    }
+}
