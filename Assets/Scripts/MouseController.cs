@@ -91,6 +91,13 @@ public class MouseController : MonoBehaviour
     {
         if (KartSeciliMi)
         {
+            // Duvar / hat kartında sağ tık yönü değiştirir; iptal için karta tekrar tıklanır
+            if (CardManager.instance.seciliKart.yonelimSecilir)
+            {
+                CardManager.instance.YonelimDegistir();
+                Bildirim.Goster(CardManager.instance.yonelim == Yonelim.Yatay ? "Yön: yatay" : "Yön: dikey");
+                return;
+            }
             KartSeciminiIptalEt();
             Bildirim.Goster("Kart seçimi iptal edildi");
             return;
@@ -145,7 +152,7 @@ public class MouseController : MonoBehaviour
         int no = CardManager.instance.seciliKartSahibi;
         sonIslemYapanOyuncu = no;
 
-        EklemeSonucu sonuc = gm.KuyrukGetir(no).KartEkle(gm.Mac.Harita, kart, hedef);
+        EklemeSonucu sonuc = gm.KuyrukGetir(no).KartEkle(gm.Mac.Harita, kart, hedef, CardManager.instance.yonelim);
         switch (sonuc)
         {
             case EklemeSonucu.Eklendi:

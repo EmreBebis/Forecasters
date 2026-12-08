@@ -36,7 +36,26 @@ public class CardManager : MonoBehaviour
         SecimiIptalEt();
     }
 
-    // Aynı karta tekrar tıklanırsa seçim iptal olur
+    // Kart şu an oynanamıyorsa nedeni, oynanabiliyorsa null
+    public string OynanamamaNedeni(CardData kart, int sahip)
+    {
+        if (kart == null) return "Kart yok";
+        GameManager gm = GameManager.instance;
+        if (gm == null || gm.Mac == null) return null;
+        if (!gm.HazirliktaMi) return "Sadece hazırlık aşamasında kart oynanır";
+
+        OyuncuKuyrugu kuyruk = gm.KuyrukGetir(sahip);
+        OyuncuDurumu oyuncu = kuyruk.Oyuncu;
+        if (!HedefKurallari.SinifUygunMu(kart, oyuncu.Karakter)) return $"{KartAdi(kart)} bu karakterin kartı değil";
+        if (oyuncu.Ap < kart.apBedeli) return $"Yetersiz AP: {KartAdi(kart)} {kart.apBedeli} AP istiyor (Oyuncu {sahip}: {oyuncu.Ap} AP)";
+        if (HedefKurallari.HedefGerekir(kart) &&
+            HedefKurallari.GecerliHedefler(gm.Mac.Harita, kart, kuyruk.SanalKonum).Count == 0)
+            return $"{KartAdi(kart)} için şu an geçerli hedef yok";
+        return null;
+    }
+
+    // Aynı karta tekrar tıklanırsa seçim iptal olur.
+    // Hedef gerektirmeyen kart (kendine) seçilince doğrudan kuyruğa eklenir.
     public void KartSec(CardData kart, int sahip, CardDisplay gorunum = null)
     {
         if (kart == null) return;
@@ -44,6 +63,14 @@ public class CardManager : MonoBehaviour
 
         // Kart o oyuncunun elinde olmalı
         if (DeckManager.instance != null && !Icerir(DeckManager.instance.DesteGetir(sahip).El, kart)) return;
+
+        string neden = OynanamamaNedeni(kart, sahip);
+        if (neden != null)
+        {
+            Bildirim.Goster(neden, new Color(1f, 0.6f, 0.2f));
+            DetayGoster(kart);
+            return;
+        }
 
         bool ayniKart = gorunum != null ? seciliGorunum == gorunum : (seciliKart == kart && seciliKartSahibi == sahip);
         if (seciliKart != null && ayniKart)
@@ -57,16 +84,41 @@ public class CardManager : MonoBehaviour
         seciliKartSahibi = sahip;
         seciliGorunum = gorunum;
         DetayGoster(kart);
-        Bildirim.Goster($"Oyuncu {sahip}: {KartAdi(kart)} seçildi, hedef kareye tıkla");
+        KartSecildi?.Invoke();
+
+        MouseController mc = FindAnyObjectByType<MouseController>();
+        if (!HedefKurallari.HedefGerekir(kart) && mc != null && GameManager.instance != null)
+        {
+            mc.KartiHedefle(GameManager.instance.KuyrukGetir(sahip).SanalKonum);
+            return;
+        }
+
+        string ipucu = kart.yonelimSecilir ? " (sağ tık: yatay/dikey)" : "";
+        Bildirim.Goster($"Oyuncu {sahip}: {KartAdi(kart)} seçildi, yanan karelerden birine tıkla{ipucu}");
     }
 
     public void KartSec(CardData kart) => KartSec(kart, 1);
 
     public void SecimiIptalEt()
     {
+        bool vardi = seciliKart != null;
         seciliKart = null;
         seciliGorunum = null;
+        yonelim = Yonelim.Yatay;
+        if (vardi) KartSecildi?.Invoke();
     }
+
+    // Duvar / hat kartlarının yönü (sağ tıkla değişir)
+    public Yonelim yonelim = Yonelim.Yatay;
+
+    public void YonelimDegistir()
+    {
+        yonelim = yonelim == Yonelim.Yatay ? Yonelim.Dikey : Yonelim.Yatay;
+        KartSecildi?.Invoke();
+    }
+
+    // Seçim ya da yön değişince (görsel önizlemeler dinler)
+    public event System.Action KartSecildi;
 
     // Seçili kart kuyruğa eklendi: elden çıkar
     public void KartOynandi(int oyuncuNo, CardData kart)
@@ -83,9 +135,8 @@ public class CardManager : MonoBehaviour
 
     public void DetayGoster(CardData kart)
     {
-        if (detayResmi == null || kart == null || kart.kartGorseli == null) return;
-        detayResmi.sprite = kart.kartGorseli;
-        detayResmi.color = Color.white;
+        if (detayResmi == null || kart == null) return;
+        KartGorseli.Uygula(detayResmi, kart);
     }
 
     public static string KartAdi(CardData kart)
