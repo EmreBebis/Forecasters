@@ -40,6 +40,31 @@ namespace Forecasters.Kurallar
         private readonly OyuncuDurumu[] oyuncular;
         private readonly OyuncuKuyrugu[] kuyruklar;
 
+        // Büyü Kalıntısı kareleri: oyun boyu kalır, Kalıntı Patlaması ya da İllüzyon Sıçraması tüketir.
+        // Kendi başına hasar vermez.
+        private readonly HashSet<Koordinat> kalintilar = new HashSet<Koordinat>();
+        public IReadOnlyCollection<Koordinat> Kalintilar => kalintilar;
+
+        public void KalintiEkle(Koordinat k)
+        {
+            if (Harita.SinirIcinde(k)) kalintilar.Add(k);
+        }
+
+        // Hazırlıkta oyuncunun planlarken hedefleyebileceği kalıntılar: kendi kuyruğundaki
+        // İllüzyon Sıçraması'nın hedeflediği kalıntı ve Kalıntı Patlaması'ndan sonrası düşülür.
+        // (Bu turun büyülerinin bırakacağı kalıntılar aksiyonda oluşur, planlamada sayılmaz.)
+        public HashSet<Koordinat> PlanlamaKalintilari(int oyuncuNo)
+        {
+            var sonuc = new HashSet<Koordinat>(kalintilar);
+            foreach (Hamle h in Kuyruk(oyuncuNo).Hamleler)
+            {
+                if (h.Tip != HamleTipi.Kart || h.Kart == null) continue;
+                if (h.Kart.hedefTipi == HedefTipi.Kalinti) sonuc.Remove(h.Hedef);
+                if (h.Kart.alanSekli == AlanSekli.KalintiPatlamasi) sonuc.Clear();
+            }
+            return sonuc;
+        }
+
         public Mac(Harita harita, OyuncuDurumu oyuncu1, OyuncuDurumu oyuncu2)
         {
             Harita = harita ?? throw new ArgumentNullException(nameof(harita));
@@ -101,6 +126,11 @@ namespace Forecasters.Kurallar
                 {
                     if (Harita.TemelAdimGecerliMi(onceki, h.Hedef)) o.Konum = h.Hedef;
                 }
+                else if (h.Kart.hedefTipi == HedefTipi.Kalinti)
+                {
+                    // İllüzyon Sıçraması: kalıntı hâlâ duruyorsa oraya ışınlanır, kalıntı yok olur
+                    if (kalintilar.Remove(h.Hedef) && Harita.YurunebilirMi(h.SonKonum)) o.Konum = h.SonKonum;
+                }
                 else if (Harita.YurunebilirMi(h.SonKonum))
                 {
                     o.Konum = h.SonKonum;
@@ -108,7 +138,10 @@ namespace Forecasters.Kurallar
                 olaylar.Add(new TickOlayi(tick, h, onceki, o.Konum));
             }
 
-            // 2) Diğer kartlar (etkileri kart etkileri adımında eklenecek; şimdilik sadece olay üretir)
+            // 2) Diğer kartlar (hasar vb. etkiler kart etkileri adımında eklenecek)
+            // Önce patlamalar (o tick'te var olan kalıntıları tüketir), sonra yeni kalıntılar
+            var yeniKalintilar = new List<Koordinat>();
+            bool patlama = false;
             for (int i = 0; i < OyuncuSayisi; i++)
             {
                 var kuyruk = kuyruklar[i];
@@ -118,7 +151,14 @@ namespace Forecasters.Kurallar
 
                 Koordinat konum = oyuncular[i].Konum;
                 olaylar.Add(new TickOlayi(tick, h, konum, konum));
+
+                if (h.Kart == null) continue;
+                if (h.Kart.alanSekli == AlanSekli.KalintiPatlamasi) patlama = true;
+                Koordinat? merkez = HedefKurallari.KalintiMerkezi(Harita, h.Kart, h.Baslangic, h.Hedef);
+                if (merkez.HasValue) yeniKalintilar.Add(merkez.Value);
             }
+            if (patlama) kalintilar.Clear();
+            foreach (Koordinat k in yeniKalintilar) KalintiEkle(k);
 
             return olaylar;
         }

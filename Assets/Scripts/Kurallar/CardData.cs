@@ -18,13 +18,14 @@ public class CardData : ScriptableObject
     public int apBedeli;
     public int hasar; // Hasar vermiyorsa 0
     public int kalkan; // Kalkan vermiyorsa 0
-    public int menzil; // Chebyshev (çapraz adım da 1 kare); 0 = sınırsız
+    public int menzil; // Karakterin karesi dahil (3 = en fazla 2 kare uzak), çapraz adım da 1 kare; 0 = sınırsız
 
     [Header("Hedefleme (GDD 3.10)")]
     public HedefTipi hedefTipi = HedefTipi.Kare;
     public AlanSekli alanSekli = AlanSekli.TekKare;
     public HareketEtkisi hareketEtkisi = HareketEtkisi.Yok;
     public bool yonelimSecilir; // Ateş Duvarı, Baskı Ateşi, Sarmaşık: yatay/dikey
+    public bool kalintiBirakir; // Büyü: hedef merkez kare oyun boyu Büyü Kalıntısı olur
 
     [Header("GDD - Stun ve AP Manipülasyonu")]
     public int stunMiktari; // Sersemleme (Tick) kaydırması

@@ -49,13 +49,13 @@ public class CardManager : MonoBehaviour
         if (!HedefKurallari.SinifUygunMu(kart, oyuncu.Karakter)) return $"{KartAdi(kart)} bu karakterin kartı değil";
         if (oyuncu.Ap < kart.apBedeli) return $"Yetersiz AP: {KartAdi(kart)} {kart.apBedeli} AP istiyor (Oyuncu {sahip}: {oyuncu.Ap} AP)";
         if (HedefKurallari.HedefGerekir(kart) &&
-            HedefKurallari.GecerliHedefler(gm.Mac.Harita, kart, kuyruk.SanalKonum).Count == 0)
+            HedefKurallari.GecerliHedefler(gm.Mac.Harita, kart, kuyruk.SanalKonum, gm.Mac.PlanlamaKalintilari(sahip)).Count == 0)
             return $"{KartAdi(kart)} için şu an geçerli hedef yok";
         return null;
     }
 
     // Aynı karta tekrar tıklanırsa seçim iptal olur.
-    // Hedef gerektirmeyen kart (kendine) seçilince doğrudan kuyruğa eklenir.
+    // Kendine oynanan kart, oyuncu kendi karakterine (ya da silüetinin karesine) tıklayınca kuyruğa eklenir.
     public void KartSec(CardData kart, int sahip, CardDisplay gorunum = null)
     {
         if (kart == null) return;
@@ -90,13 +90,13 @@ public class CardManager : MonoBehaviour
         MouseController mc = FindAnyObjectByType<MouseController>();
         if (mc != null) mc.PiyonSec(sahip, sessiz: true);
 
-        if (!HedefKurallari.HedefGerekir(kart) && mc != null && GameManager.instance != null)
+        if (!HedefKurallari.HedefGerekir(kart))
         {
-            mc.KartiHedefle(GameManager.instance.KuyrukGetir(sahip).SanalKonum);
+            Bildirim.Goster($"Oyuncu {sahip}: {KartAdi(kart)} seçildi, kullanmak için karakterine tıkla");
             return;
         }
 
-        string ipucu = kart.yonelimSecilir ? " (sağ tık: yatay/dikey)" : "";
+        string ipucu = kart.yonelimSecilir ? " (fare tekeri: yatay/dikey)" : "";
         Bildirim.Goster($"Oyuncu {sahip}: {KartAdi(kart)} seçildi, yanan karelerden birine tıkla{ipucu}");
     }
 
@@ -111,7 +111,7 @@ public class CardManager : MonoBehaviour
         if (vardi) KartSecildi?.Invoke();
     }
 
-    // Duvar / hat kartlarının yönü (sağ tıkla değişir)
+    // Duvar / hat kartlarının yönü (fare tekeriyle değişir)
     public Yonelim yonelim = Yonelim.Yatay;
 
     public void YonelimDegistir()

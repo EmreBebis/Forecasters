@@ -26,6 +26,7 @@ MonoBehaviour:
   alanSekli: 6
   hareketEtkisi: 0
   yonelimSecilir: 0
+  kalintiBirakir: 0
   stunMiktari: 0
   apSiler: 2
   apCalar: 0

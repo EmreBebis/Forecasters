@@ -19,18 +19,19 @@ Sütunlar (büyük/küçük harf ve Türkçe karakter farkı önemsiz):
 - Görsel ............. boşsa kart adı; farklıysa PNG adı (ör. Çapraz İlerleme için "Fil")
 - Hedef Tipi ......... Kare | Kendine | Bitişik | Çapraz | Yön | Kanca | Sıçrama | Kalıntı
     Kare     : menzil içindeki herhangi bir kare
-    Kendine  : hedef yok, karta tıklayınca kuyruğa eklenir
+    Kendine  : kartı seç, sonra kendi karakterine tıkla
     Bitişik  : 4 yöndeki bitişik kare
     Çapraz   : 4 çapraz bitişik kare
     Yön      : 4 yöndeki bitişik kare yönü belirler (koni gibi)
     Kanca    : düz hattaki ilk engelin dibindeki kare
     Sıçrama  : 4 yönde 2 kare ötedeki kare (arada engel olabilir)
     Kalıntı  : haritadaki büyü kalıntısı kareleri
-- Menzil ............. Chebyshev kare sayısı (çapraz adım da 1 kare); boş/0 = sınırsız
+- Menzil ............. karakterin kendi karesi DAHİL kare sayısı (çapraz adım da 1 kare);
+                       ör. 3 = en fazla 2 kare uzağa. Boş/0 = sınırsız
 - Alan Şekli ......... Tek Kare | 2x2 | Koni | Duvar 3x1 | Hat | Sarmaşık Hatları | Mermi Çizgisi |
                        Seken Lazer | Kalıntı Patlaması | Hareket | Yok
 - Hareket Etkisi ..... Yok | Hedefe Gider | Geri Teper  (kart oyuncuyu taşıyor mu)
-- Yön Seçilir ........ Evet ise oynarken sağ tıkla yatay/dikey değişir (duvar, hat)
+- Yön Seçilir ........ Evet ise oynarken fare tekeriyle yatay/dikey değişir (duvar, hat)
 - Kalkan, AP Siler, AP Çalar ... sayı (boş = 0)
 
 '#' ile başlayan satırlar yorumdur.

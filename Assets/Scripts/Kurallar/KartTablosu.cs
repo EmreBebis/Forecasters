@@ -25,6 +25,7 @@ namespace Forecasters.Kurallar
         public AlanSekli AlanSekli = AlanSekli.TekKare;
         public HareketEtkisi HareketEtkisi = HareketEtkisi.Yok;
         public bool YonelimSecilir;
+        public bool KalintiBirakir;
 
         // Görsel dosya adı (uzantısız); boşsa kart adı
         public string GorselAdi => string.IsNullOrWhiteSpace(Gorsel) ? Ad : Gorsel.Trim();
@@ -46,6 +47,7 @@ namespace Forecasters.Kurallar
             kart.alanSekli = AlanSekli;
             kart.hareketEtkisi = HareketEtkisi;
             kart.yonelimSecilir = YonelimSecilir;
+            kart.kalintiBirakir = KalintiBirakir;
             kart.hasarEtkiYazisi = HasarEtki;
 
             if (HareketEtkisi != HareketEtkisi.Yok && Hasar == 0) kart.kartTipi = CardData.KartTipi.Hareket;
@@ -74,11 +76,13 @@ namespace Forecasters.Kurallar
         public const string KalkanSutunu = "Kalkan";
         public const string ApSilerSutunu = "AP Siler";
         public const string ApCalarSutunu = "AP Çalar";
+        public const string KalintiSutunu = "Kalıntı Bırakır";
 
         public static readonly string[] Basliklar =
         {
             SinifSutunu, AdSutunu, KarakterSutunu, ApSutunu, HasarSutunu, AciklamaSutunu, GorselSutunu,
-            HedefSutunu, MenzilSutunu, AlanSutunu, HareketSutunu, YonSutunu, KalkanSutunu, ApSilerSutunu, ApCalarSutunu
+            HedefSutunu, MenzilSutunu, AlanSutunu, HareketSutunu, YonSutunu, KalkanSutunu, ApSilerSutunu, ApCalarSutunu,
+            KalintiSutunu
         };
 
         private static readonly Dictionary<string, CardData.KartKategorisi> Kategoriler = new Dictionary<string, CardData.KartKategorisi>
@@ -199,8 +203,8 @@ namespace Forecasters.Kurallar
                 string alan = Al(AlanSutunu);
                 if (alan != "") tamam &= Esle(Alanlar, alan, out s.AlanSekli, no, AlanSutunu, hatalar);
                 tamam &= Esle(Hareketler, Al(HareketSutunu), out s.HareketEtkisi, no, HareketSutunu, hatalar);
-                string yon = Normal(Al(YonSutunu));
-                s.YonelimSecilir = yon == "evet" || yon == "e" || yon == "1" || yon == "true";
+                s.YonelimSecilir = Evet(Al(YonSutunu));
+                s.KalintiBirakir = Evet(Al(KalintiSutunu));
 
                 // Hasar: sadece sayıysa (X, "5 kalkan" gibi yazılar 0 sayılır)
                 s.Hasar = int.TryParse(s.HasarEtki, NumberStyles.Integer, CultureInfo.InvariantCulture, out int hs) ? hs : 0;
@@ -208,6 +212,12 @@ namespace Forecasters.Kurallar
                 if (tamam) sonuc.Add(s);
             }
             return sonuc;
+        }
+
+        private static bool Evet(string deger)
+        {
+            string n = Normal(deger);
+            return n == "evet" || n == "e" || n == "1" || n == "true";
         }
 
         private static bool Esle<T>(Dictionary<string, T> sozluk, string deger, out T sonuc, int no, string sutunAdi, List<string> hatalar)

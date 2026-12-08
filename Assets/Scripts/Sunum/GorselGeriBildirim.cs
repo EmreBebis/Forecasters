@@ -10,6 +10,8 @@ using Forecasters.Kurallar;
 // - Kuyruğun bittiği karede şeffaf silüet durur (hamleler oradan devam eder)
 // - Piyon seçiliyken gidilebilecek bitişik kareler yeşil yanar
 // - Kart seçiliyken oynanabilir kareler sarı yanar; farenin altındaki geçerli karede etki alanı kırmızı önizlenir
+//   (atış kartlarında ve sınırsız menzilde sadece farenin altı)
+// - Büyü kalıntıları mor görünür
 // - Kuyruktaki kartların etki alanı oyuncu renginde soluk görünür, hedefinde tick numaralı etiket durur
 public class GorselGeriBildirim : MonoBehaviour
 {
@@ -17,6 +19,7 @@ public class GorselGeriBildirim : MonoBehaviour
     public Color hareketRengi = new Color(0.25f, 0.95f, 0.35f, 0.45f);
     public Color hedefRengi = new Color(1f, 0.85f, 0.2f, 0.40f);
     public Color alanRengi = new Color(1f, 0.25f, 0.15f, 0.65f);
+    public Color kalintiRengi = new Color(0.65f, 0.3f, 1f, 0.6f);
     public Color oyuncu1Rengi = new Color(0.2f, 0.45f, 1f, 1f);
     public Color oyuncu2Rengi = new Color(1f, 0.25f, 0.2f, 1f);
     [Range(0f, 1f)] public float kuyrukAlanSaydamligi = 0.22f;
@@ -87,6 +90,8 @@ public class GorselGeriBildirim : MonoBehaviour
 
         NabzaUygula(secili);
 
+        if (gm != null && gm.Mac != null) KalintilariCiz();
+
         if (hazirlik)
         {
             for (int no = 1; no <= Mac.OyuncuSayisi; no++) KuyrukCiz(no);
@@ -110,14 +115,30 @@ public class GorselGeriBildirim : MonoBehaviour
         if (cm != null && cm.seciliKart != null)
         {
             int sahip = cm.seciliKartSahibi;
+            CardData kart = cm.seciliKart;
             Koordinat konum = gm.KuyrukGetir(sahip).SanalKonum;
-            List<Koordinat> hedefler = HedefKurallari.GecerliHedefler(harita, cm.seciliKart, konum);
-            foreach (Koordinat k in hedefler) KareCiz(k, hedefRengi, 0.01f);
-            HedefKareSayisi = hedefler.Count;
+            HashSet<Koordinat> kalintilar = gm.Mac.PlanlamaKalintilari(sahip);
+            List<Koordinat> hedefler = HedefKurallari.GecerliHedefler(harita, kart, konum, kalintilar);
+            bool fareGecerli = fare.HasValue && hedefler.Contains(fare.Value);
 
-            if (fare.HasValue && hedefler.Contains(fare.Value))
+            // Atış kartları (mermi / lazer) ve sınırsız menzilli kartlarda bütün harita geçerli olduğu için
+            // kareler tek tek yakılmaz; sadece farenin altındaki hedef gösterilir.
+            if (Atis(kart))
             {
-                List<Koordinat> alan = HedefKurallari.EtkiAlani(harita, cm.seciliKart, konum, fare.Value, cm.yonelim);
+                if (fareGecerli) KareCiz(fare.Value, alanRengi, 0.02f);
+                AlanKareSayisi = fareGecerli ? 1 : 0;
+                return;
+            }
+
+            if (!SinirsizKare(kart))
+            {
+                foreach (Koordinat k in hedefler) KareCiz(k, hedefRengi, 0.01f);
+                HedefKareSayisi = hedefler.Count;
+            }
+
+            if (fareGecerli)
+            {
+                List<Koordinat> alan = HedefKurallari.EtkiAlani(harita, kart, konum, fare.Value, cm.yonelim, kalintilar);
                 foreach (Koordinat k in alan) KareCiz(k, alanRengi, 0.02f);
                 AlanKareSayisi = alan.Count;
             }
@@ -149,15 +170,42 @@ public class GorselGeriBildirim : MonoBehaviour
         soluk.a = kuyrukAlanSaydamligi;
 
         IReadOnlyList<Hamle> hamleler = gm.KuyrukGetir(no).Hamleler;
+        var kalintilar = new HashSet<Koordinat>(gm.Mac.Kalintilar);
         for (int i = 0; i < hamleler.Count; i++)
         {
             Hamle h = hamleler[i];
             if (h.Tip != HamleTipi.Kart) continue;
-            foreach (Koordinat k in HedefKurallari.EtkiAlani(harita, h.Kart, h.Baslangic, h.Hedef, h.Yonelim))
-                KareCiz(k, soluk, 0.005f);
+            if (Atis(h.Kart))
+                KareCiz(h.Hedef, soluk, 0.005f); // atışta sadece hedef kare
+            else
+                foreach (Koordinat k in HedefKurallari.EtkiAlani(harita, h.Kart, h.Baslangic, h.Hedef, h.Yonelim, kalintilar))
+                    KareCiz(k, soluk, 0.005f);
             EtiketCiz(h.Hedef, $"{i + 1}: {CardManager.KartAdi(h.Kart)}", renk, no);
         }
     }
+
+    // ---------- Büyü kalıntıları ----------
+
+    // Kalıntılar oyun boyu kalır: her iki aşamada da mor kare
+    private void KalintilariCiz()
+    {
+        KalintiSayisi = 0;
+        foreach (Koordinat k in gm.Mac.Kalintilar)
+        {
+            KareCiz(k, kalintiRengi, 0.003f);
+            KalintiSayisi++;
+        }
+    }
+
+    public int KalintiSayisi { get; private set; }
+
+    // Mermi / lazer atışı: yol kareleri gösterilmez (ışın efekti gelene kadar)
+    private static bool Atis(CardData kart) =>
+        kart != null && (kart.alanSekli == AlanSekli.MermiCizgisi || kart.alanSekli == AlanSekli.SekenLazer);
+
+    // Haritanın her yerine oynanabilen kart: sarı kare doldurmak bilgi vermez
+    private static bool SinirsizKare(CardData kart) =>
+        kart != null && kart.hedefTipi == HedefTipi.Kare && kart.menzil <= 0;
 
     // ---------- Silüet ----------
 

@@ -6,8 +6,10 @@ using UnityEngine.UI;
 using Forecasters.Kurallar;
 
 // Hazırlık aşamasındaki fare girdisi.
-// Sol tık: piyon seç / bitişik kareye hareket ekle / seçili kartı hedef kareye oyna.
+// Sol tık: piyon seç / bitişik kareye hareket ekle / seçili kartı hedef kareye oyna
+//          (kendine oynanan kart için kendi karakterine tıklanır).
 // Sağ tık: kart seçiliyse seçimi iptal et, değilse son hamleyi geri al.
+// Fare tekeri: duvar / hat kartının yönünü çevir.
 // Kart ve butonlara yapılan tıklamalar haritaya geçmez.
 public class MouseController : MonoBehaviour
 {
@@ -39,6 +41,9 @@ public class MouseController : MonoBehaviour
 
         // Her zaman bir oyuncu seçili olsun (kimi kontrol ettiğin belli olsun)
         if (seciliPiyon == null) PiyonSec(1, sessiz: true);
+
+        // Fare tekeri: duvar / hat kartının yönünü yatay-dikey çevirir
+        if (Mouse.current.scroll.ReadValue().y != 0f) TekerDondu();
 
         bool sol = Mouse.current.leftButton.wasPressedThisFrame;
         bool sag = Mouse.current.rightButton.wasPressedThisFrame;
@@ -72,6 +77,19 @@ public class MouseController : MonoBehaviour
 
         if (KartSeciliMi)
         {
+            CardData secili = CardManager.instance.seciliKart;
+            int sahip = CardManager.instance.seciliKartSahibi;
+            if (!HedefKurallari.HedefGerekir(secili))
+            {
+                // Kendine oynanan kart: kendi karakterine ya da silüetinin (son konumunun) karesine tıkla
+                Koordinat sanal = gm.KuyrukGetir(sahip).SanalKonum;
+                bool kendine = (tiklananPiyon != null && tiklananPiyon.oyuncuNo == sahip) ||
+                               (tiklananKare.HasValue && tiklananKare.Value == sanal);
+                if (kendine) KartiHedefle(sanal);
+                else Bildirim.Goster($"{KartAdi(secili)} kendine oynanır: karakterine tıkla", new Color(1f, 0.8f, 0.4f));
+                return;
+            }
+
             // Kart seçiliyken piyona tıklamak o piyonun karesini hedeflemektir
             Koordinat? hedef = tiklananPiyon != null ? tiklananPiyon.Konum : tiklananKare;
             if (hedef.HasValue) KartiHedefle(hedef.Value);
@@ -94,18 +112,18 @@ public class MouseController : MonoBehaviour
     {
         if (KartSeciliMi)
         {
-            // Duvar / hat kartında sağ tık yönü değiştirir; iptal için karta tekrar tıklanır
-            if (CardManager.instance.seciliKart.yonelimSecilir)
-            {
-                CardManager.instance.YonelimDegistir();
-                Bildirim.Goster(CardManager.instance.yonelim == Yonelim.Yatay ? "Yön: yatay" : "Yön: dikey");
-                return;
-            }
             KartSeciminiIptalEt();
             Bildirim.Goster("Kart seçimi iptal edildi");
             return;
         }
         GeriAl();
+    }
+
+    public void TekerDondu()
+    {
+        if (!KartSeciliMi || !CardManager.instance.seciliKart.yonelimSecilir) return;
+        CardManager.instance.YonelimDegistir();
+        Bildirim.Goster(CardManager.instance.yonelim == Yonelim.Yatay ? "Yön: yatay" : "Yön: dikey");
     }
 
     // "Geri Al" butonu bunu çağırır
@@ -165,7 +183,7 @@ public class MouseController : MonoBehaviour
         int no = CardManager.instance.seciliKartSahibi;
         sonIslemYapanOyuncu = no;
 
-        EklemeSonucu sonuc = gm.KuyrukGetir(no).KartEkle(gm.Mac.Harita, kart, hedef, CardManager.instance.yonelim);
+        EklemeSonucu sonuc = gm.KuyrukGetir(no).KartEkle(gm.Mac.Harita, kart, hedef, CardManager.instance.yonelim, gm.Mac.PlanlamaKalintilari(no));
         switch (sonuc)
         {
             case EklemeSonucu.Eklendi:

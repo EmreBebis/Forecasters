@@ -39,12 +39,14 @@ public class HedeflemeTestleri
     }
 
     [Test]
-    public void BuyucuMenzili_Chebyshev4_CaprazDahil()
+    public void Menzil_KendiKaresiDahilSayilir_CaprazDahil()
     {
+        // Menzil 4 = karakterin karesi + 3 kare
         var yildirim = Kart(HedefTipi.Kare, menzil: 4);
-        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, yildirim, K(4, 4), K(8, 8)));  // çaprazda 4
-        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, yildirim, K(4, 4), K(9, 4))); // 5 kare
-        Assert.AreEqual(81, HedefKurallari.GecerliHedefler(harita, yildirim, K(4, 4)).Count); // 9x9
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, yildirim, K(4, 4), K(7, 7)));  // çaprazda 3
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, yildirim, K(4, 4), K(8, 8))); // çaprazda 4
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, yildirim, K(4, 4), K(8, 4))); // 4 kare uzak
+        Assert.AreEqual(49, HedefKurallari.GecerliHedefler(harita, yildirim, K(4, 4)).Count); // 7x7
     }
 
     [Test]
@@ -192,10 +194,10 @@ public class HedeflemeTestleri
         var yildirim = Kart(HedefTipi.Kare, menzil: 4);
         var capraz = Kart(HedefTipi.Capraz, AlanSekli.Hareket, hareket: HareketEtkisi.HedefeGider);
 
-        Assert.AreEqual(EklemeSonucu.GecersizHedef, kuyruk.KartEkle(harita, yildirim, K(6, 0)));
+        Assert.AreEqual(EklemeSonucu.GecersizHedef, kuyruk.KartEkle(harita, yildirim, K(5, 0)));
         kuyruk.HareketEkle(harita, K(1, 0), 1);
         kuyruk.HareketEkle(harita, K(2, 0), 1);
-        Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.KartEkle(harita, yildirim, K(6, 0)));
+        Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.KartEkle(harita, yildirim, K(5, 0)));
         Assert.AreEqual(K(2, 0), kuyruk.SanalKonum);
         Assert.AreEqual(EklemeSonucu.Eklendi, kuyruk.KartEkle(harita, capraz, K(3, 1)));
         Assert.AreEqual(K(3, 1), kuyruk.SanalKonum);
@@ -239,5 +241,75 @@ public class HedeflemeTestleri
         Assert.AreEqual(K(0, 2), o1.Konum);
         Assert.AreEqual(K(0, 0), olaylar[0].OncekiKonum);
         Assert.AreEqual(K(0, 2), olaylar[0].SonrakiKonum);
+    }
+
+    // ---------- Büyü Kalıntısı ----------
+
+    private Mac YeniMac(out OyuncuDurumu o1, Koordinat k1)
+    {
+        o1 = new OyuncuDurumu(1, 15, 10, 3, 10) { Konum = k1 };
+        var o2 = new OyuncuDurumu(2, 15, 10, 3, 10) { Konum = K(9, 9) };
+        var mac = new Mac(harita, o1, o2);
+        mac.HazirlikBaslat();
+        return mac;
+    }
+
+    [Test]
+    public void Buyu_HedefMerkezindeKalintiBirakir_KoniOrtasi()
+    {
+        var mac = YeniMac(out _, K(2, 2));
+        var yildirim = Kart(HedefTipi.Kare, menzil: 4);
+        yildirim.kalintiBirakir = true;
+        var alev = Kart(HedefTipi.Yon, AlanSekli.Koni);
+        alev.kalintiBirakir = true;
+        var kalkan = Kart(HedefTipi.Kendine, AlanSekli.Yok);
+
+        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).KartEkle(harita, yildirim, K(4, 3)));
+        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).KartEkle(harita, alev, K(2, 3)));
+        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).KartEkle(harita, kalkan, K(2, 2)));
+        mac.AksiyonBaslat();
+        mac.TickOynat(0);
+        mac.TickOynat(1);
+        mac.TickOynat(2);
+        CollectionAssert.AreEquivalent(new[] { K(4, 3), K(2, 4) }, mac.Kalintilar);
+
+        // Kalıntılar tur değişince silinmez
+        mac.HazirlikBaslat();
+        Assert.AreEqual(2, mac.Kalintilar.Count);
+    }
+
+    [Test]
+    public void KalintiPatlamasi_TumKalintilariSiler()
+    {
+        var mac = YeniMac(out _, K(2, 2));
+        mac.KalintiEkle(K(5, 5));
+        mac.KalintiEkle(K(7, 1));
+        var patlama = Kart(HedefTipi.Kendine, AlanSekli.KalintiPatlamasi);
+        Assert.AreEqual(9 + 9, HedefKurallari.EtkiAlani(harita, patlama, K(2, 2), K(2, 2), Yonelim.Yatay, new HashSet<Koordinat>(mac.Kalintilar)).Count);
+
+        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).KartEkle(harita, patlama, K(2, 2)));
+        Assert.AreEqual(0, mac.PlanlamaKalintilari(1).Count); // patlamadan sonra planlanacak kalıntı yok
+        mac.AksiyonBaslat();
+        mac.TickOynat(0);
+        Assert.AreEqual(0, mac.Kalintilar.Count);
+    }
+
+    [Test]
+    public void IlluzyonSicramasi_KalintiyaIsinlanir_KalintiYokOlur()
+    {
+        var mac = YeniMac(out OyuncuDurumu o1, K(0, 0));
+        mac.KalintiEkle(K(6, 6));
+        mac.KalintiEkle(K(3, 8));
+        var illuzyon = Kart(HedefTipi.Kalinti, AlanSekli.Hareket, hareket: HareketEtkisi.HedefeGider);
+
+        Assert.AreEqual(EklemeSonucu.GecersizHedef, mac.Kuyruk(1).KartEkle(harita, illuzyon, K(5, 5), kalintilar: mac.PlanlamaKalintilari(1)));
+        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).KartEkle(harita, illuzyon, K(6, 6), kalintilar: mac.PlanlamaKalintilari(1)));
+        // Aynı kalıntı ikinci kez hedeflenemez
+        Assert.AreEqual(EklemeSonucu.GecersizHedef, mac.Kuyruk(1).KartEkle(harita, illuzyon, K(6, 6), kalintilar: mac.PlanlamaKalintilari(1)));
+
+        mac.AksiyonBaslat();
+        mac.TickOynat(0);
+        Assert.AreEqual(K(6, 6), o1.Konum);
+        CollectionAssert.AreEquivalent(new[] { K(3, 8) }, mac.Kalintilar);
     }
 }

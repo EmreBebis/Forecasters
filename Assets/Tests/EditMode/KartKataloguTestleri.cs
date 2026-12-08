@@ -158,4 +158,16 @@ public class KartKataloguTestleri
         deste.AdetAyarla(k, 0);
         Assert.AreEqual(0, deste.Toplam);
     }
+
+    [Test]
+    public void GercekTablo_BuyuKartlariKalintiBirakir()
+    {
+        string yol = System.IO.Path.Combine(Application.dataPath, "Veri/Kartlar.csv");
+        var hatalar = new List<string>();
+        var satirlar = KartTablosu.Ayristir(System.IO.File.ReadAllText(yol), hatalar);
+        CollectionAssert.IsEmpty(hatalar);
+        var kalintili = satirlar.FindAll(s => s.KalintiBirakir).ConvertAll(s => s.Ad);
+        CollectionAssert.AreEquivalent(new[] { "Alev Dalgası", "Gecikmeli Yıldırım", "Sarmaşık Koridoru",
+            "Enerji Sifonu", "Ateş Duvarı", "Zehir Bulutu" }, kalintili);
+    }
 }

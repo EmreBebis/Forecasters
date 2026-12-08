@@ -106,7 +106,8 @@ namespace Forecasters.Kurallar
                     return hedef == konum;
 
                 case HedefTipi.Kare:
-                    if (kart.menzil > 0 && Koordinat.Chebyshev(konum, hedef) > kart.menzil) return false;
+                    // Menzil karakterin kendi karesi dahil sayılır: menzil 3 = en fazla 2 kare uzak
+                    if (kart.menzil > 0 && Koordinat.Chebyshev(konum, hedef) > kart.menzil - 1) return false;
                     if ((kart.alanSekli == AlanSekli.MermiCizgisi || kart.alanSekli == AlanSekli.SekenLazer) && hedef == konum) return false;
                     if (kart.alanSekli == AlanSekli.Kare2x2 && !harita.SinirIcinde(new Koordinat(hedef.X + 1, hedef.Z + 1))) return false;
                     return true;
@@ -174,6 +175,20 @@ namespace Forecasters.Kurallar
                     }
             }
             return konum;
+        }
+
+        // Büyünün kalıntı bırakacağı merkez kare: hedef kare; koni için koninin ortası (2 kare ileri).
+        // Harita dışına düşerse null.
+        public static Koordinat? KalintiMerkezi(Harita harita, CardData kart, Koordinat konum, Koordinat hedef)
+        {
+            if (kart == null || !kart.kalintiBirakir) return null;
+            Koordinat merkez = hedef;
+            if (kart.alanSekli == AlanSekli.Koni)
+            {
+                Koordinat yon = Fark(hedef, konum);
+                merkez = new Koordinat(konum.X + yon.X * 2, konum.Z + yon.Z * 2);
+            }
+            return harita.SinirIcinde(merkez) ? merkez : (Koordinat?)null;
         }
 
         // Hedefe doğru en yakın 8 yön (birim adım)
