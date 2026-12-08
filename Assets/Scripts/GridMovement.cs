@@ -33,6 +33,15 @@ public class GridMovement : MonoBehaviour
         }
     }
 
+    // Maç başında doğma karesine anında yerleştirir
+    public void Yerlestir(Koordinat k)
+    {
+        guncelX = k.X;
+        guncelZ = k.Z;
+        hedefKonum = KareMerkezi(k);
+        transform.position = hedefKonum;
+    }
+
     // Aksiyon aşamasında GameManager çağırır: yeni kareye kayarak gider
     public void KonumaGit(Koordinat k)
     {

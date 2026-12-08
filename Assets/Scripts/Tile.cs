@@ -56,6 +56,17 @@ public class Tile : MonoBehaviour
         }
     }
 
+    // Kural modelindeki tip ve duvarlarla kareyi ayarlar (rastgele / kayıtlı harita)
+    public void ModeldenAyarla(KareTipi tip, Kenar duvar)
+    {
+        kareTipi = tip == KareTipi.TamBlok ? TileType.TamBlok : tip == KareTipi.Cukur ? TileType.Cukur : TileType.Normal;
+        kuzeyDuvar = (duvar & Kenar.Kuzey) != 0;
+        guneyDuvar = (duvar & Kenar.Guney) != 0;
+        doguDuvar = (duvar & Kenar.Dogu) != 0;
+        batiDuvar = (duvar & Kenar.Bati) != 0;
+        GorselleriGuncelle();
+    }
+
     // GridManager kareyi yaratırken çağırır (konum zaten verilmiş olur)
     public void Init(int x, int z)
     {

@@ -23,6 +23,9 @@ namespace Forecasters.Kurallar
         [Header("Kart Etkileri (kalkan, yansıtma, mesafe bonusu...)")]
         public EtkiAyarlari etki = new EtkiAyarlari();
 
+        [Header("Rastgele Harita (blok / çukur / duvar sayıları, denge sınırları)")]
+        public HaritaUretimAyarlari harita = new HaritaUretimAyarlari();
+
         public OyuncuDurumu YeniOyuncu(int oyuncuNo)
         {
             return new OyuncuDurumu(oyuncuNo, baslangicHp, baslangicAp, turBasiAp, apTavani);

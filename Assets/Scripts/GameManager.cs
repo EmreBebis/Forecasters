@@ -20,6 +20,10 @@ public class GameManager : MonoBehaviour
     public GridMovement player1;
     public GridMovement player2;
 
+    [Header("Harita")]
+    [Tooltip("Açıksa sahnede elle kurulan harita ve piyon konumları kullanılır (harita düzenlemek için). Kapalıysa menüden seçilen ya da rastgele harita.")]
+    public bool sahneHaritasiniKullan = false;
+
     [Header("Arayüz")]
     public TextMeshProUGUI apText;
 
@@ -54,7 +58,9 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        // GridManager haritayı Awake'te kurar; maç burada (Start) kurulur.
+        // GridManager sahnedeki haritayı Awake'te okur; burada maçın haritası seçilip uygulanır.
+        HaritayiHazirla();
+
         OyuncuDurumu o1 = ayarlar.YeniOyuncu(1);
         OyuncuDurumu o2 = ayarlar.YeniOyuncu(2);
         o1.Konum = player1.Konum;
@@ -79,6 +85,27 @@ public class GameManager : MonoBehaviour
                 AksiyonAsamasinaGec();
             }
         }
+    }
+
+    // Bu maçta oynanan harita (geçmişe kaydedilir)
+    public HaritaVerisi Harita { get; private set; }
+
+    private void HaritayiHazirla()
+    {
+        GridManager g = GridManager.instance;
+        MacKurulumu.SahneHaritasi = g.SahneVerisi(player1.Konum, player2.Konum);
+        if (sahneHaritasiniKullan)
+        {
+            Harita = MacKurulumu.SahneHaritasi;
+            return;
+        }
+
+        Harita = MacKurulumu.Harita != null
+            ? MacKurulumu.Harita.Kopya()
+            : HaritaUretici.Uret(Environment.TickCount, ayarlar.harita);
+        g.VeriyiUygula(Harita);
+        player1.Yerlestir(Harita.Dogma(1));
+        player2.Yerlestir(Harita.Dogma(2));
     }
 
     public OyuncuDurumu OyuncuGetir(int oyuncuNo) => Mac?.Oyuncu(oyuncuNo);
