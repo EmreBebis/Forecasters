@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class GridMovement : MonoBehaviour
 {
-    [Header("Harita Sınırları")]
-    public int maxSutunX = 8;
-    public int maxSatirZ = 8;
+    [Header("Sahiplik")]
+    [Range(1, 2)] public int oyuncuNo = 1;
+
+    [Header("Grid")]
     public float kareBoyutu = 1f;
 
     [Header("Mevcut Grid Konumu")]

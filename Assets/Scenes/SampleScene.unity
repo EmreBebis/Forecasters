@@ -7821,8 +7821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 418d84549db9518409efaca4e843186a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMovement
-  maxSutunX: 10
-  maxSatirZ: 10
+  oyuncuNo: 2
   kareBoyutu: 1
   guncelX: 2
   guncelZ: 3
@@ -11831,8 +11830,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 418d84549db9518409efaca4e843186a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMovement
-  maxSutunX: 10
-  maxSatirZ: 10
+  oyuncuNo: 1
   kareBoyutu: 1
   guncelX: 4
   guncelZ: 4
@@ -27158,11 +27156,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: beae831721ab635419af55b63d67abba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  planlamaSuresi: 20
+  ayarlar: {fileID: 11400000, guid: c2c01a84a7c53ff48b6ce43c37236b06, type: 2}
   player1: {fileID: 298688821}
   player2: {fileID: 199649640}
+  apText: {fileID: 542106699}
   kalanSure: 0
   mevcutDurum: 0
+  oyuncu1Ap: 0
+  oyuncu2Ap: 0
 --- !u!1 &746933911
 GameObject:
   m_ObjectHideFlags: 0

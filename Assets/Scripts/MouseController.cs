@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using Forecasters.Kurallar;
 
 public class MouseController : MonoBehaviour
 {
     [Header("Etkileşim Ayarları")]
-    public LayerMask gridLayer; 
-    public LayerMask piyonLayer; 
+    public LayerMask gridLayer;
+    public LayerMask piyonLayer;
     public float kareBoyutu = 1f;
 
     [Header("Animasyonlu Hayalet (Hologram)")]
@@ -15,19 +16,22 @@ public class MouseController : MonoBehaviour
 
     [Header("Seçim Durumu")]
     public GridMovement seciliPiyon;
-    public int sanalX; 
+    public int sanalX;
     public int sanalZ;
 
-    [System.Serializable] 
+    [System.Serializable]
     public struct Hamle
     {
-        public string hamleTipi; 
+        public string hamleTipi;
         public string detay;
-        public GridMovement piyon; 
-        public int hedefX;         
-        public int hedefZ;         
+        public int oyuncuNo;       // Hamlenin sahibi
+        public int apBedeli;       // Kuyruğa eklenirken düşülen AP (geri almada iade için)
+        public CardData kart;      // Kart hamlesiyse oynanan kart, değilse null
+        public GridMovement piyon;
+        public int hedefX;
+        public int hedefZ;
     }
-    
+
     public List<Hamle> eylemKuyrugu = new List<Hamle>();
 
     void Update()
@@ -35,8 +39,8 @@ public class MouseController : MonoBehaviour
         // AKSİYON BAŞLADIĞINDA HAYALETİ YOK ET
         if (GameManager.instance != null && GameManager.instance.mevcutDurum == OyunDurumu.Aksiyon)
         {
-            if (aktifGhost != null) Destroy(aktifGhost.gameObject); 
-            return; 
+            if (aktifGhost != null) Destroy(aktifGhost.gameObject);
+            return;
         }
 
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
@@ -45,7 +49,7 @@ public class MouseController : MonoBehaviour
             Ray ray = Camera.main.ScreenPointToRay(mousePosition);
             RaycastHit hit;
 
-            // DURUM 1: KART (Aynı kalıyor)
+            // DURUM 1: KART
             if (CardManager.instance != null && CardManager.instance.seciliKart != null)
             {
                 if (Physics.Raycast(ray, out hit, 100f, gridLayer))
@@ -53,13 +57,43 @@ public class MouseController : MonoBehaviour
                     Tile tiklananKare = hit.collider.GetComponentInParent<Tile>();
                     if (tiklananKare != null && tiklananKare.CompareTag("Engel")) return;
 
+                    CardData kart = CardManager.instance.seciliKart;
+
+                    // Kartın sahibi seçili piyonun sahibidir; piyon seçilmeden kart oynanamaz
+                    if (seciliPiyon == null)
+                    {
+                        Debug.Log("Kart oynamak için önce kendi piyonunu seç.");
+                        return;
+                    }
+
+                    OyuncuDurumu sahip = SahibiGetir(seciliPiyon);
+                    if (sahip == null) return;
+
+                    if (!sahip.ApHarca(kart.apBedeli))
+                    {
+                        Debug.Log($"<color=orange>Yetersiz AP:</color> {kart.kartAdi} {kart.apBedeli} AP istiyor, Oyuncu {sahip.OyuncuNo}'in {sahip.Ap} AP'si var.");
+                        CardManager.instance.seciliKart = null;
+                        return;
+                    }
+
                     int hX = Mathf.RoundToInt(hit.point.x / kareBoyutu);
                     int hZ = Mathf.RoundToInt(hit.point.z / kareBoyutu);
-                    
-                    eylemKuyrugu.Add(new Hamle { hamleTipi = "Kart", detay = "Kart", piyon = null, hedefX = hX, hedefZ = hZ });
+
+                    eylemKuyrugu.Add(new Hamle
+                    {
+                        hamleTipi = "Kart",
+                        detay = kart.kartAdi,
+                        oyuncuNo = sahip.OyuncuNo,
+                        apBedeli = kart.apBedeli,
+                        kart = kart,
+                        piyon = seciliPiyon,
+                        hedefX = hX,
+                        hedefZ = hZ
+                    });
                     CardManager.instance.seciliKart = null;
+                    GameManager.instance.ApGostergesiniGuncelle();
                 }
-                return; 
+                return;
             }
 
             // DURUM 2: PİYON SEÇME (HAYALETİ YARATTIĞIMIZ YER)
@@ -101,12 +135,32 @@ public class MouseController : MonoBehaviour
                         if (hZ > sanalZ && (mevcutKare.kuzeyDuvar || hedefKare.guneyDuvar)) duvarVar = true;
                         if (hZ < sanalZ && (mevcutKare.guneyDuvar || hedefKare.kuzeyDuvar)) duvarVar = true;
                     }
-                    if (duvarVar) return; 
+                    if (duvarVar) return;
+
+                    // AP kontrolü: temel hareket kartsız, ayarlardaki bedel kadar (1 AP)
+                    OyuncuDurumu sahip = SahibiGetir(seciliPiyon);
+                    if (sahip == null) return;
+
+                    int hareketBedeli = GameManager.instance.ayarlar.temelHareketAp;
+                    if (!sahip.ApHarca(hareketBedeli))
+                    {
+                        Debug.Log($"<color=orange>Yetersiz AP:</color> Hareket {hareketBedeli} AP istiyor, Oyuncu {sahip.OyuncuNo}'in {sahip.Ap} AP'si var.");
+                        return;
+                    }
 
                     // Kuyruğa Ekle
-                    eylemKuyrugu.Add(new Hamle { hamleTipi = "Hareket", piyon = seciliPiyon, hedefX = hX, hedefZ = hZ });
+                    eylemKuyrugu.Add(new Hamle
+                    {
+                        hamleTipi = "Hareket",
+                        oyuncuNo = sahip.OyuncuNo,
+                        apBedeli = hareketBedeli,
+                        piyon = seciliPiyon,
+                        hedefX = hX,
+                        hedefZ = hZ
+                    });
                     sanalX = hX;
                     sanalZ = hZ;
+                    GameManager.instance.ApGostergesiniGuncelle();
 
                     // HAYALETE "BU KAREYE DE UĞRA" DİYORUZ
                     if (aktifGhost != null)
@@ -119,9 +173,17 @@ public class MouseController : MonoBehaviour
         }
     }
 
+    private OyuncuDurumu SahibiGetir(GridMovement piyon)
+    {
+        if (GameManager.instance == null || piyon == null) return null;
+        OyuncuDurumu sahip = GameManager.instance.OyuncuGetir(piyon.oyuncuNo);
+        if (sahip == null) Debug.LogWarning($"{piyon.name} için oyuncuNo geçersiz: {piyon.oyuncuNo}");
+        return sahip;
+    }
+
     private Tile GetTileAt(int x, int z)
     {
-        Vector3 rayOrigin = new Vector3(x * kareBoyutu, 50f, z * kareBoyutu); 
+        Vector3 rayOrigin = new Vector3(x * kareBoyutu, 50f, z * kareBoyutu);
         if (Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 100f, gridLayer))
         {
             return hit.collider.GetComponentInParent<Tile>();
