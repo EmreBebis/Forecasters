@@ -46,7 +46,26 @@ public class DeckManager : MonoBehaviour
 
     private void FazDegisti(OyunDurumu durum)
     {
-        if (durum == OyunDurumu.Planlama) ElleriDoldur();
+        if (durum != OyunDurumu.Planlama) return;
+        // Geçen turun aksiyonunda oynanan kartlar ıskartaya gider, eller 5'e tamamlanır
+        foreach (Deste<CardData> deste in desteler) deste.BekleyenleriIskartayaAt();
+        ElleriDoldur();
+    }
+
+    // Kart kuyruğa girdi: elden çıkar, aksiyon bitene kadar bekler
+    public bool KartOyna(int oyuncuNo, CardData kart)
+    {
+        bool oldu = DesteGetir(oyuncuNo).Oyna(kart);
+        if (oldu) ArayuzuYenile();
+        return oldu;
+    }
+
+    // Kuyruktan geri alınan kart ele döner
+    public bool KartGeriAl(int oyuncuNo, CardData kart)
+    {
+        bool oldu = DesteGetir(oyuncuNo).GeriAl(kart);
+        if (oldu) ArayuzuYenile();
+        return oldu;
     }
 
     public void ElleriDoldur()
@@ -83,6 +102,6 @@ public class DeckManager : MonoBehaviour
     private void SayaciGuncelle()
     {
         if (desteSayaciText == null) return;
-        desteSayaciText.text = $"O1 deste: {DesteGetir(1).CekilecekSayisi}\nO2 deste: {DesteGetir(2).CekilecekSayisi}";
+        desteSayaciText.text = $"O1 deste: {DesteGetir(1).CekilecekSayisi}  ıskarta: {DesteGetir(1).Iskarta.Count}\nO2 deste: {DesteGetir(2).CekilecekSayisi}  ıskarta: {DesteGetir(2).Iskarta.Count}";
     }
 }

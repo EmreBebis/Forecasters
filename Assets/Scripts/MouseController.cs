@@ -149,7 +149,7 @@ public class MouseController : MonoBehaviour
         switch (sonuc)
         {
             case EklemeSonucu.Eklendi:
-                CardManager.instance.KartOynandi();
+                CardManager.instance.KartOynandi(no, kart);
                 gm.KuyrukGuncellendi();
                 Bildirim.Goster($"{KartAdi(kart)} kuyruğa eklendi");
                 break;
