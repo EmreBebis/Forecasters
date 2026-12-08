@@ -12,26 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
   m_Name: AtesDuvari_Data
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  kartAdi: 
-  aciklama: 
+  kartAdi: "Ate\u015F Duvar\u0131"
+  aciklama: "\u0130stenilen y\xF6nde 3\xD71 boyutunda kurulur. Fiziksel at\u0131\u015Flar\u0131 engeller, i\xE7inden ge\xE7en hasar al\u0131r. Tur sonu silinir."
   kartGorseli: {fileID: 21300000, guid: 1de94d1e7283f104d989d5ed4aacb0c3, type: 3}
-  sinifKisitlamasi: 0
-  kategori: 0
-  apBedeli: 0
-  hasar: 0
+  sinifKisitlamasi: 1
+  kategori: 1
+  apBedeli: 2
+  hasar: 4
   kalkan: 0
-  menzil: 0
+  menzil: 4
   stunMiktari: 0
   apSiler: 0
   apCalar: 0
   yansiticiKalkanMi: 0
   katmanliKalkanMi: 0
   manaKalkaniMi: 0
-  zeminEtkisiBrakirMi: 0
-  zeminTipi: 0
-  zeminEtkiSuresi: 0
+  zeminEtkisiBrakirMi: 1
+  zeminTipi: 2
+  zeminEtkiSuresi: 1
   rakibiIsaretlerMi: 0
   rakibiKorEderMi: 0
   havalanmaSaglarMi: 0
   sonHamleyseEkstraHasar: 0
-  kartTipi: 0
+  kartTipi: 3

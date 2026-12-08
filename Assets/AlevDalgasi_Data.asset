@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
   m_Name: AlevDalgasi_Data
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  kartAdi: 
-  aciklama: 
+  kartAdi: "Alev Dalgas\u0131"
+  aciklama: "B\xFCy\xFCc\xFCn\xFCn \xF6n\xFCndeki 1 kareden ba\u015Flay\u0131p ileriye do\u011Fru 3 kare boyunca \"V\" \u015Feklinde (koni) yay\u0131lan alan b\xFCy\xFCs\xFC."
   kartGorseli: {fileID: 457043109474937771, guid: f40d9e2c1b680eb4bb613ed87dc94f4e, type: 3}
-  sinifKisitlamasi: 0
+  sinifKisitlamasi: 1
   kategori: 0
-  apBedeli: 0
-  hasar: 0
+  apBedeli: 2
+  hasar: 4
   kalkan: 0
-  menzil: 0
+  menzil: 3
   stunMiktari: 0
   apSiler: 0
   apCalar: 0

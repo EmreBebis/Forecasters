@@ -6667,9 +6667,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
   - {fileID: 11400000, guid: fbdd1b53693790a4b8c015d26eec6046, type: 2}
   - {fileID: 11400000, guid: e3c9eaf8a1153fc478a0d03c6a3e835c, type: 2}
-  iskarta: []
+  elBoyutu: 5
   desteSayaciText: {fileID: 484689514}
-  oyuncuEliPaneli: {fileID: 296120357}
+  oyuncu1ElPaneli: {fileID: 296120357}
+  oyuncu2ElPaneli: {fileID: 334767285}
   kartSablonuPrefab: {fileID: 3738918148742784163, guid: 755994013b82e0a4d9a99dea4568af63, type: 3}
 --- !u!4 &179572779
 Transform:
@@ -18329,7 +18330,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.000034332275, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 130, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &484689514
 MonoBehaviour:
@@ -18383,9 +18384,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 12
+  m_fontSizeMax: 28
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512

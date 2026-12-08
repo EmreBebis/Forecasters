@@ -1,89 +1,88 @@
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro; // Yazılar için
+using UnityEngine.Serialization;
+using TMPro;
+using Forecasters.Kurallar;
 
+// İki oyuncunun destesini ve elini tutar, elleri arayüze çizer.
+// Oyuncu 1'in eli alt panelde (OyuncuEl_Panel), Oyuncu 2'ninki üst panelde (RakipEl_Panel).
 public class DeckManager : MonoBehaviour
 {
     public static DeckManager instance;
 
-    [Header("Kart Listeleri")]
-    public List<CardData> anaDeste; // Maça girerken seçilen tüm kartlar
-    private List<CardData> cekilecekKartlar = new List<CardData>();
-    public List<CardData> iskarta = new List<CardData>(); // İptal edilen / kullanılan kartlar buraya
+    [Header("Deste")]
+    [Tooltip("İki oyuncu da şimdilik bu listeden kendi karıştırılmış destesini kurar")]
+    public List<CardData> anaDeste = new List<CardData>();
+    public int elBoyutu = Deste<CardData>.VarsayilanElBoyutu;
 
     [Header("Arayüz Bağlantıları")]
-    public TextMeshProUGUI desteSayaciText; // Sol alttaki "28 card" yazısı
-    public Transform oyuncuEliPaneli; // Kartların dizileceği alt panel
-    public GameObject kartSablonuPrefab; // O boyutunu düzelttiğin ana Prefab
+    public TextMeshProUGUI desteSayaciText;
+    [FormerlySerializedAs("oyuncuEliPaneli")] public Transform oyuncu1ElPaneli;
+    public Transform oyuncu2ElPaneli;
+    public GameObject kartSablonuPrefab;
 
-    void Awake() { instance = this; }
+    private readonly Deste<CardData>[] desteler = new Deste<CardData>[2];
+
+    void Awake()
+    {
+        instance = this;
+        int tohum = System.Environment.TickCount;
+        for (int i = 0; i < desteler.Length; i++)
+            desteler[i] = new Deste<CardData>(anaDeste, tohum + i * 7919);
+    }
 
     void Start()
     {
-        OyunaBasla();
+        if (GameManager.instance != null) GameManager.instance.FazDegisti += FazDegisti;
+        ElleriDoldur();
     }
 
-    public void OyunaBasla()
+    void OnDestroy()
     {
-        // Oyuna başlarken ana desteyi kopyala ve karıştır
-        cekilecekKartlar = new List<CardData>(anaDeste);
-        DesteyiKaristir();
-        
-        // İlk tur için 5 kart çek
-        KartCek(5); 
+        if (GameManager.instance != null) GameManager.instance.FazDegisti -= FazDegisti;
     }
 
-    void DesteyiKaristir()
+    public Deste<CardData> DesteGetir(int oyuncuNo) => desteler[oyuncuNo - 1];
+
+    private void FazDegisti(OyunDurumu durum)
     {
-        for (int i = 0; i < cekilecekKartlar.Count; i++)
-        {
-            CardData temp = cekilecekKartlar[i];
-            int randomIndex = Random.Range(i, cekilecekKartlar.Count);
-            cekilecekKartlar[i] = cekilecekKartlar[randomIndex];
-            cekilecekKartlar[randomIndex] = temp;
-        }
-        Debug.Log("Deste karıştırıldı.");
+        if (durum == OyunDurumu.Planlama) ElleriDoldur();
     }
 
-    public void KartCek(int miktar)
+    public void ElleriDoldur()
     {
-        for (int i = 0; i < miktar; i++)
-        {
-            // Deste bittiyse ıskartayı geri alıp karıştır (GDD Kuralı)
-            if (cekilecekKartlar.Count == 0)
-            {
-                if (iskarta.Count == 0) break; // Iskarta da boşsa kart çekemez
-                
-                Debug.Log("Deste bitti, ıskarta yeniden karıştırılıyor!");
-                cekilecekKartlar = new List<CardData>(iskarta);
-                iskarta.Clear();
-                DesteyiKaristir();
-            }
+        foreach (Deste<CardData> deste in desteler) deste.EliDoldur(elBoyutu);
+        ArayuzuYenile();
+    }
 
-            // En üstteki kartı al
-            CardData cekilen = cekilecekKartlar[0];
-            cekilecekKartlar.RemoveAt(0);
-
-            // UI'da kartı oluştur (Oluşturduğu kartı alt panele yerleştirir)
-            GameObject yeniKart = Instantiate(kartSablonuPrefab, oyuncuEliPaneli);
-            
-            // Kartın verisini içine aktar ki resmini falan güncellesin
-            yeniKart.GetComponent<CardDisplay>().kartVerisi = cekilen;
-        }
-
+    public void ArayuzuYenile()
+    {
+        ElCiz(1, oyuncu1ElPaneli);
+        ElCiz(2, oyuncu2ElPaneli);
         SayaciGuncelle();
     }
 
-    public void IskartaEkle(CardData kullanilanKart)
+    private void ElCiz(int oyuncuNo, Transform panel)
     {
-        iskarta.Add(kullanilanKart);
+        if (panel == null || kartSablonuPrefab == null) return;
+
+        for (int i = panel.childCount - 1; i >= 0; i--)
+        {
+            Transform eski = panel.GetChild(i);
+            eski.SetParent(null, false);
+            Destroy(eski.gameObject);
+        }
+
+        foreach (CardData kart in DesteGetir(oyuncuNo).El)
+        {
+            GameObject yeni = Instantiate(kartSablonuPrefab, panel);
+            yeni.GetComponent<CardDisplay>().Kur(kart, oyuncuNo);
+        }
     }
 
-    public void SayaciGuncelle()
+    private void SayaciGuncelle()
     {
-        if (desteSayaciText != null)
-        {
-            desteSayaciText.text = cekilecekKartlar.Count + " card";
-        }
+        if (desteSayaciText == null) return;
+        desteSayaciText.text = $"O1 deste: {DesteGetir(1).CekilecekSayisi}\nO2 deste: {DesteGetir(2).CekilecekSayisi}";
     }
 }
