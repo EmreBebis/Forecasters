@@ -133,7 +133,7 @@ public class GorselGeriBildirim : MonoBehaviour
             CardData kart = cm.seciliKart;
             Koordinat konum = gm.KuyrukGetir(sahip).SanalKonum;
             HashSet<Koordinat> kalintilar = gm.Mac.PlanlamaKalintilari(sahip);
-            List<Koordinat> hedefler = HedefKurallari.GecerliHedefler(harita, kart, konum, kalintilar);
+            List<Koordinat> hedefler = HedefKurallari.GecerliHedefler(harita, kart, konum, kalintilar, cm.yonelim);
             bool fareGecerli = fare.HasValue && hedefler.Contains(fare.Value);
 
             // Atış kartları (mermi / lazer): bütün harita geçerli olduğu için kareler tek tek yakılmaz.

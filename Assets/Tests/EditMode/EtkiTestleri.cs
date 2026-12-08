@@ -191,7 +191,7 @@ public class EtkiTestleri
             k.alanSekli = AlanSekli.Duvar3x1; k.hasar = 4; k.etkiZamani = EtkiZamani.AksiyonBoyu; k.atislariEngeller = true;
         });
         o2.Konum = K(3, 3);
-        Ekle(2, duvar, K(1, 0), Yonelim.Dikey); // (1,-1..1) dikey duvar -> (1,0),(1,1)
+        Ekle(2, duvar, K(1, 1), Yonelim.Dikey); // dikey duvar (1,0),(1,1),(1,2)
         Ekle(1, Kendine(k => { }), K(0, 0));   // tick 0: bekle (duvar kurulsun)
         Ekle(1, Mermi(2), K(3, 0));             // tick 1: duvara takılır
         o2.Konum = K(3, 0);
@@ -200,7 +200,7 @@ public class EtkiTestleri
 
         mac.HazirlikBaslat();
         o1.DeliciHak = 1;
-        Ekle(2, duvar, K(1, 0), Yonelim.Dikey);
+        Ekle(2, duvar, K(1, 1), Yonelim.Dikey);
         Ekle(1, Kendine(k => { }), K(0, 0));
         Ekle(1, Mermi(2), K(3, 0));
         TumAksiyonuOyna();

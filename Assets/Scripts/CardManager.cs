@@ -49,7 +49,9 @@ public class CardManager : MonoBehaviour
         if (!HedefKurallari.SinifUygunMu(kart, oyuncu.Karakter)) return $"{KartAdi(kart)} bu karakterin kartı değil";
         if (oyuncu.Ap < kart.apBedeli) return $"Yetersiz AP: {KartAdi(kart)} {kart.apBedeli} AP istiyor (Oyuncu {sahip}: {oyuncu.Ap} AP)";
         if (HedefKurallari.HedefGerekir(kart) &&
-            HedefKurallari.GecerliHedefler(gm.Mac.Harita, kart, kuyruk.SanalKonum, gm.Mac.PlanlamaKalintilari(sahip)).Count == 0)
+            HedefKurallari.GecerliHedefler(gm.Mac.Harita, kart, kuyruk.SanalKonum, gm.Mac.PlanlamaKalintilari(sahip), Yonelim.Yatay).Count == 0 &&
+            (!kart.yonelimSecilir ||
+             HedefKurallari.GecerliHedefler(gm.Mac.Harita, kart, kuyruk.SanalKonum, gm.Mac.PlanlamaKalintilari(sahip), Yonelim.Dikey).Count == 0))
             return $"{KartAdi(kart)} için şu an geçerli hedef yok";
         return null;
     }

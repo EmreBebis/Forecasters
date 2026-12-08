@@ -50,7 +50,7 @@ namespace Forecasters.Kurallar
             Koordinat baslangic = SanalKonum;
             if (!HedefKurallari.HedefGerekir(kart)) hedef = baslangic;
             if (!harita.SinirIcinde(hedef)) return EklemeSonucu.HedefHaritaDisi;
-            if (!HedefKurallari.HedefGecerliMi(harita, kart, baslangic, hedef, kalintilar)) return EklemeSonucu.GecersizHedef;
+            if (!HedefKurallari.HedefGecerliMi(harita, kart, baslangic, hedef, kalintilar, yonelim)) return EklemeSonucu.GecersizHedef;
             if (!Oyuncu.ApHarca(kart.apBedeli)) return EklemeSonucu.YetersizAp;
 
             Koordinat son = HedefKurallari.SonrakiKonum(harita, kart, baslangic, hedef);

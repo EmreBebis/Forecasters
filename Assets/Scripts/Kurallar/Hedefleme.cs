@@ -116,19 +116,21 @@ namespace Forecasters.Kurallar
             return kart.sinifKisitlamasi == karakter;
         }
 
-        public static List<Koordinat> GecerliHedefler(Harita harita, CardData kart, Koordinat konum, ICollection<Koordinat> kalintilar = null)
+        public static List<Koordinat> GecerliHedefler(Harita harita, CardData kart, Koordinat konum, ICollection<Koordinat> kalintilar = null, Yonelim yonelim = Yonelim.Yatay)
         {
             var sonuc = new List<Koordinat>();
             for (int x = 0; x < harita.Genislik; x++)
                 for (int z = 0; z < harita.Uzunluk; z++)
                 {
                     var k = new Koordinat(x, z);
-                    if (HedefGecerliMi(harita, kart, konum, k, kalintilar)) sonuc.Add(k);
+                    if (HedefGecerliMi(harita, kart, konum, k, kalintilar, yonelim)) sonuc.Add(k);
                 }
             return sonuc;
         }
 
-        public static bool HedefGecerliMi(Harita harita, CardData kart, Koordinat konum, Koordinat hedef, ICollection<Koordinat> kalintilar = null)
+        // Alanlı kartlarda (2x2, 3x1 duvar) alanın tamamı haritada ve menzil içinde olmalı: alan kırpılmaz,
+        // menzil dışına taşan hedef seçilemez. Duvarın yönü bu yüzden hedefin geçerliliğini etkiler.
+        public static bool HedefGecerliMi(Harita harita, CardData kart, Koordinat konum, Koordinat hedef, ICollection<Koordinat> kalintilar = null, Yonelim yonelim = Yonelim.Yatay)
         {
             if (kart == null || !harita.SinirIcinde(hedef)) return false;
             int dx = hedef.X - konum.X;
@@ -141,9 +143,12 @@ namespace Forecasters.Kurallar
 
                 case HedefTipi.Kare:
                     // Menzil karakterin kendi karesi dahil sayılır: menzil 3 = en fazla 2 kare uzak
-                    if (kart.menzil > 0 && Koordinat.Chebyshev(konum, hedef) > kart.menzil - 1) return false;
                     if ((kart.alanSekli == AlanSekli.MermiCizgisi || kart.alanSekli == AlanSekli.SekenLazer) && hedef == konum) return false;
-                    if (kart.alanSekli == AlanSekli.Kare2x2 && !harita.SinirIcinde(new Koordinat(hedef.X + 1, hedef.Z + 1))) return false;
+                    foreach (Koordinat k in SabitAlan(kart, hedef, yonelim))
+                    {
+                        if (!harita.SinirIcinde(k)) return false;
+                        if (kart.menzil > 0 && Koordinat.Chebyshev(konum, k) > kart.menzil - 1) return false;
+                    }
                     return true;
 
                 case HedefTipi.Bitisik:
@@ -165,6 +170,28 @@ namespace Forecasters.Kurallar
                     return kalintilar != null && kalintilar.Contains(hedef);
             }
             return false;
+        }
+
+        // Hedefe göre sabit şekilli alanın kareleri (harita dışı dahil, kırpılmamış). Hat gibi haritayı boydan
+        // boya kesen ya da yola bağlı (atış) alanlarda sadece hedef karesi: menzil hedefe uygulanır.
+        public static List<Koordinat> SabitAlan(CardData kart, Koordinat hedef, Yonelim yonelim)
+        {
+            var alan = new List<Koordinat>();
+            switch (kart.alanSekli)
+            {
+                case AlanSekli.Kare2x2:
+                    alan.Add(hedef); alan.Add(new Koordinat(hedef.X + 1, hedef.Z));
+                    alan.Add(new Koordinat(hedef.X, hedef.Z + 1)); alan.Add(new Koordinat(hedef.X + 1, hedef.Z + 1));
+                    break;
+                case AlanSekli.Duvar3x1:
+                    for (int s = -1; s <= 1; s++)
+                        alan.Add(yonelim == Yonelim.Yatay ? new Koordinat(hedef.X + s, hedef.Z) : new Koordinat(hedef.X, hedef.Z + s));
+                    break;
+                default:
+                    alan.Add(hedef);
+                    break;
+            }
+            return alan;
         }
 
         // Kanca: her yönde engele (Tam Blok ya da kenar duvarı) kadar git, engelin dibindeki kare hedeftir.

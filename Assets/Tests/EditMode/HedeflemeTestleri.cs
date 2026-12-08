@@ -69,6 +69,29 @@ public class HedeflemeTestleri
     }
 
     [Test]
+    public void AlanliKart_AlaninTamamiMenzilIcindeOlmali()
+    {
+        // Zehir Bulutu: menzil 5 (4 kare uzak), hedef 2x2'nin sol altı
+        var zehir = Kart(HedefTipi.Kare, AlanSekli.Kare2x2, menzil: 5);
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, zehir, K(4, 0), K(4, 3)));   // üst sıra z=4: 4 uzak
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, zehir, K(4, 0), K(4, 4)));  // üst sıra z=5 menzil dışı
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, zehir, K(0, 0), K(4, 0)));  // sağ sütun x=5 menzil dışı
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, zehir, K(4, 4), K(0, 0)));   // sol alt köşe uzakta ama alan içeride
+        Assert.AreEqual(4, HedefKurallari.EtkiAlani(harita, zehir, K(4, 0), K(4, 3), Yonelim.Yatay).Count);
+        foreach (var h in HedefKurallari.GecerliHedefler(harita, zehir, K(4, 4)))
+            foreach (var k in HedefKurallari.EtkiAlani(harita, zehir, K(4, 4), h, Yonelim.Yatay))
+                Assert.LessOrEqual(Koordinat.Chebyshev(K(4, 4), k), 4);
+
+        // Ateş Duvarı: menzil 4 (3 kare uzak); yön geçerliliği değiştirir, harita kenarında kırpılmaz
+        var duvar = Kart(HedefTipi.Kare, AlanSekli.Duvar3x1, menzil: 4);
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, duvar, K(4, 4), K(7, 4), null, Yonelim.Yatay)); // x=8 dışarıda
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, duvar, K(4, 4), K(7, 4), null, Yonelim.Dikey));
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, duvar, K(4, 4), K(4, 7), null, Yonelim.Dikey));
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, duvar, K(1, 1), K(0, 1), null, Yonelim.Yatay)); // harita kenarı
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, duvar, K(1, 1), K(0, 1), null, Yonelim.Dikey));
+    }
+
+    [Test]
     public void AlevDalgasi_DortYon_KoniUcSiraGenisler()
     {
         var alev = Kart(HedefTipi.Yon, AlanSekli.Koni);
