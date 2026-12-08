@@ -4,6 +4,9 @@ using Forecasters.Kurallar;
 // Boş bırakılan seçimler için oyun sahnesi varsayılanı kullanır.
 public static class MacKurulumu
 {
+    public const string MenuSahnesi = "AnaMenu";
+    public const string OyunSahnesi = "SampleScene";
+
     // Oynanacak harita; null = her maçta yeni rastgele harita
     public static HaritaVerisi Harita;
 
@@ -21,5 +24,14 @@ public static class MacKurulumu
     public static void Temizle()
     {
         Harita = null;
+        Deste1 = Deste2 = null;
+    }
+
+    // Editörde alan yeniden yüklemesi kapalıysa statikler önceki Play'den kalmasın
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void PlayBasinda()
+    {
+        Temizle();
+        SahneHaritasi = null;
     }
 }

@@ -554,29 +554,37 @@ public class SavasGorseli : MonoBehaviour
             yazi.color = Color.Lerp(Renk(kazanan), Color.white, 0.3f);
         }
 
-        var bGo = new GameObject("YenidenBasla", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
-        bGo.transform.SetParent(sonEkrani.transform, false);
-        var brt = (RectTransform)bGo.transform;
-        brt.anchoredPosition = new Vector2(0f, -60f);
-        brt.sizeDelta = new Vector2(320f, 70f);
-        bGo.GetComponent<Image>().color = new Color(0.2f, 0.45f, 0.75f, 1f);
-        bGo.GetComponent<Button>().onClick.AddListener(YenidenBasla);
-        var btGo = new GameObject("Yazi", typeof(RectTransform));
-        btGo.transform.SetParent(bGo.transform, false);
-        var btrt = (RectTransform)btGo.transform;
-        btrt.anchorMin = Vector2.zero;
-        btrt.anchorMax = Vector2.one;
-        btrt.offsetMin = btrt.offsetMax = Vector2.zero;
-        var bt = btGo.AddComponent<TextMeshProUGUI>();
-        bt.text = "Yeniden başla";
-        bt.fontSize = 32;
-        bt.alignment = TextAlignmentOptions.Center;
-        bt.color = Color.white;
-        bt.raycastTarget = false;
+        RectTransform satir = Arayuz.Yatay(sonEkrani.transform, 20, 0, "Butonlar");
+        satir.anchorMin = satir.anchorMax = new Vector2(0.5f, 0.5f);
+        satir.anchoredPosition = new Vector2(0f, -70f);
+        satir.sizeDelta = new Vector2(1000f, 70f);
+        satir.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+        Arayuz.Buton(satir, "Yeniden başla", YenidenBasla, Arayuz.Ana, 66, 290, 28);
+        GecmisKaydi kayit = gm.GecmisKaydi;
+        if (kayit != null)
+        {
+            Button fav = null;
+            fav = Arayuz.Buton(satir, kayit.favori ? "Favoride" : "Haritayı favorile", () =>
+            {
+                HaritaGecmisiDeposu.Gecmis.FavoriDegistir(kayit.id);
+                HaritaGecmisiDeposu.Kaydet();
+                Arayuz.ButonYazisi(fav, kayit.favori ? "Favoride" : "Haritayı favorile");
+                Arayuz.ButonRengi(fav, kayit.favori ? Arayuz.Secili : Arayuz.Ikincil);
+            }, kayit.favori ? Arayuz.Secili : Arayuz.Ikincil, 66, 290, 28);
+        }
+        Arayuz.Buton(satir, "Ana menü", AnaMenuyeDon, Arayuz.Ikincil, 66, 290, 28);
     }
 
+    public void AnaMenuyeDon()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(MacKurulumu.MenuSahnesi);
+    }
+
+    // Aynı harita ve aynı destelerle maçı baştan başlatır
     public void YenidenBasla()
     {
+        if (gm != null && gm.Harita != null) MacKurulumu.Harita = gm.Harita.Kopya();
         Scene sahne = SceneManager.GetActiveScene();
         if (sahne.buildIndex >= 0)
         {
