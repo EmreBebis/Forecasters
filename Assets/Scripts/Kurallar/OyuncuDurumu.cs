@@ -9,6 +9,9 @@ namespace Forecasters.Kurallar
         public int MaxHp { get; }
         public int Hp { get; private set; }
 
+        // Piyonun haritadaki gerçek konumu (aksiyonda güncellenir)
+        public Koordinat Konum { get; set; }
+
         public int Ap { get; private set; }
         public int ApTavani { get; }
         public int TurBasiAp { get; }
