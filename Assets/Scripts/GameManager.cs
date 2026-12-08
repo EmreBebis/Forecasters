@@ -71,8 +71,21 @@ public class GameManager : MonoBehaviour
             o2.Karakter = DeckManager.instance.Karakter(2);
         }
         Mac = new Mac(GridManager.instance.Model, o1, o2, ayarlar.etki);
+        GecmiseKaydet(o1, o2);
 
         HazirlikAsamasinaGec();
+    }
+
+    // Bu maçın harita geçmişindeki kaydı (maç sonu ekranından favorilenir)
+    public GecmisKaydi GecmisKaydi { get; private set; }
+
+    private void GecmiseKaydet(OyuncuDurumu o1, OyuncuDurumu o2)
+    {
+        HaritaGecmisi g = HaritaGecmisiDeposu.Gecmis;
+        g.SabitHaritaEkle(MacKurulumu.SahneHaritasi, "Sahne haritası", HaritaGecmisiDeposu.Simdi - 1);
+        GecmisKaydi = g.MacBasladi(Harita, MacKurulumu.KarakterAdi(o1.Karakter), MacKurulumu.KarakterAdi(o2.Karakter),
+            HaritaGecmisiDeposu.Simdi);
+        HaritaGecmisiDeposu.Kaydet();
     }
 
     void Update()
@@ -176,6 +189,11 @@ public class GameManager : MonoBehaviour
         if (Mac.Bitti)
         {
             Debug.Log($"<color=yellow>--- MAÇ BİTTİ: {(Mac.Kazanan == 0 ? "Berabere" : $"Oyuncu {Mac.Kazanan} kazandı")} ---</color>");
+            if (GecmisKaydi != null)
+            {
+                HaritaGecmisiDeposu.Gecmis.MacBitti(GecmisKaydi.id, Mac.Kazanan);
+                HaritaGecmisiDeposu.Kaydet();
+            }
             MacBitti?.Invoke(Mac.Kazanan);
             yield break;
         }

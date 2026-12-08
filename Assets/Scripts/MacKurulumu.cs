@@ -10,6 +10,9 @@ public static class MacKurulumu
     // Oyun sahnesinde elle kurulmuş haritanın kaydı (geçmişte "Sahne haritası" olarak durur)
     public static HaritaVerisi SahneHaritasi;
 
+    public static string KarakterAdi(CardData.KarakterSinifi k) =>
+        k == CardData.KarakterSinifi.Buyucu ? "Büyücü" : k == CardData.KarakterSinifi.KeskinNisanci ? "Keskin Nişancı" : "";
+
     public static void Temizle()
     {
         Harita = null;
