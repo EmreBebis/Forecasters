@@ -1,32 +1,65 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Forecasters.Kurallar;
 
+// Kart seçimini ve sol paneldeki kart detay görselini yönetir.
 public class CardManager : MonoBehaviour
 {
-    public static CardManager instance; // Diğer scriptlerden kolayca ulaşmak için
+    public static CardManager instance;
 
-    [Header("Sol Panel (İnfo) Bağlantisi")]
-    public Image detayResmi; // Sol paneldeki büyük kart görseli
-    
+    [Header("Sol Panel (İnfo) Bağlantısı")]
+    public Image detayResmi;
+
     [Header("Canlı Takip")]
-    public CardData seciliKart; // O an elimizde tuttuğumuz kart
+    public CardData seciliKart;
+    public int seciliKartSahibi = 1;
 
     void Awake()
     {
         instance = this;
     }
 
-    public void KartSec(CardData tiklananKart)
+    // Aynı karta tekrar tıklanırsa seçim iptal olur
+    public void KartSec(CardData kart, int sahip)
     {
-        seciliKart = tiklananKart;
-        
-        // Sol paneldeki resmi seçilen kartın resmiyle değiştir
-        if (tiklananKart.kartGorseli != null)
+        if (GameManager.instance != null && !GameManager.instance.HazirliktaMi) return;
+
+        if (seciliKart == kart && seciliKartSahibi == sahip)
         {
-            detayResmi.sprite = tiklananKart.kartGorseli;
-            detayResmi.color = Color.white; // Eğer başta saydamsa görünür yap
+            SecimiIptalEt();
+            Bildirim.Goster("Kart seçimi iptal edildi");
+            return;
         }
-        
-        Debug.Log($"<color=green>{tiklananKart.kartAdi}</color> aktif edildi! Şimdi haritadan bir hedef kare seçin.");
+
+        seciliKart = kart;
+        seciliKartSahibi = sahip;
+        DetayGoster(kart);
+        string ad = string.IsNullOrEmpty(kart.kartAdi) ? kart.name : kart.kartAdi;
+        Bildirim.Goster($"Oyuncu {sahip}: {ad} seçildi, hedef kareye tıkla");
+    }
+
+    public void KartSec(CardData kart) => KartSec(kart, 1);
+
+    public void SecimiIptalEt()
+    {
+        seciliKart = null;
+    }
+
+    // Seçili kart kuyruğa eklendi
+    public void KartOynandi()
+    {
+        SecimiIptalEt();
+    }
+
+    // Kuyruktaki bir kart geri alındı
+    public void KartGeriAlindi(int oyuncuNo, CardData kart)
+    {
+    }
+
+    public void DetayGoster(CardData kart)
+    {
+        if (detayResmi == null || kart == null || kart.kartGorseli == null) return;
+        detayResmi.sprite = kart.kartGorseli;
+        detayResmi.color = Color.white;
     }
 }

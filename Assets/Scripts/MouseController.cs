@@ -1,90 +1,218 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using Forecasters.Kurallar;
 
-// GEÇİCİ (adım 3): eski fare akışı yeni oyuncu kuyruklarına bağlandı.
-// Adım 4'te girdi tamamen yeniden yazılacak (arayüz tıklamaları, sağ tık, geri alma, hayalet).
+// Hazırlık aşamasındaki fare girdisi.
+// Sol tık: piyon seç / bitişik kareye hareket ekle / seçili kartı hedef kareye oyna.
+// Sağ tık: kart seçiliyse seçimi iptal et, değilse son hamleyi geri al.
+// Kart ve butonlara yapılan tıklamalar haritaya geçmez.
 public class MouseController : MonoBehaviour
 {
     [Header("Etkileşim Ayarları")]
     public LayerMask gridLayer;
     public LayerMask piyonLayer;
 
-    [Header("Animasyonlu Hayalet (Hologram)")]
-    public GhostController ghostPrefab;
-    private GhostController aktifGhost;
-
-    [Header("Seçim Durumu")]
+    [Header("Seçim Durumu (Sadece Bilgi İçin)")]
     public GridMovement seciliPiyon;
+
+    [Header("Geri Alma İşareti Renkleri")]
+    public Color geriAlRengiOyuncu1 = new Color(1f, 0.85f, 0.2f);
+    public Color geriAlRengiOyuncu2 = new Color(1f, 0.55f, 0.2f);
+
+    // Seçili piyon yokken Geri Al butonunun hangi oyuncuya uygulanacağı
+    private int sonIslemYapanOyuncu = 1;
+
+    private GameManager gm;
+
+    void Start()
+    {
+        gm = GameManager.instance;
+    }
 
     void Update()
     {
-        GameManager gm = GameManager.instance;
-        if (gm == null || gm.Mac == null) return;
+        if (gm == null || gm.Mac == null || Mouse.current == null) return;
+        if (!gm.HazirliktaMi) return;
 
-        if (!gm.HazirliktaMi)
+        bool sol = Mouse.current.leftButton.wasPressedThisFrame;
+        bool sag = Mouse.current.rightButton.wasPressedThisFrame;
+        if (!sol && !sag) return;
+
+        Vector2 ekranNoktasi = Mouse.current.position.ReadValue();
+
+        if (sag)
         {
-            if (aktifGhost != null) Destroy(aktifGhost.gameObject);
+            SagTik();
             return;
         }
 
-        if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;
+        if (TiklanabilirArayuzUzerinde(ekranNoktasi)) return;
+        SolTik(ekranNoktasi);
+    }
 
-        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-        RaycastHit hit;
+    // ---------- Fare olayları ----------
 
-        // DURUM 1: KART
-        if (CardManager.instance != null && CardManager.instance.seciliKart != null)
+    public void SolTik(Vector2 ekranNoktasi)
+    {
+        Ray ray = Camera.main.ScreenPointToRay(ekranNoktasi);
+
+        GridMovement tiklananPiyon = null;
+        if (Physics.Raycast(ray, out RaycastHit piyonHit, 100f, piyonLayer))
+            tiklananPiyon = piyonHit.collider.GetComponentInParent<GridMovement>();
+
+        Koordinat? tiklananKare = null;
+        if (Physics.Raycast(ray, out RaycastHit kareHit, 100f, gridLayer))
+            tiklananKare = GridManager.instance.DunyadanKoordinat(kareHit.point);
+
+        if (KartSeciliMi)
         {
-            if (seciliPiyon != null && Physics.Raycast(ray, out hit, 100f, gridLayer))
-            {
-                Koordinat hedef = GridManager.instance.DunyadanKoordinat(hit.point);
-                var sonuc = gm.KuyrukGetir(seciliPiyon.oyuncuNo).KartEkle(gm.Mac.Harita, CardManager.instance.seciliKart, hedef);
-                Debug.Log($"Kart ekleme: {sonuc}");
-                CardManager.instance.seciliKart = null;
-                gm.KuyrukGuncellendi();
-            }
+            // Kart seçiliyken piyona tıklamak o piyonun karesini hedeflemektir
+            Koordinat? hedef = tiklananPiyon != null ? tiklananPiyon.Konum : tiklananKare;
+            if (hedef.HasValue) KartiHedefle(hedef.Value);
             return;
         }
 
-        // DURUM 2: PİYON SEÇME
-        if (Physics.Raycast(ray, out hit, 100f, piyonLayer))
+        if (tiklananPiyon != null)
         {
-            seciliPiyon = hit.collider.GetComponent<GridMovement>();
-            HayaletiKur();
+            PiyonSec(tiklananPiyon.oyuncuNo);
             return;
         }
 
-        // DURUM 3: HAREKET
-        if (seciliPiyon != null && Physics.Raycast(ray, out hit, 100f, gridLayer))
+        if (seciliPiyon != null && tiklananKare.HasValue)
         {
-            Koordinat hedef = GridManager.instance.DunyadanKoordinat(hit.point);
-            var sonuc = gm.KuyrukGetir(seciliPiyon.oyuncuNo).HareketEkle(gm.Mac.Harita, hedef, gm.ayarlar.temelHareketAp);
-            if (sonuc == EklemeSonucu.Eklendi)
-            {
-                if (aktifGhost != null) aktifGhost.RotayaEkle(seciliPiyon.KareMerkezi(hedef));
-                gm.KuyrukGuncellendi();
-            }
-            else if (sonuc == EklemeSonucu.YetersizAp)
-            {
-                Debug.Log("<color=orange>Yetersiz AP</color>");
-            }
+            HareketEkle(tiklananKare.Value);
         }
     }
 
-    // Seçili piyonun hayaletini kuyruktaki rotayla yeniden kurar
-    private void HayaletiKur()
+    public void SagTik()
     {
-        if (aktifGhost != null) Destroy(aktifGhost.gameObject);
-        if (ghostPrefab == null || seciliPiyon == null) return;
-
-        aktifGhost = Instantiate(ghostPrefab, seciliPiyon.transform.position, Quaternion.identity);
-        aktifGhost.baslangicNoktasi = seciliPiyon.transform.position;
-        aktifGhost.hareketHizi = seciliPiyon.hareketHizi;
-
-        foreach (Hamle h in GameManager.instance.KuyrukGetir(seciliPiyon.oyuncuNo).Hamleler)
+        if (KartSeciliMi)
         {
-            if (h.Tip == HamleTipi.Hareket) aktifGhost.RotayaEkle(seciliPiyon.KareMerkezi(h.Hedef));
+            KartSeciminiIptalEt();
+            Bildirim.Goster("Kart seçimi iptal edildi");
+            return;
         }
+        GeriAl();
+    }
+
+    // "Geri Al" butonu bunu çağırır
+    public void GeriAlButonu()
+    {
+        if (gm == null || !gm.HazirliktaMi) return;
+        GeriAl();
+    }
+
+    // ---------- İşlemler (testlerden de çağrılabilir) ----------
+
+    public void PiyonSec(int oyuncuNo)
+    {
+        seciliPiyon = gm.PiyonGetir(oyuncuNo);
+        sonIslemYapanOyuncu = oyuncuNo;
+        Bildirim.Goster($"Oyuncu {oyuncuNo} seçildi");
+    }
+
+    public EklemeSonucu HareketEkle(Koordinat hedef)
+    {
+        if (seciliPiyon == null) return EklemeSonucu.GecersizAdim;
+        int no = seciliPiyon.oyuncuNo;
+        sonIslemYapanOyuncu = no;
+
+        EklemeSonucu sonuc = gm.KuyrukGetir(no).HareketEkle(gm.Mac.Harita, hedef, gm.ayarlar.temelHareketAp);
+        switch (sonuc)
+        {
+            case EklemeSonucu.Eklendi:
+                gm.KuyrukGuncellendi();
+                break;
+            case EklemeSonucu.YetersizAp:
+                Bildirim.Goster($"Yetersiz AP (Oyuncu {no})", new Color(1f, 0.6f, 0.2f));
+                break;
+            default:
+                Bildirim.Goster("Rotanın son karesine bitişik, yürünebilir bir kare seç", new Color(1f, 0.8f, 0.4f));
+                break;
+        }
+        return sonuc;
+    }
+
+    public bool KartSeciliMi => CardManager.instance != null && CardManager.instance.seciliKart != null;
+
+    public EklemeSonucu KartiHedefle(Koordinat hedef)
+    {
+        if (!KartSeciliMi) return EklemeSonucu.KartYok;
+        CardData kart = CardManager.instance.seciliKart;
+        int no = CardManager.instance.seciliKartSahibi;
+        sonIslemYapanOyuncu = no;
+
+        EklemeSonucu sonuc = gm.KuyrukGetir(no).KartEkle(gm.Mac.Harita, kart, hedef);
+        switch (sonuc)
+        {
+            case EklemeSonucu.Eklendi:
+                CardManager.instance.KartOynandi();
+                gm.KuyrukGuncellendi();
+                Bildirim.Goster($"{KartAdi(kart)} kuyruğa eklendi");
+                break;
+            case EklemeSonucu.YetersizAp:
+                Bildirim.Goster($"Yetersiz AP: {KartAdi(kart)} {kart.apBedeli} AP istiyor", new Color(1f, 0.6f, 0.2f));
+                KartSeciminiIptalEt();
+                break;
+            default:
+                Bildirim.Goster("Geçersiz hedef", new Color(1f, 0.8f, 0.4f));
+                break;
+        }
+        return sonuc;
+    }
+
+    public void KartSeciminiIptalEt()
+    {
+        if (CardManager.instance != null) CardManager.instance.SecimiIptalEt();
+    }
+
+    public Hamle GeriAl()
+    {
+        int no = seciliPiyon != null ? seciliPiyon.oyuncuNo : sonIslemYapanOyuncu;
+        Hamle silinen = gm.KuyrukGetir(no).SonuncuyuGeriAl();
+        if (silinen == null)
+        {
+            Bildirim.Goster($"Oyuncu {no}: geri alınacak hamle yok", new Color(0.8f, 0.8f, 0.8f));
+            return null;
+        }
+
+        if (silinen.Tip == HamleTipi.Kart && CardManager.instance != null)
+            CardManager.instance.KartGeriAlindi(silinen.OyuncuNo, silinen.Kart);
+
+        gm.KuyrukGuncellendi();
+
+        Color renk = no == 1 ? geriAlRengiOyuncu1 : geriAlRengiOyuncu2;
+        GeriAlIsareti.Goster(GridManager.instance.DunyaKonumu(silinen.Hedef), renk);
+        string ne = silinen.Tip == HamleTipi.Kart ? KartAdi(silinen.Kart) : "hareket";
+        Bildirim.Goster($"Geri alındı: Oyuncu {no}, {ne}", renk);
+        return silinen;
+    }
+
+    // ---------- Yardımcılar ----------
+
+    private static string KartAdi(CardData kart)
+    {
+        if (kart == null) return "Kart";
+        return string.IsNullOrEmpty(kart.kartAdi) ? kart.name : kart.kartAdi;
+    }
+
+    // Arayüz panellerinin görselleri ekranın çoğunu kapladığı için sadece tıklanabilir öğeler (kart, buton) sayılır
+    private readonly List<RaycastResult> uiSonuclari = new List<RaycastResult>();
+
+    public bool TiklanabilirArayuzUzerinde(Vector2 ekranNoktasi)
+    {
+        if (EventSystem.current == null) return false;
+        var veri = new PointerEventData(EventSystem.current) { position = ekranNoktasi };
+        uiSonuclari.Clear();
+        EventSystem.current.RaycastAll(veri, uiSonuclari);
+        foreach (RaycastResult r in uiSonuclari)
+        {
+            if (r.gameObject.GetComponentInParent<Selectable>() != null) return true;
+            if (r.gameObject.GetComponentInParent<CardDisplay>() != null) return true;
+        }
+        return false;
     }
 }
