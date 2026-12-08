@@ -36,6 +36,9 @@ namespace Forecasters.Kurallar
         public int yansitmaHasari = 6;
         public int deliciAtisSayisi = 3;
 
+        // Aktif yetenek: kullanıldığı turdan sonra kaç tur kullanılamaz
+        public int yetenekBeklemesi = 2;
+
         // Nişancı mesafe bonusu (Chebyshev): 0-3 +0, 4-6 +1, 7+ +2
         public int mesafeEsigi1 = 4;
         public int mesafeBonusu1 = 1;
@@ -140,7 +143,11 @@ namespace Forecasters.Kurallar
         KalintiPatladi,
         MacBitti,
         AlanVurdu,        // Anlık alan saldırısının taradığı kareler (Kareler); Miktar 1 = rakibe değdi
-        KartOynandi       // Tick'te oynanan kart (görsel: kart adı)
+        KartOynandi,      // Tick'te oynanan kart (görsel: kart adı)
+        YetenekKullanildi,// Hamle.Yetenek; Girdap'ta Kareler = 3x3 alan
+        PelerinEngelledi, // Pelerin hareket tick'inde hasarı (ya da Girdap işaretini) engelledi
+        GirdapIsaretledi, // Rakip girdaba değdi
+        GirdapIsinladi    // Aksiyon sonu: rakip girdabın merkezine (Kare) ışınlandı; Kareler[0] = eski kare
     }
 
     // Aksiyon aşamasında olan her şeyin kaydı (sunum katmanı bunları gösterir)

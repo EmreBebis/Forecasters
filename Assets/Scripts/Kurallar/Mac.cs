@@ -113,7 +113,11 @@ namespace Forecasters.Kurallar
             TurNo++;
             if (TurNo > 1)
             {
-                foreach (var o in oyuncular) o.TurBasiYenile();
+                foreach (var o in oyuncular)
+                {
+                    o.TurBasiYenile();
+                    if (o.YetenekBeklemesi > 0) o.YetenekBeklemesi--;
+                }
             }
             foreach (var k in kuyruklar) k.Temizle();
             foreach (var z in zaman) z.Clear();
@@ -203,7 +207,7 @@ namespace Forecasters.Kurallar
             for (int i = 0; i < OyuncuSayisi; i++)
             {
                 Hamle h = hamle[i];
-                if (h == null || h.Tip != HamleTipi.Kart || h.KonumDegistirir) continue;
+                if (h == null || h.Tip == HamleTipi.Hareket || h.KonumDegistirir) continue;
                 Koordinat konum = oyuncular[i].Konum;
                 olaylar.Add(new TickOlayi(tick, h, konum, konum));
             }

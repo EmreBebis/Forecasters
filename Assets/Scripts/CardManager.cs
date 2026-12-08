@@ -16,6 +16,10 @@ public class CardManager : MonoBehaviour
     public int seciliKartSahibi = 1;
     public CardDisplay seciliGorunum;
 
+    // Aktif yetenek seçiliyse sahibi (0 = seçili yetenek yok). Kart seçimiyle birlikte olmaz.
+    public int seciliYetenekSahibi;
+    public bool YetenekSeciliMi => seciliYetenekSahibi != 0;
+
     void Awake()
     {
         instance = this;
@@ -82,6 +86,7 @@ public class CardManager : MonoBehaviour
             return;
         }
 
+        seciliYetenekSahibi = 0;
         seciliKart = kart;
         seciliKartSahibi = sahip;
         seciliGorunum = gorunum;
@@ -104,10 +109,58 @@ public class CardManager : MonoBehaviour
 
     public void KartSec(CardData kart) => KartSec(kart, 1);
 
+    // ---------- Aktif yetenek ----------
+
+    // Yetenek şu an kullanılamıyorsa nedeni, kullanılabiliyorsa null
+    public string YetenekKullanilamamaNedeni(int sahip)
+    {
+        GameManager gm = GameManager.instance;
+        if (gm == null || gm.Mac == null) return "Maç yok";
+        if (!gm.HazirliktaMi) return "Yetenek sadece hazırlık aşamasında kuyruğa eklenir";
+        OyuncuKuyrugu kuyruk = gm.KuyrukGetir(sahip);
+        OyuncuDurumu o = kuyruk.Oyuncu;
+        if (o.Yetenek == AktifYetenek.Yok) return $"Oyuncu {sahip}: karakterin aktif yeteneği yok";
+        string ad = Yetenekler.Ad(o.Yetenek);
+        if (kuyruk.YetenekKuyrukta) return $"{ad} bu tur zaten kuyrukta";
+        if (o.YetenekBeklemesi > 0) return $"{ad} {o.YetenekBeklemesi} tur sonra hazır";
+        return null;
+    }
+
+    // Aynı yeteneğe tekrar tıklanırsa seçim iptal olur
+    public void YetenekSec(int sahip)
+    {
+        string neden = YetenekKullanilamamaNedeni(sahip);
+        if (neden != null)
+        {
+            Bildirim.Goster(neden, new Color(1f, 0.6f, 0.2f));
+            return;
+        }
+        if (seciliYetenekSahibi == sahip)
+        {
+            SecimiIptalEt();
+            Bildirim.Goster("Yetenek seçimi iptal edildi");
+            return;
+        }
+
+        seciliKart = null;
+        seciliGorunum = null;
+        yonelim = Yonelim.Yatay;
+        seciliYetenekSahibi = sahip;
+        KartSecildi?.Invoke();
+
+        MouseController mc = FindAnyObjectByType<MouseController>();
+        if (mc != null) mc.PiyonSec(sahip, sessiz: true);
+
+        AktifYetenek y = GameManager.instance.KuyrukGetir(sahip).Oyuncu.Yetenek;
+        string nasil = Yetenekler.HedefGerekir(y) ? "3x3 alanın merkezini seç" : "kullanmak için karakterine tıkla";
+        Bildirim.Goster($"Oyuncu {sahip}: {Yetenekler.Ad(y)} seçildi, {nasil}");
+    }
+
     public void SecimiIptalEt()
     {
-        bool vardi = seciliKart != null;
+        bool vardi = seciliKart != null || seciliYetenekSahibi != 0;
         seciliKart = null;
+        seciliYetenekSahibi = 0;
         seciliGorunum = null;
         yonelim = Yonelim.Yatay;
         if (vardi) KartSecildi?.Invoke();

@@ -22,6 +22,8 @@ public class SavasGorseli : MonoBehaviour
     public Color oyuncu2Rengi = new Color(1f, 0.25f, 0.2f, 1f);
     public Color alanRengi = new Color(1f, 0.5f, 0.1f, 0.5f);
     public Color yildirimRengi = new Color(1f, 0.95f, 0.2f, 0.55f);
+    public Color girdapRengi = new Color(0.6f, 0.25f, 1f, 0.45f);
+    public Color pelerinRengi = new Color(0.55f, 0.95f, 1f, 0.5f);
     public float yaziSuresi = 1.3f;
     public float isinSuresi = 1.0f;
     public float isinUcusSuresi = 0.22f;   // ışının nişancıdan bitiş noktasına varması
@@ -127,6 +129,7 @@ public class SavasGorseli : MonoBehaviour
     private static string Durumlar(OyuncuDurumu o, string ayrac)
     {
         var d = new List<string>();
+        if (o.PelerinAktif) d.Add("Pelerin");
         if (o.YansiticiAktif) d.Add("Yansıtıcı");
         if (o.ManaKalkaniAktif) d.Add("Mana Kalkanı");
         if (o.DeliciHak > 0) d.Add($"Delici x{o.DeliciHak}");
@@ -200,6 +203,11 @@ public class SavasGorseli : MonoBehaviour
             sb.Append($"{CanKalkan(o)}\n");
             string durum = Durumlar(o, "\n");
             if (durum.Length > 0) sb.Append($"<size=80%>{durum}</size>\n");
+            if (o.Yetenek != AktifYetenek.Yok)
+            {
+                string hazir = o.YetenekBeklemesi > 0 ? $"<color=#FFB060>{o.YetenekBeklemesi} tur sonra</color>" : "<color=#8CFF9E>hazır</color>";
+                sb.Append($"<size=80%>{Yetenekler.Ad(o.Yetenek)}: {hazir}</size>\n");
+            }
             sb.Append("\n");
         }
         panelYazisi.text = sb.ToString();
@@ -224,6 +232,29 @@ public class SavasGorseli : MonoBehaviour
             KareCiz(t.Kare, renk, 0.016f);
         }
         foreach (Hamle g in mac.BekleyenGecikmeliler) KareCiz(g.Hedef, yildirimRengi, 0.017f);
+
+        // Kozmik Girdap: nabız gibi atan mor alan, merkezi daha koyu; rakip yakalanınca daha parlak
+        float nabiz = 0.75f + 0.25f * Mathf.Sin(Time.time * 5f);
+        foreach (Girdap g in mac.Girdaplar)
+        {
+            Color c = girdapRengi;
+            c.a *= nabiz * (g.Isaretli ? 1.5f : 1f);
+            foreach (Koordinat k in g.Kareler) KareCiz(k, c, 0.018f);
+            Color merkez = c;
+            merkez.a = Mathf.Min(1f, c.a + 0.25f);
+            KareCiz(g.Merkez, merkez, 0.019f);
+        }
+
+        // Taktiksel Pelerin: açıkken piyonun altında hafif ışıltı
+        for (int no = 1; no <= 2; no++)
+        {
+            if (!gm.OyuncuGetir(no).PelerinAktif) continue;
+            GridMovement p = gm.PiyonGetir(no);
+            if (p == null) continue;
+            Color c = pelerinRengi;
+            c.a *= 0.6f + 0.4f * Mathf.Sin(Time.time * 4f);
+            KareCiz(p.Konum, c, 0.021f);
+        }
     }
 
     private void KareCiz(Koordinat k, Color renk, float ek)
@@ -390,6 +421,32 @@ public class SavasGorseli : MonoBehaviour
                 case OlayTipi.Atis:
                     IsinCiz(e);
                     break;
+                case OlayTipi.YetenekKullanildi:
+                    if (e.Hamle != null)
+                        Yazi(Ust(), Yetenekler.Ad(e.Hamle.Yetenek), Color.Lerp(Renk(e.KaynakNo), Color.white, 0.5f), 1.05f);
+                    if (e.Kareler != null)
+                    {
+                        Color c = girdapRengi;
+                        c.a = 0.8f;
+                        ParlamaEkle(e.Kareler, c, null, 0f, 0.7f);
+                    }
+                    break;
+                case OlayTipi.PelerinEngelledi:
+                    Yazi(Ust(), "PELERİN", new Color(0.55f, 0.95f, 1f), 1.1f);
+                    break;
+                case OlayTipi.GirdapIsaretledi:
+                    Yazi(Ust(), "GİRDAP!", Mor, 1.15f);
+                    break;
+                case OlayTipi.GirdapIsinladi:
+                    {
+                        Color c = girdapRengi;
+                        c.a = 0.9f;
+                        var iki = new List<Koordinat> { e.Kare };
+                        if (e.Kareler != null) iki.AddRange(e.Kareler);
+                        ParlamaEkle(iki, c, e.Kare, 0f, 1f);
+                        Yazi(Ust(), "IŞINLANDI", Mor, 1.1f);
+                        break;
+                    }
             }
         }
     }

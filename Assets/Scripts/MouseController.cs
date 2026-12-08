@@ -75,6 +75,24 @@ public class MouseController : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit kareHit, 100f, gridLayer))
             tiklananKare = GridManager.instance.DunyadanKoordinat(kareHit.point);
 
+        if (YetenekSeciliMi)
+        {
+            int sahip = CardManager.instance.seciliYetenekSahibi;
+            AktifYetenek y = gm.KuyrukGetir(sahip).Oyuncu.Yetenek;
+            if (!Yetenekler.HedefGerekir(y))
+            {
+                Koordinat sanal = gm.KuyrukGetir(sahip).SanalKonum;
+                bool kendine = (tiklananPiyon != null && tiklananPiyon.oyuncuNo == sahip) ||
+                               (tiklananKare.HasValue && tiklananKare.Value == sanal);
+                if (kendine) YetenegiHedefle(sanal);
+                else Bildirim.Goster($"{Yetenekler.Ad(y)} kendine kullanılır: karakterine tıkla", new Color(1f, 0.8f, 0.4f));
+                return;
+            }
+            Koordinat? merkez = tiklananPiyon != null ? tiklananPiyon.Konum : tiklananKare;
+            if (merkez.HasValue) YetenegiHedefle(merkez.Value);
+            return;
+        }
+
         if (KartSeciliMi)
         {
             CardData secili = CardManager.instance.seciliKart;
@@ -110,10 +128,11 @@ public class MouseController : MonoBehaviour
 
     public void SagTik()
     {
-        if (KartSeciliMi)
+        if (KartSeciliMi || YetenekSeciliMi)
         {
+            bool yetenek = YetenekSeciliMi;
             KartSeciminiIptalEt();
-            Bildirim.Goster("Kart seçimi iptal edildi");
+            Bildirim.Goster(yetenek ? "Yetenek seçimi iptal edildi" : "Kart seçimi iptal edildi");
             return;
         }
         GeriAl();
@@ -206,6 +225,35 @@ public class MouseController : MonoBehaviour
         return sonuc;
     }
 
+    public bool YetenekSeciliMi => CardManager.instance != null && CardManager.instance.YetenekSeciliMi;
+
+    public EklemeSonucu YetenegiHedefle(Koordinat hedef)
+    {
+        if (!YetenekSeciliMi) return EklemeSonucu.YetenekHazirDegil;
+        int no = CardManager.instance.seciliYetenekSahibi;
+        sonIslemYapanOyuncu = no;
+        OyuncuKuyrugu kuyruk = gm.KuyrukGetir(no);
+        string ad = Yetenekler.Ad(kuyruk.Oyuncu.Yetenek);
+
+        EklemeSonucu sonuc = kuyruk.YetenekEkle(gm.Mac.Harita, hedef);
+        switch (sonuc)
+        {
+            case EklemeSonucu.Eklendi:
+                CardManager.instance.SecimiIptalEt();
+                gm.KuyrukGuncellendi();
+                Bildirim.Goster($"{ad} kuyruğa eklendi");
+                break;
+            case EklemeSonucu.YetenekHazirDegil:
+                Bildirim.Goster($"{ad} şu an kullanılamaz", new Color(1f, 0.6f, 0.2f));
+                KartSeciminiIptalEt();
+                break;
+            default:
+                Bildirim.Goster("Girdap haritaya tam sığmalı ve merkezi üzerinde durulabilen bir kare olmalı", new Color(1f, 0.8f, 0.4f));
+                break;
+        }
+        return sonuc;
+    }
+
     public void KartSeciminiIptalEt()
     {
         if (CardManager.instance != null) CardManager.instance.SecimiIptalEt();
@@ -228,7 +276,8 @@ public class MouseController : MonoBehaviour
 
         Color renk = no == 1 ? geriAlRengiOyuncu1 : geriAlRengiOyuncu2;
         GeriAlIsareti.Goster(GridManager.instance.DunyaKonumu(silinen.Hedef), renk);
-        string ne = silinen.Tip == HamleTipi.Kart ? KartAdi(silinen.Kart) : "hareket";
+        string ne = silinen.Tip == HamleTipi.Kart ? KartAdi(silinen.Kart)
+            : silinen.Tip == HamleTipi.Yetenek ? Yetenekler.Ad(silinen.Yetenek) : "hareket";
         Bildirim.Goster($"Geri alındı: Oyuncu {no}, {ne}", renk);
         return silinen;
     }

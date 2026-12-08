@@ -22,6 +22,7 @@ public class GorselGeriBildirim : MonoBehaviour
     public Color hedefRengi = new Color(1f, 0.85f, 0.2f, 0.40f);
     public Color alanRengi = new Color(1f, 0.25f, 0.15f, 0.65f);
     public Color kalintiRengi = new Color(0.65f, 0.3f, 1f, 0.6f);
+    public Color girdapRengi = new Color(0.6f, 0.25f, 1f, 0.6f);
     public Color ulasilamazRengi = new Color(1f, 0.35f, 0.3f, 0.22f);
     public Color nisanLazeriRengi = new Color(1f, 0.2f, 0.15f, 0.95f);
     public float nisanLazeriKalinligi = 0.06f;
@@ -127,6 +128,32 @@ public class GorselGeriBildirim : MonoBehaviour
         CardManager cm = CardManager.instance;
         Koordinat? fare = FareKaresi();
 
+        // Aktif yetenek: Pelerin'de kendi karesi, Girdap'ta farenin altında 3x3 önizleme
+        // (geçerliyse mor, haritaya sığmıyor ya da merkez durulamıyorsa soluk kırmızı)
+        if (cm != null && cm.YetenekSeciliMi)
+        {
+            OyuncuKuyrugu ykuyruk = gm.KuyrukGetir(cm.seciliYetenekSahibi);
+            AktifYetenek y = ykuyruk.Oyuncu.Yetenek;
+            if (!Yetenekler.HedefGerekir(y))
+            {
+                KareCiz(ykuyruk.SanalKonum, hedefRengi, 0.01f);
+                HedefKareSayisi = 1;
+                return;
+            }
+            if (!fare.HasValue) return;
+            bool gecerli = Yetenekler.GirdapHedefiGecerli(harita, fare.Value);
+            foreach (Koordinat k in Yetenekler.GirdapAlani(fare.Value))
+            {
+                if (!harita.SinirIcinde(k)) continue;
+                Color c = gecerli ? girdapRengi : ulasilamazRengi;
+                if (gecerli && k == fare.Value) c.a = Mathf.Min(1f, c.a + 0.25f);
+                KareCiz(k, c, 0.02f);
+                AlanKareSayisi++;
+            }
+            NisanUlasiyor = gecerli;
+            return;
+        }
+
         if (cm != null && cm.seciliKart != null)
         {
             int sahip = cm.seciliKartSahibi;
@@ -197,6 +224,14 @@ public class GorselGeriBildirim : MonoBehaviour
         for (int i = 0; i < hamleler.Count; i++)
         {
             Hamle h = hamleler[i];
+            if (h.Tip == HamleTipi.Yetenek)
+            {
+                if (h.Yetenek == AktifYetenek.KozmikGirdap)
+                    foreach (Koordinat k in Yetenekler.GirdapAlani(h.Hedef))
+                        if (harita.SinirIcinde(k)) KareCiz(k, soluk, 0.005f);
+                EtiketCiz(h.Hedef, $"{i + 1}: {Yetenekler.Ad(h.Yetenek)}", renk, no);
+                continue;
+            }
             if (h.Tip != HamleTipi.Kart) continue;
             if (Atis(h.Kart))
             {

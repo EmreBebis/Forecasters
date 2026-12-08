@@ -179,6 +179,12 @@ public class GameManager : MonoBehaviour
         {
             // Aksiyon sonu: Gecikmeli Yıldırım patlar, alanlar silinir
             List<EtkiOlayi> son = Mac.AksiyonSonu();
+            // Kozmik Girdap ışınlaması: piyonlar kural konumuna anında taşınır
+            for (int no = 1; no <= Mac.OyuncuSayisi; no++)
+            {
+                GridMovement piyon = PiyonGetir(no);
+                if (piyon != null && piyon.Konum != Mac.Oyuncu(no).Konum) piyon.Yerlestir(Mac.Oyuncu(no).Konum);
+            }
             if (son.Count > 0)
             {
                 EtkileriBildir(son);

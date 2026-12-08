@@ -19,6 +19,12 @@ namespace Forecasters.Kurallar
         private readonly List<Tuzak> tuzaklar = new List<Tuzak>();
         public IReadOnlyList<Tuzak> Tuzaklar => tuzaklar;
 
+        private readonly List<Girdap> girdaplar = new List<Girdap>();
+        public IReadOnlyList<Girdap> Girdaplar => girdaplar;
+
+        // Bu tick'te konumu değişen oyuncular (Taktiksel Pelerin). Aksiyon sonunda hepsi false.
+        private readonly bool[] konumDegisti = new bool[OyuncuSayisi];
+
         private readonly List<Hamle> gecikmeliler = new List<Hamle>();
         public IReadOnlyList<Hamle> BekleyenGecikmeliler => gecikmeliler;
 
@@ -48,6 +54,11 @@ namespace Forecasters.Kurallar
         private void EtkileriCoz(int tick, Hamle[] hamle, Koordinat[] onceki, bool[] yurudu)
         {
             var darbeler = new List<Darbe>();
+            for (int i = 0; i < OyuncuSayisi; i++) konumDegisti[i] = oyuncular[i].Konum != onceki[i];
+
+            // Aktif yetenekler kendi tick'inde devreye girer
+            for (int i = 0; i < OyuncuSayisi; i++)
+                if (hamle[i] != null && hamle[i].Tip == HamleTipi.Yetenek) YetenekUygula(tick, i, hamle[i]);
 
             // Görsel: bu tick'te hangi kart oynandı
             for (int i = 0; i < OyuncuSayisi; i++)
@@ -119,6 +130,25 @@ namespace Forecasters.Kurallar
                 tuzaklar.RemoveAt(t);
             }
 
+            // e2) Kozmik Girdap: tick sonunda alanda olan ya da içinden geçen rakip işaretlenir.
+            //     Pelerin'li rakip konum değiştirdiği tick'te yakalanmaz.
+            foreach (Girdap g in girdaplar)
+            {
+                if (g.Isaretli) continue;
+                int r = g.SahipNo == 1 ? 1 : 0;
+                OyuncuDurumu rakip = oyuncular[r];
+                bool temas = g.Kareler.Contains(rakip.Konum) ||
+                             (yurudu[r] && g.KurulduguTick < tick && g.Kareler.Contains(onceki[r]));
+                if (!temas) continue;
+                if (PelerinKoruyor(r))
+                {
+                    Olay(tick, OlayTipi.PelerinEngelledi, r + 1, g.SahipNo, 0, rakip.Konum);
+                    continue;
+                }
+                g.Isaretli = true;
+                Olay(tick, OlayTipi.GirdapIsaretledi, r + 1, g.SahipNo, 0, rakip.Konum, kareler: new List<Koordinat>(g.Kareler));
+            }
+
             // f) Hasarlar
             var stunlar = new int[OyuncuSayisi];
             foreach (Darbe d in darbeler) DarbeUygula(tick, d, stunlar);
@@ -129,6 +159,32 @@ namespace Forecasters.Kurallar
 
             OlumKontrol(tick);
         }
+
+        // ---------- Aktif yetenek ----------
+
+        private void YetenekUygula(int tick, int i, Hamle h)
+        {
+            OyuncuDurumu o = oyuncular[i];
+            o.YetenekBeklemesi = Ayarlar.yetenekBeklemesi + 1; // sonraki tur başlarında azalır
+            List<Koordinat> kareler = null;
+            switch (h.Yetenek)
+            {
+                case AktifYetenek.TaktikselPelerin:
+                    o.PelerinAktif = true;
+                    break;
+                case AktifYetenek.KozmikGirdap:
+                    kareler = Yetenekler.GirdapAlani(h.Hedef);
+                    girdaplar.Add(new Girdap
+                    {
+                        SahipNo = i + 1, Merkez = h.Hedef, Kareler = new HashSet<Koordinat>(kareler), KurulduguTick = tick
+                    });
+                    break;
+            }
+            Olay(tick, OlayTipi.YetenekKullanildi, i + 1, i + 1, 0, h.Hedef, kareler: kareler, hamle: h);
+        }
+
+        // Pelerin açık ve oyuncu bu tick'te konum değiştirdi
+        private bool PelerinKoruyor(int i) => oyuncular[i].PelerinAktif && konumDegisti[i];
 
         // ---------- a) Buff ----------
 
@@ -283,6 +339,12 @@ namespace Forecasters.Kurallar
         {
             OyuncuDurumu hedef = oyuncular[d.Hedef];
             OyuncuDurumu kaynak = oyuncular[d.Kaynak];
+            if (PelerinKoruyor(d.Hedef))
+            {
+                // Saldırı hiç değmemiş sayılır: kalkan/yansıtıcı harcanmaz, ek etkiler işlemez
+                Olay(tick, OlayTipi.PelerinEngelledi, d.Hedef + 1, d.Kaynak + 1, d.Miktar, d.Kare, d.Kart);
+                return;
+            }
             int miktar = d.Miktar;
             if (d.Atis && hedef.IzliBonus > 0)
             {
@@ -377,8 +439,20 @@ namespace Forecasters.Kurallar
             SonEtkiler = new List<EtkiOlayi>();
             int tick = ToplamTick;
 
+            for (int i = 0; i < OyuncuSayisi; i++) konumDegisti[i] = false;
+
             if (!Bitti)
             {
+                // Kozmik Girdap: işaretli rakip merkeze ışınlanır (Gecikmeli Yıldırım'dan önce)
+                foreach (Girdap g in girdaplar)
+                {
+                    if (!g.Isaretli) continue;
+                    OyuncuDurumu rakip = oyuncular[g.SahipNo == 1 ? 1 : 0];
+                    Koordinat eski = rakip.Konum;
+                    rakip.Konum = g.Merkez;
+                    Olay(tick, OlayTipi.GirdapIsinladi, rakip.OyuncuNo, g.SahipNo, 0, g.Merkez, kareler: new List<Koordinat> { eski });
+                }
+
                 var stunlar = new int[OyuncuSayisi]; // aksiyon bitti: stun kaydıracak hamle yok
                 foreach (Hamle g in gecikmeliler)
                 {
@@ -397,8 +471,10 @@ namespace Forecasters.Kurallar
 
             gecikmeliler.Clear();
             alanlar.Clear();
+            girdaplar.Clear();
             foreach (OyuncuDurumu o in oyuncular)
             {
+                o.PelerinAktif = false;
                 o.YansiticiAktif = false;
                 o.ManaKalkaniAktif = false;
                 o.IzliBonus = 0;

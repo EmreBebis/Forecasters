@@ -16,6 +16,17 @@ namespace Forecasters.Kurallar
         // Oyuncunun karakteri; Tumu = sınıf kısıtı yok (karakter seçilmemiş)
         public CardData.KarakterSinifi Karakter { get; set; } = CardData.KarakterSinifi.Tumu;
 
+        // ---------- Aktif yetenek ----------
+
+        public AktifYetenek Yetenek => Yetenekler.Karakterin(Karakter);
+
+        // Yeteneğin yeniden hazır olmasına kalan tur (0 = hazır)
+        public int YetenekBeklemesi { get; set; }
+        public bool YetenekHazir => Yetenek != AktifYetenek.Yok && YetenekBeklemesi == 0;
+
+        // Taktiksel Pelerin: aksiyon sonuna kadar konum değiştirdiği tick'lerde hasar almaz
+        public bool PelerinAktif { get; set; }
+
         public int Ap { get; private set; }
         public int ApTavani { get; }
         public int TurBasiAp { get; }

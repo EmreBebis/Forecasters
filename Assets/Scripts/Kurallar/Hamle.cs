@@ -3,7 +3,8 @@ namespace Forecasters.Kurallar
     public enum HamleTipi
     {
         Hareket,  // Kartsız temel hareket (1 kare)
-        Kart      // Bir kartın oynanması
+        Kart,     // Bir kartın oynanması
+        Yetenek   // Karakterin aktif yeteneği (AP'siz, 1 tick)
     }
 
     // Hazırlık aşamasında kuyruğa eklenen tek bir hamle. Her hamle aksiyonda 1 tick sürer (GDD 3.2).
@@ -26,8 +27,13 @@ namespace Forecasters.Kurallar
         // Duvar / hat gibi alanların yönü
         public Yonelim Yonelim { get; }
 
-        private Hamle(HamleTipi tip, int oyuncuNo, int apBedeli, Koordinat baslangic, Koordinat hedef, Koordinat sonKonum, CardData kart, Yonelim yonelim)
+        // Yetenek hamlesiyse kullanılan yetenek
+        public AktifYetenek Yetenek { get; }
+
+        private Hamle(HamleTipi tip, int oyuncuNo, int apBedeli, Koordinat baslangic, Koordinat hedef, Koordinat sonKonum, CardData kart, Yonelim yonelim,
+            AktifYetenek yetenek = AktifYetenek.Yok)
         {
+            Yetenek = yetenek;
             SonKonum = sonKonum;
             Yonelim = yonelim;
             Tip = tip;
@@ -48,10 +54,17 @@ namespace Forecasters.Kurallar
             return new Hamle(HamleTipi.Kart, oyuncuNo, kart.apBedeli, baslangic, hedef, sonKonum, kart, yonelim);
         }
 
+        // Yetenek konumu değiştirmez; hedef Girdap merkezi (Pelerin'de kendi karesi)
+        public static Hamle YetenekKullan(int oyuncuNo, AktifYetenek yetenek, Koordinat baslangic, Koordinat hedef)
+        {
+            return new Hamle(HamleTipi.Yetenek, oyuncuNo, 0, baslangic, hedef, baslangic, null, Yonelim.Yatay, yetenek);
+        }
+
         public bool KonumDegistirir => SonKonum != Baslangic;
 
         public override string ToString()
         {
+            if (Tip == HamleTipi.Yetenek) return $"Oyuncu {OyuncuNo}: {Yetenekler.Ad(Yetenek)} -> {Hedef}";
             return Tip == HamleTipi.Kart
                 ? $"Oyuncu {OyuncuNo}: {(Kart != null ? Kart.kartAdi : "Kart")} -> {Hedef}"
                 : $"Oyuncu {OyuncuNo}: Hareket {Baslangic} -> {Hedef}";

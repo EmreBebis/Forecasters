@@ -64,7 +64,7 @@ public class KuyrukSeridi : MonoBehaviour
             yuvarlaklar[i].gameObject.SetActive(var);
             if (!var) continue;
             Hamle h = hamleler[i];
-            yuvarlaklar[i].color = h.Tip == HamleTipi.Kart ? renk : Color.Lerp(renk, Color.white, 0.45f);
+            yuvarlaklar[i].color = h.Tip != HamleTipi.Hareket ? renk : Color.Lerp(renk, Color.white, 0.45f);
             yuvarlaklar[i].GetComponentInChildren<TextMeshProUGUI>().text = Kisaltma(h);
         }
         GosterilenSayi = hamleler.Count;
@@ -80,7 +80,7 @@ public class KuyrukSeridi : MonoBehaviour
             if (dz > 0) return "↑";
             return "↓";
         }
-        string ad = CardManager.KartAdi(h.Kart);
+        string ad = h.Tip == HamleTipi.Yetenek ? Yetenekler.Ad(h.Yetenek) : CardManager.KartAdi(h.Kart);
         string[] kelimeler = ad.Split(' ');
         string k = kelimeler.Length > 1 ? $"{kelimeler[0][0]}{kelimeler[1][0]}" : ad.Substring(0, Mathf.Min(2, ad.Length));
         return k.ToUpperInvariant();

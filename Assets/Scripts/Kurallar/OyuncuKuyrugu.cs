@@ -10,7 +10,8 @@ namespace Forecasters.Kurallar
         HedefHaritaDisi,
         KartYok,
         GecersizHedef,    // Kartın menzil/hedef kuralına uymuyor
-        SinifUyumsuz      // Kart oyuncunun karakterine ait değil
+        SinifUyumsuz,     // Kart oyuncunun karakterine ait değil
+        YetenekHazirDegil // Yetenek yok, bekleme süresinde ya da bu tur zaten kuyrukta
     }
 
     // Bir oyuncunun hazırlık aşamasında kurduğu gizli hamle kuyruğu (GDD 2.2, 3.2).
@@ -55,6 +56,29 @@ namespace Forecasters.Kurallar
 
             Koordinat son = HedefKurallari.SonrakiKonum(harita, kart, baslangic, hedef);
             hamleler.Add(Hamle.KartOyna(Oyuncu.OyuncuNo, kart, baslangic, hedef, son, yonelim));
+            return EklemeSonucu.Eklendi;
+        }
+
+        public bool YetenekKuyrukta
+        {
+            get
+            {
+                foreach (Hamle h in hamleler) if (h.Tip == HamleTipi.Yetenek) return true;
+                return false;
+            }
+        }
+
+        // Aktif yetenek: AP'siz, turda bir kez. Pelerin'de hedef yok (son konum), Girdap'ta 3x3 merkezi.
+        public EklemeSonucu YetenekEkle(Harita harita, Koordinat hedef)
+        {
+            if (!Oyuncu.YetenekHazir || YetenekKuyrukta) return EklemeSonucu.YetenekHazirDegil;
+            AktifYetenek y = Oyuncu.Yetenek;
+            Koordinat baslangic = SanalKonum;
+            if (!Yetenekler.HedefGerekir(y)) hedef = baslangic;
+            if (!harita.SinirIcinde(hedef)) return EklemeSonucu.HedefHaritaDisi;
+            if (y == AktifYetenek.KozmikGirdap && !Yetenekler.GirdapHedefiGecerli(harita, hedef)) return EklemeSonucu.GecersizHedef;
+
+            hamleler.Add(Hamle.YetenekKullan(Oyuncu.OyuncuNo, y, baslangic, hedef));
             return EklemeSonucu.Eklendi;
         }
 
