@@ -1,0 +1,231 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Forecasters.Kurallar;
+using UnityEngine;
+using Random = System.Random;
+
+namespace Forecasters.Simulasyon
+{
+    public class SimKarakter
+    {
+        public CardData.KarakterSinifi Sinif;
+        public List<CardData> Deste;
+        public string Ad => Karakterler.Ad(Sinif);
+    }
+
+    // Kaydedilen öğrenilmiş bilgi (değer modeli + rakip modeli + öğrenme geçmişi)
+    [Serializable]
+    public class OgrenilmisBilgi
+    {
+        public DegerModeli deger = new DegerModeli();
+        public RakipModeli rakip = new RakipModeli();
+        public int egitimMaci;
+        public List<EgriNoktasi> egri = new List<EgriNoktasi>();
+    }
+
+    [Serializable]
+    public class EgriNoktasi
+    {
+        public int egitimMaci;
+        public double rastgeleyeKarsi;    // kazanma oranı
+        public double egitimsizeKarsi;
+    }
+
+    public class Simulator
+    {
+        public OgrenilmisBilgi Bilgi = new OgrenilmisBilgi();
+        public OyunAyarlari Ayar;
+        public List<SimKarakter> Karakterler = new List<SimKarakter>();
+        public BotAyarlari Bot = new BotAyarlari();
+        public int TurSiniri = 60;
+        private readonly Random rng = new Random();
+
+        private OgrenenBot YeniBot(string ad, bool ogren, OgrenilmisBilgi b = null)
+        {
+            b = b ?? Bilgi;
+            return new OgrenenBot(ad, b.deger, b.rakip, new BotAyarlari
+            {
+                AdayPlan = Bot.AdayPlan, RakipTahmini = Bot.RakipTahmini, Sicaklik = Bot.Sicaklik, Temkin = Bot.Temkin, Ogren = ogren
+            });
+        }
+
+        public MacSonucu Oyna(SimKarakter a, IBeyin ba, SimKarakter b, IBeyin bb, int tohum) =>
+            MacKosucu.Oyna(HaritaUretici.Uret(tohum, Ayar.harita),
+                new OyuncuKurulumu { Karakter = a.Sinif, Deste = a.Deste, Beyin = ba },
+                new OyuncuKurulumu { Karakter = b.Sinif, Deste = b.Deste, Beyin = bb }, Ayar, tohum, TurSiniri);
+
+        // Self-play: iki öğrenen bot aynı modeli paylaşır, ikisi de öğrenir
+        public MacSonucu EgitimMaci()
+        {
+            SimKarakter a = Karakterler[rng.Next(Karakterler.Count)], b = Karakterler[rng.Next(Karakterler.Count)];
+            MacSonucu s = Oyna(a, YeniBot("E1", true), b, YeniBot("E2", true), rng.Next());
+            Bilgi.egitimMaci++;
+            return s;
+        }
+
+        // Öğrenme eğrisi: eğitilmiş bot (öğrenmeden) rastgele bota ve hiç eğitilmemiş bota karşı
+        public EgriNoktasi EgriOlc(int macSayisi)
+        {
+            var egitimsiz = new OgrenilmisBilgi();
+            int rastgeleG = 0, egitimsizG = 0;
+            for (int i = 0; i < macSayisi; i++)
+            {
+                SimKarakter a = Karakterler[i % Karakterler.Count], b = Karakterler[(i / Karakterler.Count) % Karakterler.Count];
+                bool tersine = i % 2 == 1;
+                int tohum = rng.Next();
+                MacSonucu s1 = tersine ? Oyna(b, new RastgeleBot(), a, YeniBot("T", false), tohum) : Oyna(a, YeniBot("T", false), b, new RastgeleBot(), tohum);
+                if (s1.Kazanan == (tersine ? 2 : 1)) rastgeleG++;
+                MacSonucu s2 = tersine ? Oyna(b, YeniBot("Y", false, egitimsiz), a, YeniBot("T", false), tohum) : Oyna(a, YeniBot("T", false), b, YeniBot("Y", false, egitimsiz), tohum);
+                if (s2.Kazanan == (tersine ? 2 : 1)) egitimsizG++;
+            }
+            var n = new EgriNoktasi
+            {
+                egitimMaci = Bilgi.egitimMaci, rastgeleyeKarsi = rastgeleG / (double)macSayisi, egitimsizeKarsi = egitimsizG / (double)macSayisi
+            };
+            Bilgi.egri.Add(n);
+            return n;
+        }
+
+        // Denge değerlendirmesi için tek maç: iki taraf da eğitilmiş bot, öğrenme kapalı
+        public MacSonucu DegerlendirmeMaci(SimKarakter a, SimKarakter b, int tohum) =>
+            Oyna(a, YeniBot("D1", false), b, YeniBot("D2", false), tohum);
+
+        public string Kaydet() => JsonUtility.ToJson(Bilgi, true);
+
+        public void Yukle(string json)
+        {
+            Bilgi = string.IsNullOrEmpty(json) ? new OgrenilmisBilgi() : JsonUtility.FromJson<OgrenilmisBilgi>(json) ?? new OgrenilmisBilgi();
+        }
+    }
+
+    // Değerlendirme maçlarının sonuçlarını toplar ve rapor yazar
+    public class Degerlendirme
+    {
+        private class Eslesme { public int A, B, Berabere, Mac; }
+
+        private readonly Dictionary<string, Eslesme> eslesmeler = new Dictionary<string, Eslesme>();
+        private readonly Dictionary<string, KartIstatistigi> kartlar = new Dictionary<string, KartIstatistigi>();
+        private int mac, toplamTur, daralma, turSiniri, birinciKazandi, ikinciKazandi;
+        private readonly int[] verilenHasar = new int[2];
+
+        public void Ekle(SimKarakter p1, SimKarakter p2, MacSonucu s)
+        {
+            mac++;
+            toplamTur += s.TurSayisi;
+            if (s.KopanHalka > 0) daralma++;
+            if (s.TurSiniri) turSiniri++;
+            if (s.Kazanan == 1) birinciKazandi++;
+            if (s.Kazanan == 2) ikinciKazandi++;
+
+            // Eşleşme anahtarı alfabetik; A = anahtardaki ilk karakter
+            bool sirali = string.CompareOrdinal(p1.Ad, p2.Ad) <= 0;
+            string anahtar = sirali ? $"{p1.Ad} - {p2.Ad}" : $"{p2.Ad} - {p1.Ad}";
+            if (!eslesmeler.TryGetValue(anahtar, out Eslesme e)) eslesmeler[anahtar] = e = new Eslesme();
+            e.Mac++;
+            if (s.Kazanan == 0) e.Berabere++;
+            else if ((s.Kazanan == 1) == sirali) e.A++;
+            else e.B++;
+
+            foreach (KartIstatistigi k in s.Kartlar.Values)
+            {
+                if (!kartlar.TryGetValue(k.Ad, out KartIstatistigi t)) kartlar[k.Ad] = t = new KartIstatistigi { Ad = k.Ad, Sahip = k.Sahip };
+                t.Oynanma += k.Oynanma;
+                t.Hasar += k.Hasar;
+                t.ApToplam += k.ApToplam;
+            }
+        }
+
+        // %95 Wilson güven aralığı
+        private static (double alt, double ust) Wilson(int basari, int n)
+        {
+            if (n == 0) return (0, 1);
+            double z = 1.96, p = basari / (double)n, z2 = z * z;
+            double merkez = (p + z2 / (2 * n)) / (1 + z2 / n);
+            double pay = z * Math.Sqrt(p * (1 - p) / n + z2 / (4.0 * n * n)) / (1 + z2 / n);
+            return (merkez - pay, merkez + pay);
+        }
+
+        private static string Yuzde(double x) => $"%{x * 100:0}";
+
+        public string Rapor(Simulator sim, IEnumerable<CardData> tumKartlar)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine($"# Simülasyon raporu ({DateTime.Now:yyyy-MM-dd HH:mm})");
+            sb.AppendLine();
+            sb.AppendLine($"Eğitim maçı: {sim.Bilgi.egitimMaci}. Değerlendirme maçı: {mac}. Bot: {sim.Bot.AdayPlan} aday plan, {sim.Bot.RakipTahmini} rakip tahmini, sıcaklık {sim.Bot.Sicaklik}.");
+            sb.AppendLine();
+            sb.AppendLine("Sonuçlar botların oyunundan çıkıyor; kesin hüküm değil, işaret olarak okunmalı.");
+            sb.AppendLine();
+
+            if (sim.Bilgi.egri.Count > 0)
+            {
+                sb.AppendLine("## Öğrenme eğrisi");
+                sb.AppendLine("Eğitilmiş botun kazanma oranı (öğrenmeden). Yükseliyorsa bot öğreniyor.");
+                sb.AppendLine();
+                sb.AppendLine("| Eğitim maçı | Rastgele bota karşı | Eğitimsiz bota karşı |");
+                sb.AppendLine("|---|---|---|");
+                foreach (EgriNoktasi n in sim.Bilgi.egri) sb.AppendLine($"| {n.egitimMaci} | {Yuzde(n.rastgeleyeKarsi)} | {Yuzde(n.egitimsizeKarsi)} |");
+                sb.AppendLine();
+            }
+
+            sb.AppendLine("## Karakter eşleşmeleri");
+            sb.AppendLine("Aynı karakterin kendine karşı maçları taraf dengesini gösterir. Güven aralığı %50'yi içeriyorsa fark anlamlı değildir.");
+            sb.AppendLine();
+            sb.AppendLine("| Eşleşme | Maç | İlk karakter kazanır | %95 aralık | Berabere |");
+            sb.AppendLine("|---|---|---|---|---|");
+            foreach (var kv in eslesmeler.OrderBy(k => k.Key))
+            {
+                Eslesme e = kv.Value;
+                int karar = e.A + e.B;
+                double oran = karar > 0 ? e.A / (double)karar : 0.5;
+                var (alt, ust) = Wilson(e.A, karar);
+                string isaret = alt > 0.5 || ust < 0.5 ? " ⚠" : "";
+                sb.AppendLine($"| {kv.Key} | {e.Mac} | {Yuzde(oran)}{isaret} | {Yuzde(alt)}-{Yuzde(ust)} | {e.Berabere} |");
+            }
+            sb.AppendLine();
+
+            sb.AppendLine("## Maç akışı");
+            int kararli = birinciKazandi + ikinciKazandi;
+            sb.AppendLine($"- Ortalama maç süresi: {(mac > 0 ? toplamTur / (double)mac : 0):0.0} tur");
+            sb.AppendLine($"- Daralmanın en az bir halka kopardığı maçlar: {Yuzde(mac > 0 ? daralma / (double)mac : 0)}");
+            sb.AppendLine($"- Tur sınırına ({sim.TurSiniri}) takılan maçlar: {Yuzde(mac > 0 ? turSiniri / (double)mac : 0)}");
+            var (ta, tu) = Wilson(birinciKazandi, kararli);
+            sb.AppendLine($"- Doğma tarafı: 1. oyuncu kazanma oranı {Yuzde(kararli > 0 ? birinciKazandi / (double)kararli : 0.5)} (%95: {Yuzde(ta)}-{Yuzde(tu)})");
+            sb.AppendLine();
+
+            sb.AppendLine("## Kartlar");
+            sb.AppendLine("Maç başına oynanma, oynanış başına rakibe geçen hasar (kalkanın emdiği dahil) ve AP başına hasar.");
+            sb.AppendLine("Kendine oynanan kartların (kalkan, buff, hareket) hasarı 0 görünür; onlar için oynanma sıklığına bakın.");
+            sb.AppendLine();
+            sb.AppendLine("| Kart | Sahip | Maç başına oynanma | Oynanış başına hasar | AP başına hasar |");
+            sb.AppendLine("|---|---|---|---|---|");
+            foreach (CardData k in tumKartlar)
+                if (k != null && !kartlar.ContainsKey(k.kartAdi))
+                    kartlar[k.kartAdi] = new KartIstatistigi { Ad = k.kartAdi, Sahip = k.sinifKisitlamasi };
+            foreach (KartIstatistigi k in kartlar.Values.OrderBy(k => k.Sahip).ThenByDescending(k => k.Oynanma))
+            {
+                string sahip = k.Sahip == CardData.KarakterSinifi.Tumu ? "Standard" : Karakterler.Ad(k.Sahip);
+                bool pasif = k.Ad.StartsWith(MacKosucu.YetenekPasifAdi);
+                string oynanma = pasif ? "-" : $"{k.Oynanma / (double)Math.Max(1, mac):0.00}";
+                string basina = pasif ? $"{k.Hasar / (double)Math.Max(1, mac):0.0} / maç" : k.Oynanma > 0 ? $"{k.Hasar / (double)k.Oynanma:0.0}" : "-";
+                string apBasina = !pasif && k.ApToplam > 0 ? $"{k.Hasar / (double)k.ApToplam:0.00}" : "-";
+                string not = !pasif && k.Oynanma == 0 ? " (hiç oynanmadı)" : "";
+                sb.AppendLine($"| {k.Ad}{not} | {sahip} | {oynanma} | {basina} | {apBasina} |");
+            }
+            sb.AppendLine();
+
+            sb.AppendLine("## Botun öğrendikleri");
+            sb.AppendLine("Değer modelinde en etkili özellikler (pozitif = bot bunu iyi sayıyor).");
+            sb.AppendLine();
+            foreach (DegerModeli.Giris g in sim.Bilgi.deger.girisler.OrderBy(g => g.anahtar))
+            {
+                var en = Enumerable.Range(1, g.w.Length - 1).OrderByDescending(i => Math.Abs(g.w[i])).Take(4)
+                    .Select(i => $"{Ozellikler.Adlar[i]} {g.w[i]:+0.00;-0.00}");
+                sb.AppendLine($"- **{g.anahtar}** ({g.macSayisi} maç): {string.Join(", ", en)}");
+            }
+            return sb.ToString();
+        }
+    }
+}

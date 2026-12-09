@@ -124,7 +124,7 @@ namespace Forecasters.Simulasyon
                 if (e.KaynakNo < 1 || e.KaynakNo > 2) continue;
                 if (e.Tip == OlayTipi.KartOynandi && e.Kart != null)
                 {
-                    KartIstatistigi k = Istatistik(s, e.Kart.kartAdi, mac.Oyuncu(e.KaynakNo).Karakter);
+                    KartIstatistigi k = Istatistik(s, e.Kart.kartAdi, e.Kart.sinifKisitlamasi);
                     k.Oynanma++;
                     k.ApToplam += e.Kart.apBedeli;
                 }
@@ -133,7 +133,7 @@ namespace Forecasters.Simulasyon
                     int miktar = e.Miktar + (e.Sonuc != null ? e.Sonuc.KalkanEmdi : 0);
                     s.VerilenHasar[e.KaynakNo - 1] += e.Miktar;
                     string ad = e.Kart != null ? e.Kart.kartAdi : YetenekPasifAdi + " " + Karakterler.Ad(mac.Oyuncu(e.KaynakNo).Karakter);
-                    Istatistik(s, ad, mac.Oyuncu(e.KaynakNo).Karakter).Hasar += miktar;
+                    Istatistik(s, ad, e.Kart != null ? e.Kart.sinifKisitlamasi : mac.Oyuncu(e.KaynakNo).Karakter).Hasar += miktar;
                 }
             }
         }
