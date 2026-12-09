@@ -131,6 +131,9 @@ namespace Forecasters.Kurallar
             SonrakiTurApKesinti = 0;
         }
 
+        // Bütün alanlar değer ya da paylaşılabilir (CardData) olduğu için yüzeysel kopya yeterli
+        public OyuncuDurumu Kopya() => (OyuncuDurumu)MemberwiseClone();
+
         // ---------- Can ve kalkan ----------
 
         // Can üst sınırını aşmadan iyileştirir; gerçekten kazanılan HP döner

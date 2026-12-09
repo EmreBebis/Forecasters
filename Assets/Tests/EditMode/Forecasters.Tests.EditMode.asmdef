@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "Forecasters.Kurallar",
+        "Forecasters.Simulasyon",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

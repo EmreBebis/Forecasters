@@ -29,6 +29,14 @@ namespace Forecasters.Kurallar
             Oyuncu = oyuncu;
         }
 
+        // Hamleler değişmez nesneler: paylaşılır
+        public OyuncuKuyrugu Kopya(OyuncuDurumu oyuncu)
+        {
+            var k = new OyuncuKuyrugu(oyuncu);
+            k.hamleler.AddRange(hamleler);
+            return k;
+        }
+
         // Kuyruk bittiğinde oyuncunun bulunacağı kare (son hamlenin bitiş karesi; kuyruk boşsa gerçek konum)
         public Koordinat SanalKonum => hamleler.Count > 0 ? hamleler[hamleler.Count - 1].SonKonum : Oyuncu.Konum;
 

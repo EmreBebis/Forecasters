@@ -38,6 +38,14 @@ namespace Forecasters.Kurallar
             duvarlar = new Kenar[genislik, uzunluk];
         }
 
+        public Harita Kopya()
+        {
+            var h = new Harita(Genislik, Uzunluk) { KopanHalka = KopanHalka };
+            System.Array.Copy(tipler, h.tipler, tipler.Length);
+            System.Array.Copy(duvarlar, h.duvarlar, duvarlar.Length);
+            return h;
+        }
+
         // Harita daralmasında kopan halka sayısı: kopan kareler oyun alanının dışı sayılır
         public int KopanHalka { get; set; }
 

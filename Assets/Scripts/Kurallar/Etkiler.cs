@@ -221,6 +221,17 @@ namespace Forecasters.Kurallar
         public bool AtislariEngeller;
         public bool Fiziksel; // Kalkan Duvarı: çekilen rakip çarparsa yıkılır
         public readonly bool[] OncekiTemas = new bool[Mac.OyuncuSayisi];
+
+        public AlanEtkisi Kopya()
+        {
+            var a = new AlanEtkisi
+            {
+                SahipNo = SahipNo, Kart = Kart, Kareler = new HashSet<Koordinat>(Kareler), KurulduguTick = KurulduguTick,
+                TickHasari = TickHasari, Stun = Stun, AtislariEngeller = AtislariEngeller, Fiziksel = Fiziksel
+            };
+            System.Array.Copy(OncekiTemas, a.OncekiTemas, OncekiTemas.Length);
+            return a;
+        }
     }
 
     // Rakip basana kadar duran tuzak (Şarapnel Kapanı)
