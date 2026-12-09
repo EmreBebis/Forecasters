@@ -213,7 +213,7 @@ public class GorselGeriBildirim : MonoBehaviour
         foreach (var d in new[] { new Koordinat(1, 0), new Koordinat(-1, 0), new Koordinat(0, 1), new Koordinat(0, -1) })
         {
             var k = new Koordinat(s.X + d.X, s.Z + d.Z);
-            if (!harita.TemelAdimGecerliMi(s, k)) continue;
+            if (!harita.TemelAdimGecerliMi(s, k) || kuyruk.YasakMi(k)) continue;
             Color renk = hareketRengi;
             if (fare.HasValue && fare.Value == k) renk.a = Mathf.Min(1f, renk.a + 0.3f);
             KareCiz(k, renk, 0.01f);

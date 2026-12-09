@@ -150,6 +150,9 @@ public class SavasGorseli : MonoBehaviour
     {
         TextMeshPro y = piyonYazilari[no - 1];
         if (y == null) return;
+        GridMovement piyon = gm.PiyonGetir(no);
+        y.gameObject.SetActive(piyon != null && piyon.gameObject.activeInHierarchy); // düşen piyonun yazısı kalmasın
+        if (!y.gameObject.activeSelf) return;
         OyuncuDurumu o = gm.OyuncuGetir(no);
         string durum = Durumlar(o, ", ");
         y.text = durum.Length > 0 ? $"{CanKalkan(o)}\n<size=75%>{durum}</size>" : CanKalkan(o);
@@ -209,6 +212,13 @@ public class SavasGorseli : MonoBehaviour
                 sb.Append($"<size=80%>{Yetenekler.Ad(o.Yetenek)}: {hazir}</size>\n");
             }
             sb.Append("\n");
+        }
+        int? kalan = gm.Mac.KopmayaKalanTur;
+        if (kalan.HasValue && !gm.Mac.Bitti)
+        {
+            string ne = gm.Mac.KopanHalka == 0 ? "Daralma" : "Sonraki halka";
+            string zaman = kalan.Value <= 0 ? "bu aksiyonun başında" : $"{kalan.Value} tur sonra";
+            sb.Append($"<color=#D8281E><b>{ne}:</b> {zaman}</color>\n");
         }
         panelYazisi.text = sb.ToString();
     }
@@ -420,6 +430,9 @@ public class SavasGorseli : MonoBehaviour
                     break;
                 case OlayTipi.Atis:
                     IsinCiz(e);
+                    break;
+                case OlayTipi.Dustu:
+                    Yazi(Ust(), "DÜŞTÜ", Kirmizi, 1.4f);
                     break;
                 case OlayTipi.YetenekKullanildi:
                     if (e.Hamle != null)
