@@ -11,7 +11,8 @@ namespace Forecasters.Kurallar
         KartYok,
         GecersizHedef,    // Kartın menzil/hedef kuralına uymuyor
         SinifUyumsuz,     // Kart oyuncunun karakterine ait değil
-        YetenekHazirDegil // Yetenek yok, bekleme süresinde ya da bu tur zaten kuyrukta
+        YetenekHazirDegil, // Yetenek yok, bekleme süresinde ya da bu tur zaten kuyrukta
+        SonHamleVar        // Kuyrukta Döne Döne Vurma var: her zaman son hamledir, arkasına hamle eklenemez
     }
 
     // Bir oyuncunun hazırlık aşamasında kurduğu gizli hamle kuyruğu (GDD 2.2, 3.2).
@@ -31,8 +32,12 @@ namespace Forecasters.Kurallar
         // Kuyruk bittiğinde oyuncunun bulunacağı kare (son hamlenin bitiş karesi; kuyruk boşsa gerçek konum)
         public Koordinat SanalKonum => hamleler.Count > 0 ? hamleler[hamleler.Count - 1].SonKonum : Oyuncu.Konum;
 
+        // Döne Döne Vurma her zaman kuyruğun son hamlesidir
+        public bool SonHamleKilitli => hamleler.Count > 0 && hamleler[hamleler.Count - 1].DoneDoneMi;
+
         public EklemeSonucu HareketEkle(Harita harita, Koordinat hedef, int apBedeli)
         {
+            if (SonHamleKilitli) return EklemeSonucu.SonHamleVar;
             Koordinat baslangic = SanalKonum;
             if (!harita.TemelAdimGecerliMi(baslangic, hedef)) return EklemeSonucu.GecersizAdim;
             if (!Oyuncu.ApHarca(apBedeli)) return EklemeSonucu.YetersizAp;
@@ -47,6 +52,7 @@ namespace Forecasters.Kurallar
         {
             if (kart == null) return EklemeSonucu.KartYok;
             if (!HedefKurallari.SinifUygunMu(kart, Oyuncu.Karakter)) return EklemeSonucu.SinifUyumsuz;
+            if (SonHamleKilitli) return EklemeSonucu.SonHamleVar;
 
             Koordinat baslangic = SanalKonum;
             if (!HedefKurallari.HedefGerekir(kart)) hedef = baslangic;
@@ -68,17 +74,21 @@ namespace Forecasters.Kurallar
             }
         }
 
-        // Aktif yetenek: AP'siz, turda bir kez. Pelerin'de hedef yok (son konum), Girdap'ta 3x3 merkezi.
-        public EklemeSonucu YetenekEkle(Harita harita, Koordinat hedef)
+        // Aktif yetenek: AP'siz, turda bir kez. Pelerin'de hedef yok (son konum), Girdap'ta 3x3 merkezi,
+        // Sıçrayış'ta iniş karesi (secenek: 0 balta, 1 kalkan).
+        public EklemeSonucu YetenekEkle(Harita harita, Koordinat hedef, int secenek = 0, EtkiAyarlari ayarlar = null)
         {
             if (!Oyuncu.YetenekHazir || YetenekKuyrukta) return EklemeSonucu.YetenekHazirDegil;
+            if (SonHamleKilitli) return EklemeSonucu.SonHamleVar;
             AktifYetenek y = Oyuncu.Yetenek;
             Koordinat baslangic = SanalKonum;
             if (!Yetenekler.HedefGerekir(y)) hedef = baslangic;
             if (!harita.OyunAlaninda(hedef)) return EklemeSonucu.HedefHaritaDisi;
             if (y == AktifYetenek.KozmikGirdap && !Yetenekler.GirdapHedefiGecerli(harita, hedef)) return EklemeSonucu.GecersizHedef;
+            if (y == AktifYetenek.Sicrayis && !Yetenekler.SicrayisHedefiGecerli(harita, baslangic, hedef, ayarlar ?? new EtkiAyarlari()))
+                return EklemeSonucu.GecersizHedef;
 
-            hamleler.Add(Hamle.YetenekKullan(Oyuncu.OyuncuNo, y, baslangic, hedef));
+            hamleler.Add(Hamle.YetenekKullan(Oyuncu.OyuncuNo, y, baslangic, hedef, secenek));
             return EklemeSonucu.Eklendi;
         }
 

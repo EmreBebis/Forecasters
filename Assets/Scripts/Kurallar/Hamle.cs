@@ -30,6 +30,9 @@ namespace Forecasters.Kurallar
         // Yetenek hamlesiyse kullanılan yetenek
         public AktifYetenek Yetenek { get; }
 
+        // Yetenek seçeneği (Sıçrayış: 0 = balta, 1 = kalkan)
+        public int Secenek { get; private set; }
+
         private Hamle(HamleTipi tip, int oyuncuNo, int apBedeli, Koordinat baslangic, Koordinat hedef, Koordinat sonKonum, CardData kart, Yonelim yonelim,
             AktifYetenek yetenek = AktifYetenek.Yok)
         {
@@ -54,11 +57,14 @@ namespace Forecasters.Kurallar
             return new Hamle(HamleTipi.Kart, oyuncuNo, kart.apBedeli, baslangic, hedef, sonKonum, kart, yonelim);
         }
 
-        // Yetenek konumu değiştirmez; hedef Girdap merkezi (Pelerin'de kendi karesi)
-        public static Hamle YetenekKullan(int oyuncuNo, AktifYetenek yetenek, Koordinat baslangic, Koordinat hedef)
+        // Hedef Girdap merkezi / Sıçrayış iniş karesi (Pelerin'de kendi karesi). Sadece Sıçrayış konum değiştirir.
+        public static Hamle YetenekKullan(int oyuncuNo, AktifYetenek yetenek, Koordinat baslangic, Koordinat hedef, int secenek = 0)
         {
-            return new Hamle(HamleTipi.Yetenek, oyuncuNo, 0, baslangic, hedef, baslangic, null, Yonelim.Yatay, yetenek);
+            Koordinat son = yetenek == AktifYetenek.Sicrayis ? hedef : baslangic;
+            return new Hamle(HamleTipi.Yetenek, oyuncuNo, 0, baslangic, hedef, son, null, Yonelim.Yatay, yetenek) { Secenek = secenek };
         }
+
+        public bool DoneDoneMi => Tip == HamleTipi.Kart && Kart != null && Kart.ozelEtki == OzelEtki.DoneDoneVurma;
 
         public bool KonumDegistirir => SonKonum != Baslangic;
 

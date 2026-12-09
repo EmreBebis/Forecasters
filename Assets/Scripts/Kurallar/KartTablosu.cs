@@ -115,13 +115,14 @@ namespace Forecasters.Kurallar
             { "tumu", CardData.KarakterSinifi.Tumu }, { "hepsi", CardData.KarakterSinifi.Tumu },
             { "buyucu", CardData.KarakterSinifi.Buyucu },
             { "keskinnisanci", CardData.KarakterSinifi.KeskinNisanci }, { "nisanci", CardData.KarakterSinifi.KeskinNisanci },
+            { "muhafiz", CardData.KarakterSinifi.Muhafiz },
         };
 
         private static readonly Dictionary<string, HedefTipi> HedefTipleri = new Dictionary<string, HedefTipi>
         {
             { "kare", HedefTipi.Kare }, { "kendine", HedefTipi.Kendine }, { "bitisik", HedefTipi.Bitisik },
             { "capraz", HedefTipi.Capraz }, { "yon", HedefTipi.Yon }, { "kanca", HedefTipi.Kanca },
-            { "sicrama", HedefTipi.Sicrama }, { "kalinti", HedefTipi.Kalinti },
+            { "sicrama", HedefTipi.Sicrama }, { "kalinti", HedefTipi.Kalinti }, { "ikikare", HedefTipi.IkiKare },
         };
 
         private static readonly Dictionary<string, AlanSekli> Alanlar = new Dictionary<string, AlanSekli>
@@ -152,6 +153,10 @@ namespace Forecasters.Kurallar
             { "manakalkani", OzelEtki.ManaKalkani }, { "delicimuhimmat", OzelEtki.DeliciMuhimmat },
             { "izlimermi", OzelEtki.IzliMermi }, { "korediciatis", OzelEtki.KorEdiciAtis },
             { "isaretfisegi", OzelEtki.IsaretFisegi }, { "kuyrukatisi", OzelEtki.KuyrukAtisi },
+            { "baltafirlatma", OzelEtki.BaltaFirlatma }, { "baltacagir", OzelEtki.BaltaCagir },
+            { "donedonevurma", OzelEtki.DoneDoneVurma }, { "kalkankiran", OzelEtki.KalkanKiran },
+            { "misilleme", OzelEtki.Misilleme }, { "zincirzirh", OzelEtki.ZincirZirh },
+            { "sarsilmaz", OzelEtki.Sarsilmaz }, { "kalkanduvari", OzelEtki.KalkanDuvari },
         };
 
         // Büyük/küçük harf, Türkçe karakter, boşluk ve tire farkını yok sayar

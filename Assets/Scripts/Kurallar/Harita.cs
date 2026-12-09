@@ -105,6 +105,20 @@ namespace Forecasters.Kurallar
             return aDuvar || bDuvar;
         }
 
+        // Yan yana iki kare arasındaki duvarı (iki tarafın kenarını da) kaldırır. Duvar varsa true.
+        public bool ArasindakiDuvariYik(Koordinat a, Koordinat b)
+        {
+            if (!ArasindaDuvarVar(a, b)) return false;
+            Kenar aTarafi, bTarafi;
+            if (b.X > a.X) { aTarafi = Kenar.Dogu; bTarafi = Kenar.Bati; }
+            else if (b.X < a.X) { aTarafi = Kenar.Bati; bTarafi = Kenar.Dogu; }
+            else if (b.Z > a.Z) { aTarafi = Kenar.Kuzey; bTarafi = Kenar.Guney; }
+            else { aTarafi = Kenar.Guney; bTarafi = Kenar.Kuzey; }
+            if (SinirIcinde(a)) duvarlar[a.X, a.Z] &= ~aTarafi;
+            if (SinirIcinde(b)) duvarlar[b.X, b.Z] &= ~bTarafi;
+            return true;
+        }
+
         // Temel hareket: sağ/sol/ileri/geri 1 kare (GDD 3.1). Hedef yürünebilir olmalı ve arada duvar olmamalı.
         public bool TemelAdimGecerliMi(Koordinat nereden, Koordinat nereye)
         {

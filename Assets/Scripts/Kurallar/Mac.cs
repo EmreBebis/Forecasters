@@ -136,8 +136,9 @@ namespace Forecasters.Kurallar
             {
                 zaman[i].Clear();
                 zaman[i].AddRange(kuyruklar[i].Hamleler);
+                SonHamleyiAyir(i); // Döne Döne Vurma son tick'e
                 planSayisi[i] = zaman[i].Count;
-                ToplamTick = Math.Max(ToplamTick, planSayisi[i]);
+                ToplamTick = Math.Max(ToplamTick, kuyruklar[i].Hamleler.Count);
 
                 // Kör / Fişek işaretleri biten hazırlık aşaması içindi
                 oyuncular[i].KorEdildi = false;
@@ -173,6 +174,7 @@ namespace Forecasters.Kurallar
                     sersem[i] = hamle[i] == null;
                 }
             }
+            SonHamleyiYerlestir(tick, hamle, sersem);
 
             // 1) Hareketler (temel hareket ve konum değiştiren kartlar)
             for (int i = 0; i < OyuncuSayisi; i++)
@@ -185,12 +187,18 @@ namespace Forecasters.Kurallar
                 Hamle h = hamle[i];
                 if (h == null) continue;
                 bool hareketKarti = h.Tip == HamleTipi.Kart && h.KonumDegistirir;
-                if (h.Tip != HamleTipi.Hareket && !hareketKarti) continue;
+                bool sicrayis = h.Tip == HamleTipi.Yetenek && h.KonumDegistirir;
+                if (h.Tip != HamleTipi.Hareket && !hareketKarti && !sicrayis) continue;
 
                 OyuncuDurumu o = oyuncular[i];
                 if (h.Tip == HamleTipi.Hareket)
                 {
                     if (Harita.TemelAdimGecerliMi(onceki[i], h.Hedef)) o.Konum = h.Hedef;
+                }
+                else if (sicrayis)
+                {
+                    // Sıçrayış: her şeyin üstünden atlar, iniş karesi hâlâ durulabilir olmalı
+                    if (Harita.YurunebilirMi(h.SonKonum)) o.Konum = h.SonKonum;
                 }
                 else if (h.Kart.hedefTipi == HedefTipi.Kalinti)
                 {
@@ -201,7 +209,7 @@ namespace Forecasters.Kurallar
                 {
                     o.Konum = h.SonKonum;
                 }
-                yurudu[i] = o.Konum != onceki[i] && (h.Tip == HamleTipi.Hareket || !Atlar(h.Kart));
+                yurudu[i] = o.Konum != onceki[i] && (h.Tip == HamleTipi.Hareket || (!sicrayis && !Atlar(h.Kart)));
                 olaylar.Add(new TickOlayi(tick, h, onceki[i], o.Konum));
             }
 

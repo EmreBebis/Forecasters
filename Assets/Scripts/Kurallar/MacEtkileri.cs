@@ -39,6 +39,8 @@ namespace Forecasters.Kurallar
             public bool Atis;           // Nişancı silah atışı (İzli bonusu buna eklenir)
             public bool Yansima;        // Yansıtıcı'dan dönen hasar: tekrar yansıtılmaz
             public Koordinat Kare;
+            public bool Pasif;          // Tehdit Alanı / çekme ek hasarı: yansıtılmaz, Misilleme'yi tetiklemez
+            public bool Cekme;          // Döne Döne Vurma: işlerse rakip çekilir
         }
 
         private void Olay(int tick, OlayTipi tip, int etkilenen, int kaynak, int miktar, Koordinat kare, CardData kart = null,
@@ -55,10 +57,16 @@ namespace Forecasters.Kurallar
         {
             var darbeler = new List<Darbe>();
             for (int i = 0; i < OyuncuSayisi; i++) konumDegisti[i] = oyuncular[i].Konum != onceki[i];
+            for (int i = 0; i < OyuncuSayisi; i++) cekilecek[i] = 0;
+            BaltaAlmaKontrol(tick);
 
             // Aktif yetenekler kendi tick'inde devreye girer
             for (int i = 0; i < OyuncuSayisi; i++)
-                if (hamle[i] != null && hamle[i].Tip == HamleTipi.Yetenek) YetenekUygula(tick, i, hamle[i]);
+                if (hamle[i] != null && hamle[i].Tip == HamleTipi.Yetenek)
+                {
+                    YetenekUygula(tick, i, hamle[i]);
+                    if (hamle[i].Yetenek == AktifYetenek.Sicrayis) SicrayisVur(tick, i, hamle[i], darbeler);
+                }
 
             // Görsel: bu tick'te hangi kart oynandı
             for (int i = 0; i < OyuncuSayisi; i++)
@@ -76,6 +84,9 @@ namespace Forecasters.Kurallar
                 if (h == null || h.Tip != HamleTipi.Kart || h.Kart == null) continue;
                 Kur(tick, i, h);
             }
+
+            // b2) Muhafız: Balta Çağır
+            MuhafizKartlari(tick, hamle, darbeler);
 
             // c) Anlık saldırılar (kalıntılar bu tick'in patlamasından önceki haliyle)
             bool patlama = false;
@@ -103,7 +114,7 @@ namespace Forecasters.Kurallar
                 OyuncuDurumu rakip = oyuncular[r];
                 bool temas = alan.Kareler.Contains(rakip.Konum) ||
                              (yurudu[r] && alan.KurulduguTick < tick && alan.Kareler.Contains(onceki[r]));
-                if (temas)
+                if (temas && (alan.TickHasari > 0 || alan.Stun))
                 {
                     bool stun = alan.Stun && (!Ayarlar.alanStunuHerGiriste || !alan.OncekiTemas[r]);
                     darbeler.Add(new Darbe
@@ -149,9 +160,16 @@ namespace Forecasters.Kurallar
                 Olay(tick, OlayTipi.GirdapIsaretledi, r + 1, g.SahipNo, 0, rakip.Konum, kareler: new List<Koordinat>(g.Kareler));
             }
 
+            // e3) Muhafız pasifi: Tehdit Alanı
+            TehditAlani(tick, darbeler);
+
             // f) Hasarlar
             var stunlar = new int[OyuncuSayisi];
             foreach (Darbe d in darbeler) DarbeUygula(tick, d, stunlar);
+
+            // f2) Döne Döne Vurma isabet ettiyse rakip çekilir
+            for (int r = 0; r < OyuncuSayisi; r++)
+                if (cekilecek[r] > 0 && !Bitti && !oyuncular[r].Oldu) Cek(tick, cekilecek[r] - 1, stunlar);
 
             // g) Stun: zaman çizelgesi kayar
             for (int i = 0; i < OyuncuSayisi; i++)
@@ -172,6 +190,8 @@ namespace Forecasters.Kurallar
                 case AktifYetenek.TaktikselPelerin:
                     o.PelerinAktif = true;
                     break;
+                case AktifYetenek.Sicrayis:
+                    break; // vuruş, olay kaydından sonra SicrayisVur ile
                 case AktifYetenek.KozmikGirdap:
                     kareler = Yetenekler.GirdapAlani(h.Hedef);
                     girdaplar.Add(new Girdap
@@ -199,6 +219,9 @@ namespace Forecasters.Kurallar
                 case OzelEtki.YansiticiKalkan: o.YansiticiAktif = true; break;
                 case OzelEtki.ManaKalkani: o.ManaKalkaniAktif = true; break;
                 case OzelEtki.DeliciMuhimmat: o.DeliciHak += Ayarlar.deliciAtisSayisi; break;
+                case OzelEtki.Misilleme: o.MisillemeHasari = kart.bonusHasar; break;
+                case OzelEtki.ZincirZirh: o.ZirhAzaltma = kart.bonusHasar; break;
+                case OzelEtki.Sarsilmaz: o.Sarsilmaz = true; break;
                 default: oldu = false; break;
             }
             if (kart.kalkan > 0)
@@ -232,7 +255,8 @@ namespace Forecasters.Kurallar
                         {
                             SahipNo = i + 1, Kart = kart, Kareler = new HashSet<Koordinat>(kareler), KurulduguTick = tick,
                             TickHasari = kart.tickHasari > 0 ? kart.tickHasari : kart.hasar,
-                            Stun = kart.stunVerir, AtislariEngeller = kart.atislariEngeller
+                            Stun = kart.stunVerir, AtislariEngeller = kart.atislariEngeller,
+                            Fiziksel = kart.ozelEtki == OzelEtki.KalkanDuvari
                         });
                         Olay(tick, OlayTipi.AlanKuruldu, 0, i + 1, 0, h.Hedef, kart, kareler, hamle: h);
                         break;
@@ -277,6 +301,19 @@ namespace Forecasters.Kurallar
             OyuncuDurumu rakip = oyuncular[r];
             Koordinat konum = ben.Konum;
 
+            if (kart.ozelEtki == OzelEtki.DoneDoneVurma)
+            {
+                DoneDoneTopla(tick, i, h, darbeler);
+                return;
+            }
+
+            bool baltaAtisi = kart.ozelEtki == OzelEtki.BaltaFirlatma;
+            if (baltaAtisi && !ben.BaltaElde)
+            {
+                Olay(tick, OlayTipi.BaltaYok, i + 1, i + 1, 0, konum, kart, hamle: h);
+                return;
+            }
+
             if (AtisMi(kart))
             {
                 bool delici = ben.DeliciHak > 0;
@@ -288,6 +325,7 @@ namespace Forecasters.Kurallar
                 // Mermi çarptığı ilk rakipte durur (delici mermi delip geçer, ama vuracak başka rakip yok)
                 int vurus = iz.Kareler.IndexOf(rakip.Konum);
                 if (vurus >= 0 && !delici) iz.KaredeBitir(vurus);
+                if (baltaAtisi) BaltaDussun(tick, i, kart, iz, konum);
                 Olay(tick, OlayTipi.Atis, r + 1, i + 1, vurus >= 0 ? 1 : 0, h.Hedef, kart, new List<Koordinat>(iz.Kareler), hamle: h,
                     noktalar: new List<Nokta>(iz.Noktalar));
                 if (vurus < 0)
@@ -345,14 +383,28 @@ namespace Forecasters.Kurallar
                 Olay(tick, OlayTipi.PelerinEngelledi, d.Hedef + 1, d.Kaynak + 1, d.Miktar, d.Kare, d.Kart);
                 return;
             }
+            bool bitisik = Koordinat.Chebyshev(kaynak.Konum, hedef.Konum) <= 1;
+
+            // Kalkan Kıran: hasardan önce rakibin bütün kalkanları kırılır
+            if (d.Kart != null && d.Kart.ozelEtki == OzelEtki.KalkanKiran && !d.Yansima &&
+                (hedef.Kalkan > 0 || hedef.YansiticiAktif || hedef.ManaKalkaniAktif))
+            {
+                hedef.KalkanKir();
+                hedef.YansiticiAktif = false;
+                hedef.ManaKalkaniAktif = false;
+                Olay(tick, OlayTipi.KalkanlarKirildi, d.Hedef + 1, d.Kaynak + 1, 0, d.Kare, d.Kart);
+            }
+
             int miktar = d.Miktar;
+            // Zincir Zırh: bitişikten gelmeyen hasar azalır
+            if (hedef.ZirhAzaltma > 0 && !bitisik) miktar = Math.Max(0, miktar - hedef.ZirhAzaltma);
             if (d.Atis && hedef.IzliBonus > 0)
             {
                 miktar += hedef.IzliBonus;
                 hedef.IzliBonus = 0;
             }
 
-            HasarSonucu s = HasarKurallari.Uygula(hedef, miktar, Ayarlar, yansitilabilir: !d.Yansima);
+            HasarSonucu s = HasarKurallari.Uygula(hedef, miktar, Ayarlar, yansitilabilir: !d.Yansima && !d.Pasif);
             HasarAlindi(s);
             if (s.Yansitildi)
             {
@@ -366,7 +418,18 @@ namespace Forecasters.Kurallar
             }
 
             Olay(tick, OlayTipi.Hasar, d.Hedef + 1, d.Kaynak + 1, s.HpDustu, d.Kare, d.Kart, sonuc: s);
+
+            // Misilleme: bitişikten vurulan Muhafız saldırana bir kez hasar döndürür
+            if (hedef.MisillemeHasari > 0 && bitisik && !d.Yansima && !d.Pasif && d.Kaynak != d.Hedef && s.Gelen > 0)
+            {
+                int geri = hedef.MisillemeHasari;
+                hedef.MisillemeHasari = 0;
+                Olay(tick, OlayTipi.MisillemeVurdu, d.Kaynak + 1, d.Hedef + 1, geri, kaynak.Konum);
+                DarbeUygula(tick, new Darbe { Kaynak = d.Hedef, Hedef = d.Kaynak, Miktar = geri, Yansima = true, Kare = kaynak.Konum }, stunlar);
+            }
+
             if (d.Yansima) return;
+            if (d.Cekme) cekilecek[d.Hedef] = d.Kaynak + 1;
 
             if (d.Stun) stunlar[d.Hedef]++;
             if (s.KalkanKirildi) stunlar[d.Hedef]++;
@@ -404,7 +467,9 @@ namespace Forecasters.Kurallar
         private void StunUygula(int tick, int i)
         {
             OyuncuDurumu o = oyuncular[i];
+            if (o.Sarsilmaz) return; // Sarsılmaz: stun işlemez
             Olay(tick, OlayTipi.Stun, i + 1, 0, 1, o.Konum);
+            SonHamleStunu(tick, i);
             var z = zaman[i];
             int yer = tick + 1;
             if (yer >= planSayisi[i]) return; // kuyruğu bitmiş: kayacak hamle yok
@@ -444,6 +509,13 @@ namespace Forecasters.Kurallar
 
             if (!Bitti)
             {
+                // Muhafız: yerdeki baltalar döner (yolundaki rakip hasar alır)
+                AksiyonSonuBaltalar(tick, new int[OyuncuSayisi]);
+                OlumKontrol(tick);
+            }
+
+            if (!Bitti)
+            {
                 // Kozmik Girdap: işaretli rakip merkeze ışınlanır (Gecikmeli Yıldırım'dan önce)
                 foreach (Girdap g in girdaplar)
                 {
@@ -477,6 +549,7 @@ namespace Forecasters.Kurallar
             gecikmeliler.Clear();
             alanlar.Clear();
             girdaplar.Clear();
+            MuhafizSifirla();
             foreach (OyuncuDurumu o in oyuncular)
             {
                 o.PelerinAktif = false;

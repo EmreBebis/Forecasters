@@ -13,7 +13,8 @@ namespace Forecasters.Kurallar
         Yon,           // 4 yöndeki bitişik kare sadece yön belirler (koni gibi)
         Kanca,         // 4 yönde düz hattaki ilk engelin dibindeki kare
         Sicrama,       // 4 yönde 2 kare ötedeki yürünebilir kare (arada engel olabilir)
-        Kalinti        // Haritadaki büyü kalıntısı kareleri
+        Kalinti,       // Haritadaki büyü kalıntısı kareleri
+        IkiKare        // 4 yönde düz 2 kare öte: aradaki kare ve hedef yürünebilir, arada duvar yok (Hızlı Adım)
     }
 
     // Kart oynandığında etkilenen alanın şekli
@@ -213,6 +214,13 @@ namespace Forecasters.Kurallar
 
                 case HedefTipi.Kalinti:
                     return kalintilar != null && kalintilar.Contains(hedef);
+
+                case HedefTipi.IkiKare:
+                    {
+                        if (!((Math.Abs(dx) == 2 && dz == 0) || (dx == 0 && Math.Abs(dz) == 2))) return false;
+                        var orta = new Koordinat(konum.X + dx / 2, konum.Z + dz / 2);
+                        return harita.TemelAdimGecerliMi(konum, orta) && harita.TemelAdimGecerliMi(orta, hedef);
+                    }
             }
             return false;
         }
@@ -343,6 +351,8 @@ namespace Forecasters.Kurallar
                     }
 
                 case AlanSekli.Duvar3x1:
+                    // Yön hedefli duvar (Kalkan Duvarı) bakılan yöne dik kurulur
+                    if (kart.hedefTipi == HedefTipi.Yon) yonelim = hedef.X != konum.X ? Yonelim.Dikey : Yonelim.Yatay;
                     for (int s = -1; s <= 1; s++)
                     {
                         if (yonelim == Yonelim.Yatay) Ekle(hedef.X + s, hedef.Z);

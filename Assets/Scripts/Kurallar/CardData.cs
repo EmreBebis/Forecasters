@@ -59,7 +59,7 @@ public class CardData : ScriptableObject
     public enum KartTipi { Saldiri, Savunma, Hareket, OzelYetenek }
     public KartTipi kartTipi;
 
-    public enum KarakterSinifi { Tumu, Buyucu, KeskinNisanci }
+    public enum KarakterSinifi { Tumu, Buyucu, KeskinNisanci, Muhafiz }
     public enum KartKategorisi { CharacterCard, SpecialCard, StandardCard }
     public enum ZeminTipi { Yok, Tuzak, Ates, Zehir, Sarmasik }
 }

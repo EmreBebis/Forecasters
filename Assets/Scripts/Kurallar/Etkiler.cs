@@ -22,7 +22,17 @@ namespace Forecasters.Kurallar
         IzliMermi,        // İsabet ederse aynı aksiyonda bu hedefe sonraki atışa +bonus
         KorEdiciAtis,     // İsabet ederse rakip sonraki hazırlıkta elini göremez
         IsaretFisegi,     // Alandaki rakip sonraki hazırlıkta ilk hamlesini belli eder
-        KuyrukAtisi       // Kuyruğun en son hamlesi olarak planlandıysa +bonus
+        KuyrukAtisi,      // Kuyruğun en son hamlesi olarak planlandıysa +bonus
+
+        // Muhafız
+        BaltaFirlatma,    // Atış: balta durduğu karede kalır, aksiyon sonunda döner (dönüş yolunda hasar)
+        BaltaCagir,       // Yerdeki baltayı hemen çağırır (dönüş yolunda hasar)
+        DoneDoneVurma,    // Kuyruğun son hamlesi; aksiyonun son tick'inde 5x5 vurur, rakibi bitişiğe çeker
+        KalkanKiran,      // İsabette önce rakibin bütün kalkanlarını kırar
+        Misilleme,        // Aksiyon sonuna kadar: bitişikten vurulunca saldırana bonus hasar (bir kez)
+        ZincirZirh,       // Aksiyon sonuna kadar: bitişikten gelmeyen hasar -bonus
+        Sarsilmaz,        // Aksiyon sonuna kadar stun almaz
+        KalkanDuvari      // Önüne 3x1 atış geçirmeyen fiziksel duvar (Döne Döne çekmesi yıkar)
     }
 
     // Etki sayıları: testlere göre değişebilir, Oyun Ayarları'ndan düzenlenir
@@ -38,6 +48,16 @@ namespace Forecasters.Kurallar
 
         // Aktif yetenek: kullanıldığı turdan sonra kaç tur kullanılamaz
         public int yetenekBeklemesi = 2;
+
+        // Muhafız
+        public int tehditHasari = 1;            // Pasif Tehdit Alanı: tick sonunda bitişikteki rakibe
+        public int baltaYokHasarYuzdesi = 50;   // Balta elde değilken balta vuruşları (yumruk), aşağı yuvarlanır
+        public int baltaDonusHasari = 2;        // Balta geri dönerken yolundaki rakibe
+        public int doneDoneMenzili = 2;         // Döne Döne Vurma: Chebyshev (2 = 5x5)
+        public int cekmeEngelHasari = 1;        // Çekilen rakip engeli yıkarsa ek hasar
+        public int sicrayisMenzili = 4;         // Karakterin karesi dahil (4 = en fazla 3 kare)
+        public int sicrayisBaltaHasari = 5;     // 3x3
+        public int sicrayisKalkanHasari = 2;    // 5x5
 
         // Harita daralması (GDD 4.2)
         public DaralmaAyarlari daralma = new DaralmaAyarlari();
@@ -152,7 +172,19 @@ namespace Forecasters.Kurallar
         GirdapIsaretledi, // Rakip girdaba değdi
         GirdapIsinladi,   // Aksiyon sonu: rakip girdabın merkezine (Kare) ışınlandı; Kareler[0] = eski kare
         HaritaDaraldi,    // Aksiyon başı: halka koptu (Kareler); Miktar = kopan halka sayısı
-        Dustu             // Kopan karede kalan oyuncu düştü
+        Dustu,            // Kopan karede kalan oyuncu düştü
+
+        // Muhafız
+        TehditAlani,      // Pasif: tick sonunda bitişikteki rakip (OyuncuNo) hasar aldı (ayrıca Hasar olayı)
+        BaltaDustu,       // Fırlatılan balta Kare'de duruyor
+        BaltaAlindi,      // Muhafız baltayı yerden aldı (Kare)
+        BaltaDondu,       // Balta Kareler yolu boyunca sahibine döndü; Miktar 1 = rakibe değdi
+        Cekildi,          // Rakip Kareler[0]'dan Kare'ye çekildi
+        EngelYikildi,     // Çekme yolundaki duvar(lar) yıkıldı (Kareler)
+        MisillemeVurdu,   // Misilleme saldırana döndü
+        KalkanlarKirildi, // Kalkan Kıran rakibin kalkanlarını kırdı
+        BaltaYok,         // Balta elde değil: Balta Fırlatma boşa gitti ya da vuruş yumrukla yapıldı (Miktar 1 = yumruk)
+        Sicradi           // Sıçrayış: Muhafız Kare'ye indi; Kareler = vuruş alanı; Miktar 1 = balta, 2 = kalkan
     }
 
     // Aksiyon aşamasında olan her şeyin kaydı (sunum katmanı bunları gösterir)
@@ -183,6 +215,7 @@ namespace Forecasters.Kurallar
         public int TickHasari;
         public bool Stun;
         public bool AtislariEngeller;
+        public bool Fiziksel; // Kalkan Duvarı: çekilen rakip çarparsa yıkılır
         public readonly bool[] OncekiTemas = new bool[Mac.OyuncuSayisi];
     }
 

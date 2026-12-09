@@ -27,6 +27,18 @@ namespace Forecasters.Kurallar
         // Taktiksel Pelerin: aksiyon sonuna kadar konum değiştirdiği tick'lerde hasar almaz
         public bool PelerinAktif { get; set; }
 
+        // ---------- Muhafız ----------
+
+        // Balta elde mi; değilse yerde BaltaKaresi'nde durur (aksiyon sonunda kendiliğinden döner)
+        public bool BaltaElde { get; set; } = true;
+        public Koordinat BaltaKaresi { get; set; }
+        public CardData BaltaKarti { get; set; } // baltayı fırlatan kart (dönüş hasarının kaynağı)
+
+        // Kendi tick'inden aksiyon sonuna kadar
+        public int MisillemeHasari { get; set; }   // 0 = kapalı; bir kez tetiklenir
+        public int ZirhAzaltma { get; set; }        // bitişikten gelmeyen hasardan düşülür
+        public bool Sarsilmaz { get; set; }         // stun almaz
+
         public int Ap { get; private set; }
         public int ApTavani { get; }
         public int TurBasiAp { get; }
