@@ -30,6 +30,7 @@ public static class DesteDeposu
                 if (k != null && k.desteler != null)
                 {
                     k.desteler.RemoveAll(d => d == null);
+                    if (EksikKarakterleriTamamla(k)) { koleksiyon = k; Kaydet(); }
                     return k;
                 }
             }
@@ -43,6 +44,21 @@ public static class DesteDeposu
         koleksiyon = yeni;
         Kaydet();
         return yeni;
+    }
+
+    // Sonradan eklenen karakterler (ör. Muhafız) için hiç destesi olmayan karaktere başlangıç destesi eklenir
+    private static bool EksikKarakterleriTamamla(DesteKoleksiyonu k)
+    {
+        OyunVerisi v = OyunVerisi.Yukle();
+        if (v == null) return false;
+        bool eklendi = false;
+        foreach (DesteTanimi t in v.baslangicDesteleri)
+        {
+            if (t == null || k.KarakterDesteleri(t.karakter).Count > 0) continue;
+            k.Ekle(Donustur(t));
+            eklendi = true;
+        }
+        return eklendi;
     }
 
     public static DesteKoleksiyonu BaslangicDesteleri()

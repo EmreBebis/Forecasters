@@ -12,12 +12,12 @@ Yeni kart eklemek:
 Sütunlar (büyük/küçük harf ve Türkçe karakter farkı önemsiz):
 - Kart Sınıfı ........ Standard | Special | Character
 - Kart Adı ........... kartın adı (tabloda tek olmalı)
-- Ait Olduğu Karakter  Tümü | Büyücü | Keskin Nişancı
+- Ait Olduğu Karakter  Tümü | Büyücü | Keskin Nişancı | Muhafız
 - AP ................. kartın AP bedeli
 - Hasar/Etki ......... sayıysa ana hasar; "X" ya da yazı = hasar yok (kartta yazı olarak görünür)
 - Açıklama ........... kart metni
 - Görsel ............. boşsa kart adı; farklıysa PNG adı (ör. Çapraz İlerleme için "Fil")
-- Hedef Tipi ......... Kare | Kendine | Bitişik | Çapraz | Yön | Kanca | Sıçrama | Kalıntı
+- Hedef Tipi ......... Kare | Kendine | Bitişik | Çapraz | Yön | Kanca | Sıçrama | Kalıntı | İki Kare
     Kare     : menzil içindeki herhangi bir kare
     Kendine  : kartı seç, sonra kendi karakterine tıkla
     Bitişik  : 4 yöndeki bitişik kare
@@ -26,6 +26,7 @@ Sütunlar (büyük/küçük harf ve Türkçe karakter farkı önemsiz):
     Kanca    : düz hattaki ilk engelin dibindeki kare
     Sıçrama  : 4 yönde 2 kare ötedeki kare (arada engel olabilir)
     Kalıntı  : haritadaki büyü kalıntısı kareleri
+    İki Kare : 4 yönde düz 2 kare öte, aradaki kare yürünebilir ve duvarsız (Hızlı Adım)
 - Menzil ............. karakterin kendi karesi DAHİL kare sayısı (çapraz adım da 1 kare);
                        ör. 3 = en fazla 2 kare uzağa. Boş/0 = sınırsız
 - Alan Şekli ......... Tek Kare | 2x2 | Koni | Duvar 3x1 | Hat | Sarmaşık Hatları | Mermi Çizgisi |
@@ -43,7 +44,10 @@ Sütunlar (büyük/küçük harf ve Türkçe karakter farkı önemsiz):
 - Stun ............... Evet ise isabet eden rakip sersemler (kuyruğu 1 tick kayar)
 - Atışları Engeller .. Evet ise alan mermi/lazer atışlarını durdurur (Ateş Duvarı)
 - Özel Etki .......... Yok | Yansıtıcı Kalkan | Mana Kalkanı | Delici Mühimmat | İzli Mermi |
-                       Kör Edici Atış | İşaret Fişeği | Kuyruk Atışı
-- Bonus Hasar ........ İzli Mermi'nin sonraki atışa eklediği (+2), Kuyruk Atışı'nın son hamledeki eki (+3)
+                       Kör Edici Atış | İşaret Fişeği | Kuyruk Atışı |
+                       Muhafız: Balta Fırlatma | Balta Çağır | Döne Döne Vurma | Kalkan Kıran |
+                       Misilleme | Zincir Zırh | Sarsılmaz | Kalkan Duvarı
+- Bonus Hasar ........ İzli Mermi'nin sonraki atışa eklediği (+2), Kuyruk Atışı'nın son hamledeki eki (+3),
+                       Misilleme'nin geri dönen hasarı (5), Zincir Zırh'ın azalttığı hasar (2)
 
 '#' ile başlayan satırlar yorumdur.

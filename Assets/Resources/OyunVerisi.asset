@@ -16,3 +16,4 @@ MonoBehaviour:
   baslangicDesteleri:
   - {fileID: 11400000, guid: 8b4df55d993188e448a54ae22a094c7d, type: 2}
   - {fileID: 11400000, guid: 79b35174dccbb1e498d3df2f839b75ac, type: 2}
+  - {fileID: 11400000, guid: 8ccf76495cca13349b1ad638d9aab29f, type: 2}

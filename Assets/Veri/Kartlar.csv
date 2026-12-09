@@ -25,3 +25,13 @@ Special;Mana Kalkanı;Büyücü;1;X;O tur alınan hasarı Can yerine AP havuzund
 Special;İllüzyon Sıçraması;Büyücü;3;X;"Haritadaki ""Büyü Kalıntısı"" zeminlerinden birine anında ışınlanır. Sonrasında o kalıntı yok olur.";;Kalıntı;;Hareket;Hedefe Gider;;;;;;;;;;;
 Special;Kalıntı Patlaması;Büyücü;3;4;"Haritadaki ""Büyü Kalıntısı"" zeminlerini patlatır. Kalıntı karesi ve bitişiğindeki hedefler hasar alır. Kalıntılar silinir.";;Kendine;;Kalıntı Patlaması;Yok;;;;;;;;;;;
 Special;Havalanma;Büyücü;2;X;Karakteri havalandırarak normalde geçilemeyen engellerin veya harita boşluklarının üzerinden 1 Tick içerisinde atlamasını sağlar.;;Sıçrama;;Hareket;Hedefe Gider;;;;;;;;;;;
+Character;Döne Döne Vurma;Muhafız;3;5;"Her zaman sıranın son hamlesidir ve aksiyonun son tick'inde çalışır. Baltayla dönerek etrafındaki 5x5 alana vurur; yakalanan rakip bitişiğine çekilir. Çukurun üstünden atlatır, yoldaki duvarı yıkar (+1 hasar), Tam Blok varsa çekemez.";;Kendine;;Yok;Yok;;;;;;;;;;Döne Döne Vurma;
+Character;Balta Fırlatma;Muhafız;2;4;Baltayı düz çizgide en fazla 3 kare fırlatır, ilk çarptığı rakibe vurur. Balta durduğu karede kalır: üstüne gidersen alırsın, yoksa aksiyon sonunda döner ve yolundaki rakibe 2 hasar verir. Balta elinde değilken balta vuruşları yarı hasar verir.;;Kare;4;Mermi Çizgisi;Yok;;;;;;;;;;Balta Fırlatma;
+Special;Balta Çağır;Muhafız;1;2;Yerdeki baltayı hemen geri çağırır. Balta dönüş yolunda çarptığı rakibe 2 hasar verir.;;Kendine;;Yok;Yok;;;;;;;;;;Balta Çağır;
+Special;Kalkan Darbesi;Muhafız;2;4;Kalkanla bitişikteki kareye vurur ve rakibi sersemletir (Stun).;;Bitişik;;Tek Kare;Yok;;;;;;;;Evet;;;
+Special;Kalkan Kıran;Muhafız;2;3;Bitişikteki kareye vurur. Önce rakibin bütün kalkanlarını (Katmanlı, Yansıtıcı, Mana) kırar, sonra hasar verir.;;Bitişik;;Tek Kare;Yok;;;;;;;;;;Kalkan Kıran;
+Special;Misilleme;Muhafız;1;X;Aksiyon sonuna kadar: bitişikten vurulursan saldırana 5 hasar döner (bir kez).;;Kendine;;Yok;Yok;;;;;;;;;;Misilleme;5
+Special;Zincir Zırh;Muhafız;2;X;Aksiyon sonuna kadar bitişikten gelmeyen her hasar 2 azalır.;;Kendine;;Yok;Yok;;;;;;;;;;Zincir Zırh;2
+Special;Sarsılmaz;Muhafız;2;X;Aksiyon sonuna kadar stun almazsın.;;Kendine;;Yok;Yok;;;;;;;;;;Sarsılmaz;
+Special;Kalkan Duvarı;Muhafız;2;X;Baktığın yönde önüne 3x1 kalkan duvarı kurar. Atışları engeller, içinden yürünebilir. Aksiyon sonunda silinir.;;Yön;;Duvar 3x1;Yok;;;;;;Aksiyon Boyu;;;Evet;Kalkan Duvarı;
+Special;Hızlı Adım;Muhafız;1;X;Tek tick'te düz 2 kare ilerler. Aradaki kare yürünebilir olmalı, duvardan geçemez.;;İki Kare;;Hareket;Hedefe Gider;;;;;;;;;;;
