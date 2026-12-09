@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c405c00e90d50a74b9adfd77fdd24b52, type: 3}
+  m_Name: Soluklan
+  m_EditorClassIdentifier: Forecasters.Kurallar::CardData
+  kartAdi: Soluklan
+  aciklama: "Soluklan\u0131rs\u0131n: an\u0131nda 3 HP iyile\u015Firsin (en fazla can s\u0131n\u0131r\u0131na kadar). Kart\u0131n oynand\u0131\u011F\u0131 tick hareket etmezsin."
+  hasarEtkiYazisi: 3 HP
+  kartGorseli: {fileID: 0}
+  sinifKisitlamasi: 0
+  kategori: 2
+  apBedeli: 2
+  hasar: 0
+  kalkan: 0
+  menzil: 0
+  hedefTipi: 1
+  alanSekli: 10
+  hareketEtkisi: 0
+  yonelimSecilir: 0
+  kalintiBirakir: 0
+  etkiZamani: 0
+  tickHasari: 0
+  stunVerir: 0
+  atislariEngeller: 0
+  ozelEtki: 16
+  bonusHasar: 3
+  stunMiktari: 0
+  apSiler: 0
+  apCalar: 0
+  yansiticiKalkanMi: 0
+  katmanliKalkanMi: 0
+  manaKalkaniMi: 0
+  zeminEtkisiBrakirMi: 0
+  zeminTipi: 0
+  zeminEtkiSuresi: 0
+  rakibiIsaretlerMi: 0
+  rakibiKorEderMi: 0
+  havalanmaSaglarMi: 0
+  sonHamleyseEkstraHasar: 0
+  kartTipi: 1

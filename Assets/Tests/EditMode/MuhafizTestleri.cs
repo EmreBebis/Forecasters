@@ -324,6 +324,23 @@ public class MuhafizTestleri
         Assert.AreEqual(K(2, 0), o1.Konum);
     }
 
+    // ---------- Standard: Soluklan ----------
+
+    [Test]
+    public void Soluklan_Iyilestirir_CanSiniriniAsmaz()
+    {
+        Kur(K(0, 0), K(9, 9));
+        o1.HpDus(5);
+        Ekle(1, Kendine(OzelEtki.Soluklan, 3));
+        var olaylar = TumAksiyonuOyna();
+        Assert.AreEqual(13, o1.Hp);
+        Assert.IsNotNull(olaylar.Find(e => e.Tip == OlayTipi.Iyilesti && e.Miktar == 3));
+
+        Assert.AreEqual(2, o1.Iyiles(3));                // 13 + 3, 15 üst sınır
+        Assert.AreEqual(15, o1.Hp);
+        Assert.AreEqual(0, o1.Iyiles(3));                // dolu canda kazanç yok
+    }
+
     // ---------- Sıçrayış ----------
 
     [Test]

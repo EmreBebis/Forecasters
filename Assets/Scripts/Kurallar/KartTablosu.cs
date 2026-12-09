@@ -156,7 +156,7 @@ namespace Forecasters.Kurallar
             { "baltafirlatma", OzelEtki.BaltaFirlatma }, { "baltacagir", OzelEtki.BaltaCagir },
             { "donedonevurma", OzelEtki.DoneDoneVurma }, { "kalkankiran", OzelEtki.KalkanKiran },
             { "misilleme", OzelEtki.Misilleme }, { "zincirzirh", OzelEtki.ZincirZirh },
-            { "sarsilmaz", OzelEtki.Sarsilmaz }, { "kalkanduvari", OzelEtki.KalkanDuvari },
+            { "sarsilmaz", OzelEtki.Sarsilmaz }, { "soluklan", OzelEtki.Soluklan }, { "kalkanduvari", OzelEtki.KalkanDuvari },
         };
 
         // Büyük/küçük harf, Türkçe karakter, boşluk ve tire farkını yok sayar

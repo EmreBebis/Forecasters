@@ -46,8 +46,10 @@ Sütunlar (büyük/küçük harf ve Türkçe karakter farkı önemsiz):
 - Özel Etki .......... Yok | Yansıtıcı Kalkan | Mana Kalkanı | Delici Mühimmat | İzli Mermi |
                        Kör Edici Atış | İşaret Fişeği | Kuyruk Atışı |
                        Muhafız: Balta Fırlatma | Balta Çağır | Döne Döne Vurma | Kalkan Kıran |
-                       Misilleme | Zincir Zırh | Sarsılmaz | Kalkan Duvarı
+                       Misilleme | Zincir Zırh | Sarsılmaz | Kalkan Duvarı |
+                       Standard: Soluklan
 - Bonus Hasar ........ İzli Mermi'nin sonraki atışa eklediği (+2), Kuyruk Atışı'nın son hamledeki eki (+3),
-                       Misilleme'nin geri dönen hasarı (5), Zincir Zırh'ın azalttığı hasar (2)
+                       Misilleme'nin geri dönen hasarı (5), Zincir Zırh'ın azalttığı hasar (2),
+                       Soluklan'ın iyileştirdiği HP (3)
 
 '#' ile başlayan satırlar yorumdur.

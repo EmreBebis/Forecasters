@@ -406,6 +406,9 @@ public class SavasGorseli : MonoBehaviour
                 case OlayTipi.ApCalindi:
                     Yazi(Ust(), $"{e.Miktar} AP çalındı", Mor, 1f);
                     break;
+                case OlayTipi.Iyilesti:
+                    Yazi(Ust(), e.Miktar > 0 ? $"+{e.Miktar} HP" : "can dolu", new Color(0.45f, 1f, 0.5f), 1.2f);
+                    break;
                 case OlayTipi.Buff:
                     Yazi(Ust(), e.Miktar > 0 ? $"+{e.Miktar} kalkan" : CardManager.KartAdi(e.Kart), Mavi, 1f);
                     break;

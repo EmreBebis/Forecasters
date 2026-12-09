@@ -32,7 +32,10 @@ namespace Forecasters.Kurallar
         Misilleme,        // Aksiyon sonuna kadar: bitişikten vurulunca saldırana bonus hasar (bir kez)
         ZincirZirh,       // Aksiyon sonuna kadar: bitişikten gelmeyen hasar -bonus
         Sarsilmaz,        // Aksiyon sonuna kadar stun almaz
-        KalkanDuvari      // Önüne 3x1 atış geçirmeyen fiziksel duvar (Döne Döne çekmesi yıkar)
+        KalkanDuvari,     // Önüne 3x1 atış geçirmeyen fiziksel duvar (Döne Döne çekmesi yıkar)
+
+        // Standard (yeni değerler sona eklenir: kayıtlı kart dosyaları sayıyla tutar)
+        Soluklan          // Anında HP iyileştirir (miktar: bonus hasar sütunu), can üst sınırını aşmaz
     }
 
     // Etki sayıları: testlere göre değişebilir, Oyun Ayarları'ndan düzenlenir
@@ -150,6 +153,7 @@ namespace Forecasters.Kurallar
         Hasar,            // Miktar = cana geçen; Sonuc ayrıntılı
         Yansitildi,       // Yansıtıcı Kalkan saldırıyı engelledi
         Buff,             // Kalkan/yansıtıcı/mana/delici devreye girdi
+        Iyilesti,         // Miktar = kazanılan HP
         AlanKuruldu,
         TuzakKuruldu,
         TuzakTetiklendi,

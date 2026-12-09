@@ -133,6 +133,15 @@ namespace Forecasters.Kurallar
 
         // ---------- Can ve kalkan ----------
 
+        // Can üst sınırını aşmadan iyileştirir; gerçekten kazanılan HP döner
+        public int Iyiles(int miktar)
+        {
+            if (miktar <= 0 || Oldu) return 0;
+            int once = Hp;
+            Hp = Math.Min(MaxHp, Hp + miktar);
+            return Hp - once;
+        }
+
         public void HpDus(int miktar)
         {
             if (miktar <= 0) return;

@@ -219,6 +219,9 @@ namespace Forecasters.Kurallar
                 case OzelEtki.Misilleme: o.MisillemeHasari = kart.bonusHasar; break;
                 case OzelEtki.ZincirZirh: o.ZirhAzaltma = kart.bonusHasar; break;
                 case OzelEtki.Sarsilmaz: o.Sarsilmaz = true; break;
+                case OzelEtki.Soluklan:
+                    Olay(tick, OlayTipi.Iyilesti, i + 1, i + 1, o.Iyiles(kart.bonusHasar), o.Konum, kart, hamle: h);
+                    return;
                 default: oldu = false; break;
             }
             if (kart.kalkan > 0)
