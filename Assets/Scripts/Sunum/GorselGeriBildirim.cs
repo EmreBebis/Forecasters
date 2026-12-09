@@ -144,7 +144,7 @@ public class GorselGeriBildirim : MonoBehaviour
             bool gecerli = Yetenekler.GirdapHedefiGecerli(harita, fare.Value);
             foreach (Koordinat k in Yetenekler.GirdapAlani(fare.Value))
             {
-                if (!harita.SinirIcinde(k)) continue;
+                if (!harita.OyunAlaninda(k)) continue;
                 Color c = gecerli ? girdapRengi : ulasilamazRengi;
                 if (gecerli && k == fare.Value) c.a = Mathf.Min(1f, c.a + 0.25f);
                 KareCiz(k, c, 0.02f);
@@ -239,7 +239,7 @@ public class GorselGeriBildirim : MonoBehaviour
             {
                 if (h.Yetenek == AktifYetenek.KozmikGirdap)
                     foreach (Koordinat k in Yetenekler.GirdapAlani(h.Hedef))
-                        if (harita.SinirIcinde(k)) KareCiz(k, soluk, 0.005f);
+                        if (harita.OyunAlaninda(k)) KareCiz(k, soluk, 0.005f);
                 EtiketCiz(h.Hedef, $"{i + 1}: {Yetenekler.Ad(h.Yetenek)}", renk, no);
                 continue;
             }

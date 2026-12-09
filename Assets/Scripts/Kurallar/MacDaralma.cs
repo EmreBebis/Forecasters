@@ -93,6 +93,7 @@ namespace Forecasters.Kurallar
             tuzaklar.RemoveAll(t => kume.Contains(t.Kare));
             Olay(tick, OlayTipi.HaritaDaraldi, 0, 0, KopanHalka + 1, default, kareler: kareler);
             KopanHalka++;
+            Harita.KopanHalka = KopanHalka; // kopan halka artık oyun alanının dışı
             SonrakiKopmaTuru = DahaDaralabilir ? TurNo + Daralma.aralik : (int?)null;
 
             foreach (OyuncuDurumu o in oyuncular)

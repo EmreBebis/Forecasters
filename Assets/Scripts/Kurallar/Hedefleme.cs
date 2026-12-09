@@ -143,7 +143,7 @@ namespace Forecasters.Kurallar
                 for (int z = 0; z < harita.Uzunluk; z++)
                 {
                     var k = new Koordinat(x, z);
-                    if (Koordinat.Chebyshev(konum, k) <= kart.menzil - 1) sonuc.Add(k);
+                    if (harita.OyunAlaninda(k) && Koordinat.Chebyshev(konum, k) <= kart.menzil - 1) sonuc.Add(k);
                 }
             return sonuc;
         }
@@ -177,7 +177,7 @@ namespace Forecasters.Kurallar
         // menzil dışına taşan hedef seçilemez. Duvarın yönü bu yüzden hedefin geçerliliğini etkiler.
         public static bool HedefGecerliMi(Harita harita, CardData kart, Koordinat konum, Koordinat hedef, ICollection<Koordinat> kalintilar = null, Yonelim yonelim = Yonelim.Yatay)
         {
-            if (kart == null || !harita.SinirIcinde(hedef)) return false;
+            if (kart == null || !harita.OyunAlaninda(hedef)) return false;
             int dx = hedef.X - konum.X;
             int dz = hedef.Z - konum.Z;
 
@@ -191,7 +191,7 @@ namespace Forecasters.Kurallar
                     if ((kart.alanSekli == AlanSekli.MermiCizgisi || kart.alanSekli == AlanSekli.SekenLazer) && hedef == konum) return false;
                     foreach (Koordinat k in SabitAlan(kart, hedef, yonelim))
                     {
-                        if (!harita.SinirIcinde(k)) return false;
+                        if (!harita.OyunAlaninda(k)) return false;
                         if (kart.menzil > 0 && Koordinat.Chebyshev(konum, k) > kart.menzil - 1) return false;
                     }
                     return true;
@@ -250,7 +250,7 @@ namespace Forecasters.Kurallar
                 while (true)
                 {
                     Koordinat sonraki = Topla(simdiki, yon);
-                    if (!harita.SinirIcinde(sonraki)) break;
+                    if (!harita.OyunAlaninda(sonraki)) break;
                     if (harita.ArasindaDuvarVar(simdiki, sonraki) || harita.KareTipiAl(sonraki) == KareTipi.TamBlok)
                     {
                         if (simdiki != konum && harita.YurunebilirMi(simdiki)) sonuc.Add(simdiki);
@@ -294,7 +294,7 @@ namespace Forecasters.Kurallar
                 Koordinat yon = Fark(hedef, konum);
                 merkez = new Koordinat(konum.X + yon.X * 2, konum.Z + yon.Z * 2);
             }
-            return harita.SinirIcinde(merkez) ? merkez : (Koordinat?)null;
+            return harita.OyunAlaninda(merkez) ? merkez : (Koordinat?)null;
         }
 
         // Hedefe doğru en yakın 8 yön (birim adım)
@@ -317,7 +317,7 @@ namespace Forecasters.Kurallar
             void Ekle(int x, int z)
             {
                 var k = new Koordinat(x, z);
-                if (harita.SinirIcinde(k) && !alan.Contains(k)) alan.Add(k);
+                if (harita.OyunAlaninda(k) && !alan.Contains(k)) alan.Add(k);
             }
 
             switch (kart.alanSekli)
@@ -401,10 +401,10 @@ namespace Forecasters.Kurallar
         {
             if (yonelim == Yonelim.Yatay)
             {
-                int z = ilk.Z + 4 < harita.Uzunluk ? ilk.Z + 4 : ilk.Z - 4;
+                int z = ilk.Z + 4 < harita.Uzunluk - harita.KopanHalka ? ilk.Z + 4 : ilk.Z - 4;
                 return new Koordinat(ilk.X, z);
             }
-            int x = ilk.X + 4 < harita.Genislik ? ilk.X + 4 : ilk.X - 4;
+            int x = ilk.X + 4 < harita.Genislik - harita.KopanHalka ? ilk.X + 4 : ilk.X - 4;
             return new Koordinat(x, ilk.Z);
         }
 
@@ -457,7 +457,7 @@ namespace Forecasters.Kurallar
         // nereden -> nereye geçişte engel var mı (harita dışı, Tam Blok, kenar duvarı)
         public static bool Engelli(Harita harita, Koordinat nereden, Koordinat nereye)
         {
-            if (!harita.SinirIcinde(nereye)) return true;
+            if (!harita.OyunAlaninda(nereye)) return true;
             if (harita.KareTipiAl(nereye) == KareTipi.TamBlok) return true;
             if (Koordinat.Manhattan(nereden, nereye) == 1 && harita.ArasindaDuvarVar(nereden, nereye)) return true;
             return false;
@@ -526,7 +526,7 @@ namespace Forecasters.Kurallar
         {
             return (nereden, nereye) =>
             {
-                if (!harita.SinirIcinde(nereye)) return true;
+                if (!harita.OyunAlaninda(nereye)) return true;
                 if (harita.KareTipiAl(nereye) == KareTipi.TamBlok) return true;
                 if (delici) return false;
                 return Koordinat.Manhattan(nereden, nereye) == 1 && harita.ArasindaDuvarVar(nereden, nereye);

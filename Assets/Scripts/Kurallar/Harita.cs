@@ -38,9 +38,20 @@ namespace Forecasters.Kurallar
             duvarlar = new Kenar[genislik, uzunluk];
         }
 
+        // Harita daralmasında kopan halka sayısı: kopan kareler oyun alanının dışı sayılır
+        public int KopanHalka { get; set; }
+
+        // Kare dizisinin sınırı (kopan halkalar dahil; görseller ve kayıt için)
         public bool SinirIcinde(Koordinat k)
         {
             return k.X >= 0 && k.X < Genislik && k.Z >= 0 && k.Z < Uzunluk;
+        }
+
+        // Oyun alanı: kopan halkalar hariç. Hedefleme, menzil, alan ve atışlar bunu kullanır.
+        public bool OyunAlaninda(Koordinat k)
+        {
+            int h = KopanHalka;
+            return k.X >= h && k.X < Genislik - h && k.Z >= h && k.Z < Uzunluk - h;
         }
 
         public KareTipi KareTipiAl(Koordinat k)
@@ -75,7 +86,7 @@ namespace Forecasters.Kurallar
 
         public bool YurunebilirMi(Koordinat k)
         {
-            return SinirIcinde(k) && tipler[k.X, k.Z] == KareTipi.Normal;
+            return OyunAlaninda(k) && tipler[k.X, k.Z] == KareTipi.Normal;
         }
 
         // Yan yana iki kare arasında (bir tarafın kenarında) duvar var mı?

@@ -89,7 +89,7 @@ namespace Forecasters.Kurallar
 
         public void KalintiEkle(Koordinat k)
         {
-            if (Harita.SinirIcinde(k)) kalintilar.Add(k);
+            if (Harita.OyunAlaninda(k)) kalintilar.Add(k);
         }
 
         // Hazırlıkta oyuncunun planlarken hedefleyebileceği kalıntılar: kendi kuyruğundaki

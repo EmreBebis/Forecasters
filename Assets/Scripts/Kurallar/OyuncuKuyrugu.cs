@@ -50,7 +50,7 @@ namespace Forecasters.Kurallar
 
             Koordinat baslangic = SanalKonum;
             if (!HedefKurallari.HedefGerekir(kart)) hedef = baslangic;
-            if (!harita.SinirIcinde(hedef)) return EklemeSonucu.HedefHaritaDisi;
+            if (!harita.OyunAlaninda(hedef)) return EklemeSonucu.HedefHaritaDisi;
             if (!HedefKurallari.HedefGecerliMi(harita, kart, baslangic, hedef, kalintilar, yonelim)) return EklemeSonucu.GecersizHedef;
             if (!Oyuncu.ApHarca(kart.apBedeli)) return EklemeSonucu.YetersizAp;
 
@@ -75,7 +75,7 @@ namespace Forecasters.Kurallar
             AktifYetenek y = Oyuncu.Yetenek;
             Koordinat baslangic = SanalKonum;
             if (!Yetenekler.HedefGerekir(y)) hedef = baslangic;
-            if (!harita.SinirIcinde(hedef)) return EklemeSonucu.HedefHaritaDisi;
+            if (!harita.OyunAlaninda(hedef)) return EklemeSonucu.HedefHaritaDisi;
             if (y == AktifYetenek.KozmikGirdap && !Yetenekler.GirdapHedefiGecerli(harita, hedef)) return EklemeSonucu.GecersizHedef;
 
             hamleler.Add(Hamle.YetenekKullan(Oyuncu.OyuncuNo, y, baslangic, hedef));

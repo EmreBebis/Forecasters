@@ -44,6 +44,41 @@ public class DaralmaTestleri
         mac.AksiyonSonu();
     }
 
+    private static CardData Kart(AlanSekli alan, int menzil = 0)
+    {
+        var k = ScriptableObject.CreateInstance<CardData>();
+        k.hedefTipi = HedefTipi.Kare; k.alanSekli = alan; k.menzil = menzil; k.apBedeli = 1;
+        return k;
+    }
+
+    [Test]
+    public void KopanHalkaOyunAlaniDisi_AlanMenzilVeHedefTasmaz()
+    {
+        Kur(baslangicTuru: 2, k1: K(3, 3), k2: K(6, 6));
+        TurBitir();
+        AksiyonuOyna();                                  // tur 2 sonunda dış halka koptu
+        Assert.AreEqual(1, harita.KopanHalka);
+        Assert.IsFalse(harita.OyunAlaninda(K(0, 3)));
+        Assert.IsTrue(harita.OyunAlaninda(K(1, 3)));
+        Assert.IsTrue(harita.SinirIcinde(K(0, 3)));      // kare dizisi yerinde
+
+        var hat = Kart(AlanSekli.Hat);
+        var alan = HedefKurallari.EtkiAlani(harita, hat, K(3, 3), K(3, 3), Yonelim.Yatay);
+        Assert.AreEqual(8, alan.Count);                  // 10 değil: x = 1..8
+        Assert.IsFalse(alan.Contains(K(0, 3)));
+        Assert.IsFalse(alan.Contains(K(9, 3)));
+
+        var zehir = Kart(AlanSekli.Kare2x2, menzil: 5);
+        Assert.IsFalse(HedefKurallari.HedefGecerliMi(harita, zehir, K(1, 1), K(0, 0)));
+        Assert.IsTrue(HedefKurallari.HedefGecerliMi(harita, zehir, K(1, 1), K(1, 1)));
+        foreach (Koordinat k in HedefKurallari.MenzilKareleri(harita, zehir, K(1, 1)))
+            Assert.IsTrue(harita.OyunAlaninda(k), k.ToString());
+
+        Assert.IsFalse(Yetenekler.GirdapHedefiGecerli(harita, K(1, 4))); // 3x3 kopan halkaya taşar
+        Assert.IsTrue(Yetenekler.GirdapHedefiGecerli(harita, K(2, 4)));
+        Object.DestroyImmediate(hat); Object.DestroyImmediate(zehir);
+    }
+
     [Test]
     public void HalkaKareleri_DisHalka36_IcHalka28()
     {

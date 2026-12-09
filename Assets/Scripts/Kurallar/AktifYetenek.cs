@@ -63,7 +63,7 @@ namespace Forecasters.Kurallar
         public static bool GirdapHedefiGecerli(Harita harita, Koordinat merkez)
         {
             foreach (Koordinat k in GirdapAlani(merkez))
-                if (!harita.SinirIcinde(k)) return false;
+                if (!harita.OyunAlaninda(k)) return false;
             return harita.YurunebilirMi(merkez);
         }
     }
