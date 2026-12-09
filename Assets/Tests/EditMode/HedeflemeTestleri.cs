@@ -179,12 +179,29 @@ public class HedeflemeTestleri
     [Test]
     public void AtisYolu_KoseyiSiyirmakEngellenmez()
     {
-        // (0,0) -> (2,2) çizgisi (1,1) köşelerinden geçer; yandaki bloklar engellemez
+        // (0,0) -> (2,2) çizgisi (1,1) köşelerinden geçer; yandaki tek blok engellemez
         harita.KareTipiAyarla(K(1, 0), KareTipi.TamBlok);
-        harita.KareTipiAyarla(K(0, 1), KareTipi.TamBlok);
         var yol = HedefKurallari.AtisYoluHesapla(harita, K(0, 0), K(2, 2));
         Assert.IsFalse(yol.Engellendi);
         CollectionAssert.AreEqual(new[] { K(1, 1), K(2, 2) }, yol.Kareler);
+    }
+
+    [Test]
+    public void CaprazAtis_KoseleriDegenIkiEngelArasindanGecmez()
+    {
+        harita.KareTipiAyarla(K(3, 2), KareTipi.TamBlok);
+        harita.KareTipiAyarla(K(2, 3), KareTipi.TamBlok);
+        var yol = HedefKurallari.AtisYoluHesapla(harita, K(0, 0), K(5, 5));
+        Assert.IsTrue(yol.Engellendi);
+        CollectionAssert.DoesNotContain(yol.Kareler, K(3, 3));
+
+        // Seken Lazer köşeden geri seker, karşı tarafa geçmez
+        var lazer = HedefKurallari.SekenLazerYolu(harita, K(0, 0), K(5, 5), 1);
+        CollectionAssert.AreEqual(new[] { K(1, 1), K(2, 2), K(1, 1), K(0, 0) }, lazer);
+
+        // Tek engel köşesini sıyıran çizgi eskisi gibi geçer
+        harita.KareTipiAyarla(K(2, 3), KareTipi.Normal);
+        Assert.IsFalse(HedefKurallari.AtisYoluHesapla(harita, K(0, 0), K(5, 5)).Engellendi);
     }
 
     [Test]

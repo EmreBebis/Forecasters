@@ -160,9 +160,6 @@ namespace Forecasters.Kurallar
                 Olay(tick, OlayTipi.GirdapIsaretledi, r + 1, g.SahipNo, 0, rakip.Konum, kareler: new List<Koordinat>(g.Kareler));
             }
 
-            // e3) Muhafız pasifi: Tehdit Alanı
-            TehditAlani(tick, darbeler);
-
             // f) Hasarlar
             var stunlar = new int[OyuncuSayisi];
             foreach (Darbe d in darbeler) DarbeUygula(tick, d, stunlar);
@@ -511,6 +508,16 @@ namespace Forecasters.Kurallar
             {
                 // Muhafız: yerdeki baltalar döner (yolundaki rakip hasar alır)
                 AksiyonSonuBaltalar(tick, new int[OyuncuSayisi]);
+                OlumKontrol(tick);
+            }
+
+            if (!Bitti)
+            {
+                // Muhafız pasifi: aksiyon bittiğinde yanındaki rakip hasar alır (tick sayısından bağımsız, boş turda da)
+                var tehdit = new List<Darbe>();
+                TehditAlani(tick, tehdit);
+                var stunlar = new int[OyuncuSayisi];
+                foreach (Darbe d in tehdit) DarbeUygula(tick, d, stunlar);
                 OlumKontrol(tick);
             }
 

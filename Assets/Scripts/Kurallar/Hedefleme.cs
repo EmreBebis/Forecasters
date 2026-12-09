@@ -440,7 +440,7 @@ namespace Forecasters.Kurallar
                 var k = new Koordinat((int)Math.Floor(px + 0.5), (int)Math.Floor(pz + 0.5));
                 if (k == simdiki) continue;
 
-                if (engel(simdiki, k))
+                if (engel(simdiki, k) || KoseKapali(engel, simdiki, k))
                 {
                     yol.Engellendi = true;
                     // Çizgi engelin yüzeyinde biter (bir önceki adım)
@@ -455,6 +455,10 @@ namespace Forecasters.Kurallar
             yol.Noktalar.Add(new Nokta(hedef.X, hedef.Z));
             return yol;
         }
+
+        // Çapraz geçişte iki yan kare de kapalıysa (köşeleri birbirine değen iki engel) aradan geçilmez
+        private static bool KoseKapali(Func<Koordinat, Koordinat, bool> engel, Koordinat a, Koordinat b) =>
+            a.X != b.X && a.Z != b.Z && engel(a, new Koordinat(b.X, a.Z)) && engel(a, new Koordinat(a.X, b.Z));
 
         private static bool KoseyeCokYakin(double px, double pz)
         {
@@ -502,7 +506,7 @@ namespace Forecasters.Kurallar
                 var k = new Koordinat((int)Math.Floor(nx + 0.5), (int)Math.Floor(nz + 0.5));
                 if (k == simdiki) { px = nx; pz = nz; continue; }
 
-                if (engel(simdiki, k))
+                if (engel(simdiki, k) || KoseKapali(engel, simdiki, k))
                 {
                     iz.Noktalar.Add(new Nokta(px, pz)); // sekme ya da sönme noktası
                     if (sekme >= maxSekme) { iz.Engellendi = true; return iz; }

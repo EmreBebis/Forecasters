@@ -104,7 +104,7 @@ public class MuhafizTestleri
         Ekle(1, DoneDone);
         TumAksiyonuOyna();
         Assert.AreEqual(K(4, 4), o2.Konum);
-        Assert.AreEqual(10, o2.Hp);
+        Assert.AreEqual(9, o2.Hp);                       // 5 + tur sonu Tehdit 1
     }
 
     [Test]
@@ -116,7 +116,7 @@ public class MuhafizTestleri
         var olaylar = TumAksiyonuOyna();
         Assert.AreEqual(K(5, 4), o2.Konum);
         Assert.IsFalse(harita.ArasindaDuvarVar(K(5, 4), K(6, 4)));
-        Assert.AreEqual(9, o2.Hp);                       // 5 + 1 yıkma
+        Assert.AreEqual(8, o2.Hp);                       // 5 + 1 yıkma + tur sonu Tehdit 1
         Assert.IsNotNull(olaylar.Find(e => e.Tip == OlayTipi.EngelYikildi));
     }
 
@@ -140,7 +140,7 @@ public class MuhafizTestleri
         Yuru(2, K(6, 4));
         var olaylar = TumAksiyonuOyna();
         Assert.IsNotNull(olaylar.Find(e => e.Tip == OlayTipi.KuyruktanSilindi && e.OyuncuNo == 1));
-        Assert.AreEqual(14, o2.Hp);                      // sadece 1. tick'teki Tehdit Alanı
+        Assert.AreEqual(15, o2.Hp);                      // aksiyon sonunda uzakta: Tehdit yok
         Assert.AreEqual(K(6, 4), o2.Konum);
     }
 
@@ -153,7 +153,7 @@ public class MuhafizTestleri
         Ekle(1, BaltaFirlat, K(4, 7));
         Ekle(1, DoneDone);
         var olaylar = TumAksiyonuOyna();
-        Assert.AreEqual(13, o2.Hp);                      // 5 * %50 = 2
+        Assert.AreEqual(12, o2.Hp);                      // 5 * %50 = 2, + tur sonu Tehdit 1
         Assert.IsNotNull(olaylar.Find(e => e.Tip == OlayTipi.BaltaYok && e.Miktar == 1));
         Assert.IsTrue(o1.BaltaElde);                     // aksiyon sonunda döndü
     }
@@ -220,12 +220,31 @@ public class MuhafizTestleri
     // ---------- Pasif ve kalkan kartları ----------
 
     [Test]
-    public void TehditAlani_BitisiktekiRakipHerTickHasarAlir()
+    public void TehditAlani_AksiyonSonundaBitisikseTekHasar()
     {
         Kur(K(4, 4), K(6, 6));
         Yuru(2, K(5, 6)); Yuru(2, K(5, 5)); Yuru(2, K(5, 4));
         TumAksiyonuOyna();
-        Assert.AreEqual(13, o2.Hp);                      // 2. ve 3. tick bitişik
+        Assert.AreEqual(14, o2.Hp);                      // tick sayısından bağımsız, tur sonunda 1
+    }
+
+    [Test]
+    public void TehditAlani_BosTurdaDaVurur()
+    {
+        Kur(K(4, 4), K(5, 5));
+        Assert.AreEqual(0, mac.AksiyonBaslat());
+        var olaylar = mac.AksiyonSonu();
+        Assert.IsNotNull(olaylar.Find(e => e.Tip == OlayTipi.TehditAlani));
+        Assert.AreEqual(14, o2.Hp);
+    }
+
+    [Test]
+    public void TehditAlani_UzaklasanRakipHasarAlmaz()
+    {
+        Kur(K(4, 4), K(5, 4));
+        Yuru(2, K(6, 4));
+        TumAksiyonuOyna();
+        Assert.AreEqual(15, o2.Hp);
     }
 
     [Test]

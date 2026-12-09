@@ -235,7 +235,7 @@ namespace Forecasters.Kurallar
 
         // ---------- Pasif: Tehdit Alanı ----------
 
-        // Tick sonunda Muhafız'ın bitişiğinde (ya da karesinde) duran rakip hasar alır
+        // Aksiyon sonunda Muhafız'ın bitişiğinde (ya da karesinde) duran rakip hasar alır
         private void TehditAlani(int tick, List<Darbe> darbeler)
         {
             for (int i = 0; i < OyuncuSayisi; i++)
