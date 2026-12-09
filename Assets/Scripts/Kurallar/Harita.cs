@@ -67,6 +67,12 @@ namespace Forecasters.Kurallar
             duvarlar[k.X, k.Z] |= kenar;
         }
 
+        public void DuvarlariTemizle(Koordinat k)
+        {
+            if (!SinirIcinde(k)) throw new ArgumentOutOfRangeException(nameof(k), k.ToString());
+            duvarlar[k.X, k.Z] = Kenar.Yok;
+        }
+
         public bool YurunebilirMi(Koordinat k)
         {
             return SinirIcinde(k) && tipler[k.X, k.Z] == KareTipi.Normal;

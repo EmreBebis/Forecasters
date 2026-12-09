@@ -110,6 +110,7 @@ namespace Forecasters.Kurallar
         // Yeni hazırlık aşaması: ilk tur hariç tur başı AP eklenir, kuyruklar boşalır.
         public void HazirlikBaslat()
         {
+            bool turBitti = TurNo > 0;
             TurNo++;
             if (TurNo > 1)
             {
@@ -123,6 +124,7 @@ namespace Forecasters.Kurallar
             foreach (var z in zaman) z.Clear();
             ToplamTick = 0;
             Faz = Faz.Hazirlik;
+            DaralmaTurBasi(turBitti);
         }
 
         // Aksiyon aşaması en uzun kuyruk kadar sürer (GDD 3.2).
@@ -130,6 +132,8 @@ namespace Forecasters.Kurallar
         {
             Faz = Faz.Aksiyon;
             ToplamTick = 0;
+            SonEtkiler = new List<EtkiOlayi>();
+            DaralmaAksiyonBasi(); // halka koparsa ilk tick'ten önce
             for (int i = 0; i < OyuncuSayisi; i++)
             {
                 zaman[i].Clear();

@@ -353,6 +353,7 @@ namespace Forecasters.Kurallar
             }
 
             HasarSonucu s = HasarKurallari.Uygula(hedef, miktar, Ayarlar, yansitilabilir: !d.Yansima);
+            HasarAlindi(s);
             if (s.Yansitildi)
             {
                 Olay(tick, OlayTipi.Yansitildi, d.Hedef + 1, d.Kaynak + 1, miktar, d.Kare, d.Kart, sonuc: s);
@@ -448,6 +449,7 @@ namespace Forecasters.Kurallar
                 {
                     if (!g.Isaretli) continue;
                     OyuncuDurumu rakip = oyuncular[g.SahipNo == 1 ? 1 : 0];
+                    if (!Harita.YurunebilirMi(g.Merkez)) continue;
                     Koordinat eski = rakip.Konum;
                     rakip.Konum = g.Merkez;
                     Olay(tick, OlayTipi.GirdapIsinladi, rakip.OyuncuNo, g.SahipNo, 0, g.Merkez, kareler: new List<Koordinat> { eski });

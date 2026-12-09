@@ -39,6 +39,9 @@ namespace Forecasters.Kurallar
         // Aktif yetenek: kullanıldığı turdan sonra kaç tur kullanılamaz
         public int yetenekBeklemesi = 2;
 
+        // Harita daralması (GDD 4.2)
+        public DaralmaAyarlari daralma = new DaralmaAyarlari();
+
         // Nişancı mesafe bonusu (Chebyshev): 0-3 +0, 4-6 +1, 7+ +2
         public int mesafeEsigi1 = 4;
         public int mesafeBonusu1 = 1;
@@ -147,7 +150,9 @@ namespace Forecasters.Kurallar
         YetenekKullanildi,// Hamle.Yetenek; Girdap'ta Kareler = 3x3 alan
         PelerinEngelledi, // Pelerin hareket tick'inde hasarı (ya da Girdap işaretini) engelledi
         GirdapIsaretledi, // Rakip girdaba değdi
-        GirdapIsinladi    // Aksiyon sonu: rakip girdabın merkezine (Kare) ışınlandı; Kareler[0] = eski kare
+        GirdapIsinladi,   // Aksiyon sonu: rakip girdabın merkezine (Kare) ışınlandı; Kareler[0] = eski kare
+        HaritaDaraldi,    // Aksiyon başı: halka koptu (Kareler); Miktar = kopan halka sayısı
+        Dustu             // Kopan karede kalan oyuncu düştü
     }
 
     // Aksiyon aşamasında olan her şeyin kaydı (sunum katmanı bunları gösterir)

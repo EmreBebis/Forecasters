@@ -23,6 +23,10 @@ namespace Forecasters.Kurallar
         public IReadOnlyList<Hamle> Hamleler => hamleler;
         public int Sayi => hamleler.Count;
 
+        // Harita daralması: bu turun aksiyonu başında kopacak kareler; oraya yürüme / ışınlanma planlanamaz
+        public ICollection<Koordinat> YasakKareler { get; set; }
+        public bool YasakMi(Koordinat k) => YasakKareler != null && YasakKareler.Contains(k);
+
         public OyuncuKuyrugu(OyuncuDurumu oyuncu)
         {
             Oyuncu = oyuncu;
@@ -34,7 +38,7 @@ namespace Forecasters.Kurallar
         public EklemeSonucu HareketEkle(Harita harita, Koordinat hedef, int apBedeli)
         {
             Koordinat baslangic = SanalKonum;
-            if (!harita.TemelAdimGecerliMi(baslangic, hedef)) return EklemeSonucu.GecersizAdim;
+            if (!harita.TemelAdimGecerliMi(baslangic, hedef) || YasakMi(hedef)) return EklemeSonucu.GecersizAdim;
             if (!Oyuncu.ApHarca(apBedeli)) return EklemeSonucu.YetersizAp;
 
             hamleler.Add(Hamle.Hareket(Oyuncu.OyuncuNo, apBedeli, baslangic, hedef));
@@ -52,9 +56,10 @@ namespace Forecasters.Kurallar
             if (!HedefKurallari.HedefGerekir(kart)) hedef = baslangic;
             if (!harita.SinirIcinde(hedef)) return EklemeSonucu.HedefHaritaDisi;
             if (!HedefKurallari.HedefGecerliMi(harita, kart, baslangic, hedef, kalintilar, yonelim)) return EklemeSonucu.GecersizHedef;
+            Koordinat son = HedefKurallari.SonrakiKonum(harita, kart, baslangic, hedef);
+            if (son != baslangic && YasakMi(son)) return EklemeSonucu.GecersizHedef;
             if (!Oyuncu.ApHarca(kart.apBedeli)) return EklemeSonucu.YetersizAp;
 
-            Koordinat son = HedefKurallari.SonrakiKonum(harita, kart, baslangic, hedef);
             hamleler.Add(Hamle.KartOyna(Oyuncu.OyuncuNo, kart, baslangic, hedef, son, yonelim));
             return EklemeSonucu.Eklendi;
         }
@@ -76,7 +81,7 @@ namespace Forecasters.Kurallar
             Koordinat baslangic = SanalKonum;
             if (!Yetenekler.HedefGerekir(y)) hedef = baslangic;
             if (!harita.SinirIcinde(hedef)) return EklemeSonucu.HedefHaritaDisi;
-            if (y == AktifYetenek.KozmikGirdap && !Yetenekler.GirdapHedefiGecerli(harita, hedef)) return EklemeSonucu.GecersizHedef;
+            if (y == AktifYetenek.KozmikGirdap && (!Yetenekler.GirdapHedefiGecerli(harita, hedef) || YasakMi(hedef))) return EklemeSonucu.GecersizHedef;
 
             hamleler.Add(Hamle.YetenekKullan(Oyuncu.OyuncuNo, y, baslangic, hedef));
             return EklemeSonucu.Eklendi;
