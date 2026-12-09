@@ -18,8 +18,7 @@ public static class MacKurulumu
 
     public static KayitliDeste Deste(int oyuncuNo) => oyuncuNo == 1 ? Deste1 : Deste2;
 
-    public static string KarakterAdi(CardData.KarakterSinifi k) =>
-        k == CardData.KarakterSinifi.Buyucu ? "Büyücü" : k == CardData.KarakterSinifi.KeskinNisanci ? "Keskin Nişancı" : "";
+    public static string KarakterAdi(CardData.KarakterSinifi k) => Forecasters.Kurallar.Karakterler.Ad(k);
 
     public static void Temizle()
     {

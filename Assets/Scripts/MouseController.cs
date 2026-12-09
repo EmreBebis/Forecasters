@@ -140,6 +140,15 @@ public class MouseController : MonoBehaviour
 
     public void TekerDondu()
     {
+        if (YetenekSeciliMi && gm.KuyrukGetir(CardManager.instance.seciliYetenekSahibi).Oyuncu.Yetenek == AktifYetenek.Sicrayis)
+        {
+            EtkiAyarlari a = gm.Mac.Ayarlar;
+            CardManager.instance.yetenekSecenegi = 1 - CardManager.instance.yetenekSecenegi;
+            Bildirim.Goster(CardManager.instance.yetenekSecenegi == 0
+                ? $"Sıçrayış: balta (3x3, {a.sicrayisBaltaHasari} hasar)"
+                : $"Sıçrayış: kalkan (5x5, {a.sicrayisKalkanHasari} hasar)");
+            return;
+        }
         if (!KartSeciliMi || !CardManager.instance.seciliKart.yonelimSecilir) return;
         CardManager.instance.YonelimDegistir();
         Bildirim.Goster(CardManager.instance.yonelim == Yonelim.Yatay ? "Yön: yatay" : "Yön: dikey");
@@ -164,12 +173,8 @@ public class MouseController : MonoBehaviour
         Bildirim.Goster($"Oyuncu {oyuncuNo}{karakter} seçildi");
     }
 
-    private static string KarakterAdi(CardData.KarakterSinifi k) => k switch
-    {
-        CardData.KarakterSinifi.Buyucu => " (Büyücü)",
-        CardData.KarakterSinifi.KeskinNisanci => " (Keskin Nişancı)",
-        _ => ""
-    };
+    private static string KarakterAdi(CardData.KarakterSinifi k) =>
+        k == CardData.KarakterSinifi.Tumu ? "" : $" ({Karakterler.Ad(k)})";
 
     public EklemeSonucu HareketEkle(Koordinat hedef)
     {
@@ -235,7 +240,10 @@ public class MouseController : MonoBehaviour
         OyuncuKuyrugu kuyruk = gm.KuyrukGetir(no);
         string ad = Yetenekler.Ad(kuyruk.Oyuncu.Yetenek);
 
-        EklemeSonucu sonuc = kuyruk.YetenekEkle(gm.Mac.Harita, hedef);
+        AktifYetenek yetenek = kuyruk.Oyuncu.Yetenek;
+        int secenek = CardManager.instance.yetenekSecenegi;
+        EklemeSonucu sonuc = kuyruk.YetenekEkle(gm.Mac.Harita, hedef, secenek, gm.Mac.Ayarlar);
+        if (sonuc == EklemeSonucu.Eklendi && yetenek == AktifYetenek.Sicrayis) ad += secenek == 0 ? " (balta)" : " (kalkan)";
         switch (sonuc)
         {
             case EklemeSonucu.Eklendi:
@@ -247,8 +255,13 @@ public class MouseController : MonoBehaviour
                 Bildirim.Goster($"{ad} şu an kullanılamaz", new Color(1f, 0.6f, 0.2f));
                 KartSeciminiIptalEt();
                 break;
+            case EklemeSonucu.SonHamleVar:
+                Bildirim.Goster("Döne Döne Vurma her zaman son hamle: arkasına hamle eklenemez", new Color(1f, 0.8f, 0.4f));
+                break;
             default:
-                Bildirim.Goster("Girdap haritaya tam sığmalı ve merkezi üzerinde durulabilen bir kare olmalı", new Color(1f, 0.8f, 0.4f));
+                Bildirim.Goster(yetenek == AktifYetenek.Sicrayis
+                        ? $"Sıçrayış en fazla {gm.Mac.Ayarlar.sicrayisMenzili - 1} kare öteye, üzerinde durulabilen bir kareye iner"
+                        : "Girdap haritaya tam sığmalı ve merkezi üzerinde durulabilen bir kare olmalı", new Color(1f, 0.8f, 0.4f));
                 break;
         }
         return sonuc;

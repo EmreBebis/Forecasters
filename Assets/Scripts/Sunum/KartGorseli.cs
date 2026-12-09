@@ -38,12 +38,7 @@ public static class KartGorseli
             CardData.KartKategorisi.SpecialCard => "Special",
             _ => "Standard"
         };
-        string sinif = kart.sinifKisitlamasi switch
-        {
-            CardData.KarakterSinifi.Buyucu => "Büyücü",
-            CardData.KarakterSinifi.KeskinNisanci => "Keskin Nişancı",
-            _ => "Tümü"
-        };
+        string sinif = kart.sinifKisitlamasi == CardData.KarakterSinifi.Tumu ? "Tümü" : Forecasters.Kurallar.Karakterler.Ad(kart.sinifKisitlamasi);
         return $"<size=80%>{kategori} • {sinif}</size>\n<b>{ad}</b>\n<size=130%>{kart.apBedeli} AP</size>   Hasar: {hasar}\n\n<size=75%>{kart.aciklama}</size>";
     }
 

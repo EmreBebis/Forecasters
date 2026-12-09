@@ -114,7 +114,8 @@ public class YetenekButonlari : MonoBehaviour
         adlar[no - 1].text = Yetenekler.Ad(o.Yetenek);
         string durum;
         Color renk;
-        if (secili) { durum = "Seçildi"; renk = Arayuz.Secili; }
+        if (secili && o.Yetenek == AktifYetenek.Sicrayis) { durum = cm.yetenekSecenegi == 0 ? "Balta (teker)" : "Kalkan (teker)"; renk = Arayuz.Secili; }
+        else if (secili) { durum = "Seçildi"; renk = Arayuz.Secili; }
         else if (kuyrukta) { durum = "Kuyrukta"; renk = Color.Lerp(Arayuz.Secili, Arayuz.Ikincil, 0.45f); }
         else if (o.YetenekBeklemesi > 0) { durum = $"{o.YetenekBeklemesi} tur sonra"; renk = new Color(0.22f, 0.23f, 0.27f, 1f); }
         else { durum = "Hazır"; renk = Arayuz.Ana; }

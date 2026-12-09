@@ -173,7 +173,7 @@ public class AnaMenu : MonoBehaviour
 
         RectTransform kr = Arayuz.Yatay(d, 10);
         Arayuz.Boyut(kr, 56);
-        foreach (CardData.KarakterSinifi k in new[] { CardData.KarakterSinifi.Buyucu, CardData.KarakterSinifi.KeskinNisanci })
+        foreach (CardData.KarakterSinifi k in Karakterler.Hepsi)
         {
             CardData.KarakterSinifi kk = k;
             Button kb = Arayuz.Buton(kr, MacKurulumu.KarakterAdi(k), () =>
@@ -181,7 +181,7 @@ public class AnaMenu : MonoBehaviour
                 karakter[no - 1] = kk;
                 desteId[no - 1] = Desteler.Secili(no, kk)?.id ?? "";
                 OynaEkrani();
-            }, karakter[no - 1] == k ? Arayuz.Secili : Arayuz.Ikincil, 54, 240);
+            }, karakter[no - 1] == k ? Arayuz.Secili : Arayuz.Ikincil, 54, 200);
         }
 
         Arayuz.Boyut(Arayuz.Yazi(d, "Deste", 22, TextAlignmentOptions.MidlineLeft, Arayuz.Soluk), 30);
@@ -241,11 +241,11 @@ public class AnaMenu : MonoBehaviour
 
         RectTransform sekmeler = Arayuz.Yatay(d, 10);
         Arayuz.Boyut(sekmeler, 56);
-        foreach (CardData.KarakterSinifi k in new[] { CardData.KarakterSinifi.Buyucu, CardData.KarakterSinifi.KeskinNisanci })
+        foreach (CardData.KarakterSinifi k in Karakterler.Hepsi)
         {
             CardData.KarakterSinifi kk = k;
             Arayuz.Buton(sekmeler, MacKurulumu.KarakterAdi(k), () => { duzenlenenKarakter = kk; duzenlenenDeste = ""; DestelerEkrani(); },
-                duzenlenenKarakter == k ? Arayuz.Secili : Arayuz.Ikincil, 54, 260);
+                duzenlenenKarakter == k ? Arayuz.Secili : Arayuz.Ikincil, 54, 240);
         }
 
         List<KayitliDeste> liste = Desteler.KarakterDesteleri(duzenlenenKarakter);

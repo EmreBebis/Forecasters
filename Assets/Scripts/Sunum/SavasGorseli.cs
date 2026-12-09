@@ -24,6 +24,7 @@ public class SavasGorseli : MonoBehaviour
     public Color yildirimRengi = new Color(1f, 0.95f, 0.2f, 0.55f);
     public Color girdapRengi = new Color(0.6f, 0.25f, 1f, 0.45f);
     public Color pelerinRengi = new Color(0.55f, 0.95f, 1f, 0.5f);
+    public Color baltaRengi = new Color(0.82f, 0.86f, 0.92f, 0.7f);
     public float yaziSuresi = 1.3f;
     public float isinSuresi = 1.0f;
     public float isinUcusSuresi = 0.22f;   // ışının nişancıdan bitiş noktasına varması
@@ -136,6 +137,10 @@ public class SavasGorseli : MonoBehaviour
         if (o.IzliBonus > 0) d.Add($"İzli +{o.IzliBonus}");
         if (o.KorEdildi) d.Add("Kör");
         if (o.FisekIsaretli) d.Add("İşaretli");
+        if (o.MisillemeHasari > 0) d.Add($"Misilleme {o.MisillemeHasari}");
+        if (o.ZirhAzaltma > 0) d.Add($"Zincir Zırh -{o.ZirhAzaltma}");
+        if (o.Sarsilmaz) d.Add("Sarsılmaz");
+        if (!o.BaltaElde) d.Add("Balta yerde");
         return string.Join(ayrac, d);
     }
 
@@ -200,8 +205,7 @@ public class SavasGorseli : MonoBehaviour
         {
             OyuncuDurumu o = gm.OyuncuGetir(no);
             string renk = ColorUtility.ToHtmlStringRGB(Color.Lerp(Renk(no), Color.white, 0.4f));
-            string karakter = o.Karakter == CardData.KarakterSinifi.Buyucu ? "Büyücü"
-                : o.Karakter == CardData.KarakterSinifi.KeskinNisanci ? "Keskin Nişancı" : "";
+            string karakter = Karakterler.Ad(o.Karakter);
             sb.Append($"<color=#{renk}><b>Oyuncu {no}</b> {karakter}</color>\n");
             sb.Append($"{CanKalkan(o)}\n");
             string durum = Durumlar(o, "\n");
@@ -242,6 +246,16 @@ public class SavasGorseli : MonoBehaviour
             KareCiz(t.Kare, renk, 0.016f);
         }
         foreach (Hamle g in mac.BekleyenGecikmeliler) KareCiz(g.Hedef, yildirimRengi, 0.017f);
+
+        // Muhafız: yerdeki balta (gümüş, hafif nabız)
+        for (int no = 1; no <= 2; no++)
+        {
+            OyuncuDurumu o = gm.OyuncuGetir(no);
+            if (o.BaltaElde) continue;
+            Color c = Color.Lerp(baltaRengi, Renk(no), 0.25f);
+            c.a *= 0.75f + 0.25f * Mathf.Sin(Time.time * 6f);
+            KareCiz(o.BaltaKaresi, c, 0.022f);
+        }
 
         // Kozmik Girdap: nabız gibi atan mor alan, merkezi daha koyu; rakip yakalanınca daha parlak
         float nabiz = 0.75f + 0.25f * Mathf.Sin(Time.time * 5f);
@@ -435,7 +449,7 @@ public class SavasGorseli : MonoBehaviour
                     Yazi(Ust(), "DÜŞTÜ", Kirmizi, 1.4f);
                     break;
                 case OlayTipi.YetenekKullanildi:
-                    if (e.Hamle != null)
+                    if (e.Hamle != null && e.Hamle.Yetenek != AktifYetenek.Sicrayis)
                         Yazi(Ust(), Yetenekler.Ad(e.Hamle.Yetenek), Color.Lerp(Renk(e.KaynakNo), Color.white, 0.5f), 1.05f);
                     if (e.Kareler != null)
                     {
@@ -444,6 +458,62 @@ public class SavasGorseli : MonoBehaviour
                         ParlamaEkle(e.Kareler, c, null, 0f, 0.7f);
                     }
                     break;
+                case OlayTipi.TehditAlani:
+                    Yazi(Ust(), "TEHDİT", new Color(1f, 0.6f, 0.3f), 0.8f);
+                    break;
+                case OlayTipi.BaltaDustu:
+                    Yazi(KareUstu(e.Kare), "BALTA", baltaRengi, 0.95f);
+                    break;
+                case OlayTipi.BaltaAlindi:
+                    Yazi(Ust(), "BALTA ALINDI", baltaRengi, 0.9f);
+                    break;
+                case OlayTipi.BaltaDondu:
+                    {
+                        Koordinat? vurulan = e.Miktar > 0 && e.OyuncuNo > 0 ? gm.OyuncuGetir(e.OyuncuNo).Konum : (Koordinat?)null;
+                        Color c = baltaRengi;
+                        c.a = 0.75f;
+                        if (e.Kareler != null) ParlamaEkle(e.Kareler, c, vurulan, 0f, 0.6f);
+                        Yazi(PiyonUstu(e.KaynakNo, 0.35f + 0.35f * sira[Mathf.Clamp(e.KaynakNo, 0, 2)]++), "BALTA DÖNDÜ", baltaRengi, 0.85f);
+                        break;
+                    }
+                case OlayTipi.Cekildi:
+                    {
+                        Color c = ParlamaRengi(e.KaynakNo);
+                        var iki = new List<Koordinat> { e.Kare };
+                        if (e.Kareler != null) iki.AddRange(e.Kareler);
+                        ParlamaEkle(iki, c, e.Kare, 0f, 0.8f);
+                        Yazi(Ust(), "ÇEKİLDİ", Sari, 1.1f);
+                        break;
+                    }
+                case OlayTipi.EngelYikildi:
+                    if (e.Kareler != null)
+                    {
+                        Harita h = gm.Mac.Harita;
+                        foreach (Koordinat k in e.Kareler)
+                        {
+                            Tile t = GridManager.instance.KareGetir(k);
+                            if (t != null) t.ModeldenAyarla(h.KareTipiAl(k), h.DuvarlariAl(k));
+                        }
+                    }
+                    Yazi(Ust(), "DUVAR YIKILDI", Sari, 1f);
+                    break;
+                case OlayTipi.MisillemeVurdu:
+                    Yazi(Ust(), "MİSİLLEME", new Color(1f, 0.55f, 0.3f), 1.1f);
+                    break;
+                case OlayTipi.KalkanlarKirildi:
+                    Yazi(Ust(), "KALKANLAR KIRILDI", Mavi, 1.05f);
+                    break;
+                case OlayTipi.BaltaYok:
+                    Yazi(Ust(), e.Miktar > 0 ? "YUMRUK (yarı hasar)" : "BALTA YOK", Gri, 0.9f);
+                    break;
+                case OlayTipi.Sicradi:
+                    {
+                        Koordinat? vurulan = e.OyuncuNo > 0 ? gm.OyuncuGetir(e.OyuncuNo).Konum : (Koordinat?)null;
+                        if (e.Kareler != null) ParlamaEkle(e.Kareler, ParlamaRengi(e.KaynakNo), vurulan);
+                        Yazi(PiyonUstu(e.KaynakNo, 0.35f + 0.35f * sira[Mathf.Clamp(e.KaynakNo, 0, 2)]++),
+                            e.Miktar == 1 ? "SIÇRAYIŞ: BALTA" : "SIÇRAYIŞ: KALKAN", Color.Lerp(Renk(e.KaynakNo), Color.white, 0.5f), 1.05f);
+                        break;
+                    }
                 case OlayTipi.PelerinEngelledi:
                     Yazi(Ust(), "PELERİN", new Color(0.55f, 0.95f, 1f), 1.1f);
                     break;

@@ -122,6 +122,31 @@ public class GorselGeriBildirim : MonoBehaviour
 
     // ---------- Seçim ----------
 
+    // Sıçrayış: menzildeki iniş kareleri sarı, farenin altındaki iniş karesinin vuruş alanı kırmızı
+    private void SicrayisCiz(Harita harita, Koordinat bas, Koordinat? fare, bool balta)
+    {
+        EtkiAyarlari a = gm.Mac.Ayarlar;
+        int m = a.sicrayisMenzili - 1;
+        for (int dz = -m; dz <= m; dz++)
+            for (int dx = -m; dx <= m; dx++)
+            {
+                var k = new Koordinat(bas.X + dx, bas.Z + dz);
+                if (!Yetenekler.SicrayisHedefiGecerli(harita, bas, k, a)) continue;
+                KareCiz(k, hedefRengi, 0.01f);
+                HedefKareSayisi++;
+            }
+        if (!fare.HasValue) return;
+        bool gecerli = Yetenekler.SicrayisHedefiGecerli(harita, bas, fare.Value, a);
+        foreach (Koordinat k in Yetenekler.SicrayisAlani(harita, fare.Value, balta))
+        {
+            Color c = gecerli ? alanRengi : ulasilamazRengi;
+            if (gecerli && k == fare.Value) c.a = Mathf.Min(1f, c.a + 0.25f);
+            KareCiz(k, c, 0.02f);
+            AlanKareSayisi++;
+        }
+        NisanUlasiyor = gecerli;
+    }
+
     private void SecimCiz(GridMovement piyon)
     {
         Harita harita = gm.Mac.Harita;
@@ -138,6 +163,11 @@ public class GorselGeriBildirim : MonoBehaviour
             {
                 KareCiz(ykuyruk.SanalKonum, hedefRengi, 0.01f);
                 HedefKareSayisi = 1;
+                return;
+            }
+            if (y == AktifYetenek.Sicrayis)
+            {
+                SicrayisCiz(harita, ykuyruk.SanalKonum, fare, cm.yetenekSecenegi == 0);
                 return;
             }
             if (!fare.HasValue) return;
@@ -166,8 +196,19 @@ public class GorselGeriBildirim : MonoBehaviour
             // Atış kartları (mermi / lazer): bütün harita geçerli olduğu için kareler tek tek yakılmaz.
             // Farenin altındaki hedefe karakterden nişan lazeri çizilir; lazer merminin gerçekten gideceği yolu
             // gösterir (engelde biter, Seken Lazer seker). Mermi seçilen kareye varamıyorsa kare soluk kırmızı olur.
+            // Döne Döne Vurma: son konumun etrafındaki 5x5 alan (aksiyonun son tick'inde vurur)
+            if (kart.ozelEtki == OzelEtki.DoneDoneVurma)
+            {
+                Color c = alanRengi;
+                c.a *= 0.55f;
+                foreach (Koordinat k in Mac.DoneDoneAlani(harita, konum, gm.Mac.Ayarlar)) { KareCiz(k, c, 0.015f); AlanKareSayisi++; }
+            }
+
             if (Atis(kart))
             {
+                // Menzilli atış (Balta Fırlatma): menzilin tamamı sarı
+                if (kart.menzil > 0)
+                    foreach (Koordinat k in hedefler) { KareCiz(k, hedefRengi, 0.01f); HedefKareSayisi++; }
                 if (!fareGecerli) return;
                 bool delici = DeliciKalir(sahip, gm.KuyrukGetir(sahip).Hamleler.Count);
                 AtisYolu iz = HedefKurallari.AtisIzi(harita, kart, konum, fare.Value, HedefKurallari.HaritaAtisEngeli(harita, delici));
@@ -240,7 +281,13 @@ public class GorselGeriBildirim : MonoBehaviour
                 if (h.Yetenek == AktifYetenek.KozmikGirdap)
                     foreach (Koordinat k in Yetenekler.GirdapAlani(h.Hedef))
                         if (harita.OyunAlaninda(k)) KareCiz(k, soluk, 0.005f);
-                EtiketCiz(h.Hedef, $"{i + 1}: {Yetenekler.Ad(h.Yetenek)}", renk, no);
+                string yad = Yetenekler.Ad(h.Yetenek);
+                if (h.Yetenek == AktifYetenek.Sicrayis)
+                {
+                    foreach (Koordinat k in Yetenekler.SicrayisAlani(harita, h.Hedef, h.Secenek == 0)) KareCiz(k, soluk, 0.005f);
+                    yad += h.Secenek == 0 ? " (balta)" : " (kalkan)";
+                }
+                EtiketCiz(h.Hedef, $"{i + 1}: {yad}", renk, no);
                 continue;
             }
             if (h.Tip != HamleTipi.Kart) continue;
@@ -254,10 +301,13 @@ public class GorselGeriBildirim : MonoBehaviour
                 cizgi.a = 0.45f;
                 CizgiCiz(iz.Noktalar, cizgi, nisanLazeriKalinligi * 0.7f);
             }
+            else if (h.DoneDoneMi)
+                foreach (Koordinat k in Mac.DoneDoneAlani(harita, h.Baslangic, gm.Mac.Ayarlar)) KareCiz(k, soluk, 0.005f);
             else
                 foreach (Koordinat k in HedefKurallari.EtkiAlani(harita, h.Kart, h.Baslangic, h.Hedef, h.Yonelim, kalintilar))
                     KareCiz(k, soluk, 0.005f);
-            EtiketCiz(h.Hedef, $"{i + 1}: {CardManager.KartAdi(h.Kart)}", renk, no);
+            string etiket = h.DoneDoneMi ? $"{i + 1}: {CardManager.KartAdi(h.Kart)} (son tick)" : $"{i + 1}: {CardManager.KartAdi(h.Kart)}";
+            EtiketCiz(h.Hedef, etiket, renk, no);
         }
     }
 

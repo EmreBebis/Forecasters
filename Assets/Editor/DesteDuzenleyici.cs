@@ -49,9 +49,10 @@ public class DesteDuzenleyici : EditorWindow
 
         EditorGUI.BeginChangeCheck();
         string ad = EditorGUILayout.TextField("Deste Adı", deste.desteAdi);
-        int secim = EditorGUILayout.Popup("Karakter",
-            deste.karakter == CardData.KarakterSinifi.KeskinNisanci ? 1 : 0, new[] { "Büyücü", "Keskin Nişancı" });
-        var karakter = secim == 1 ? CardData.KarakterSinifi.KeskinNisanci : CardData.KarakterSinifi.Buyucu;
+        var hepsi = Forecasters.Kurallar.Karakterler.Hepsi;
+        int secim = EditorGUILayout.Popup("Karakter", System.Math.Max(0, System.Array.IndexOf(hepsi, deste.karakter)),
+            System.Array.ConvertAll(hepsi, Forecasters.Kurallar.Karakterler.Ad));
+        var karakter = hepsi[secim];
         if (EditorGUI.EndChangeCheck())
         {
             Undo.RecordObject(deste, "Deste");

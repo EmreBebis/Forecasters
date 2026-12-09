@@ -168,6 +168,12 @@ public class GameManager : MonoBehaviour
                     if (piyon != null) piyon.KonumaGit(olay.SonrakiKonum);
                 }
             }
+            // Döne Döne Vurma çekmesi gibi tick içi konum değişiklikleri: piyon kural konumuna gider
+            for (int no = 1; no <= Mac.OyuncuSayisi; no++)
+            {
+                GridMovement piyon = PiyonGetir(no);
+                if (piyon != null && piyon.Konum != Mac.Oyuncu(no).Konum) piyon.KonumaGit(Mac.Oyuncu(no).Konum);
+            }
             // Piyonlar yeni karelerine varınca etkiler (hasar, kalkan, stun...) gösterilir
             List<EtkiOlayi> etkiler = Mac.SonEtkiler;
             yield return new WaitForSeconds(ayarlar.tickSuresi * 0.45f);

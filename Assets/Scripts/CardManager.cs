@@ -152,7 +152,9 @@ public class CardManager : MonoBehaviour
         if (mc != null) mc.PiyonSec(sahip, sessiz: true);
 
         AktifYetenek y = GameManager.instance.KuyrukGetir(sahip).Oyuncu.Yetenek;
-        string nasil = Yetenekler.HedefGerekir(y) ? "3x3 alanın merkezini seç" : "kullanmak için karakterine tıkla";
+        yetenekSecenegi = 0;
+        string nasil = y == AktifYetenek.Sicrayis ? "iniş karesini seç (fare tekeri: balta/kalkan)"
+            : Yetenekler.HedefGerekir(y) ? "3x3 alanın merkezini seç" : "kullanmak için karakterine tıkla";
         Bildirim.Goster($"Oyuncu {sahip}: {Yetenekler.Ad(y)} seçildi, {nasil}");
     }
 
@@ -163,8 +165,12 @@ public class CardManager : MonoBehaviour
         seciliYetenekSahibi = 0;
         seciliGorunum = null;
         yonelim = Yonelim.Yatay;
+        yetenekSecenegi = 0;
         if (vardi) KartSecildi?.Invoke();
     }
+
+    // Sıçrayış: 0 = balta (3x3, çok hasar), 1 = kalkan (5x5, az hasar); fare tekeriyle değişir
+    public int yetenekSecenegi;
 
     // Duvar / hat kartlarının yönü (fare tekeriyle değişir)
     public Yonelim yonelim = Yonelim.Yatay;
