@@ -217,7 +217,7 @@ public class SavasGorseli : MonoBehaviour
         if (kalan.HasValue && !gm.Mac.Bitti)
         {
             string ne = gm.Mac.KopanHalka == 0 ? "Daralma" : "Sonraki halka";
-            string zaman = kalan.Value <= 0 ? "bu aksiyonun başında" : $"{kalan.Value} tur sonra";
+            string zaman = kalan.Value <= 0 ? "bu aksiyonun sonunda" : $"{kalan.Value} tur sonra";
             sb.Append($"<color=#D8281E><b>{ne}:</b> {zaman}</color>\n");
         }
         panelYazisi.text = sb.ToString();

@@ -157,14 +157,6 @@ public class GameManager : MonoBehaviour
 
     IEnumerator AksiyonuOynat(int tickSayisi)
     {
-        // Harita daralması: halka ilk tick'ten önce kopar (düşenler varsa maç burada biter)
-        List<EtkiOlayi> bas = Mac.SonEtkiler;
-        if (bas.Count > 0)
-        {
-            EtkileriBildir(bas);
-            yield return new WaitForSeconds(ayarlar.tickSuresi * 1.3f);
-        }
-
         for (int t = 0; t < tickSayisi && !Mac.Bitti; t++)
         {
             foreach (TickOlayi olay in Mac.TickOynat(t))
@@ -185,7 +177,7 @@ public class GameManager : MonoBehaviour
 
         if (!Mac.Bitti)
         {
-            // Aksiyon sonu: Gecikmeli Yıldırım patlar, alanlar silinir
+            // Aksiyon sonu: Girdap ışınlar, Gecikmeli Yıldırım patlar, harita daralır, alanlar silinir
             List<EtkiOlayi> son = Mac.AksiyonSonu();
             // Kozmik Girdap ışınlaması: piyonlar kural konumuna anında taşınır
             for (int no = 1; no <= Mac.OyuncuSayisi; no++)
@@ -196,7 +188,7 @@ public class GameManager : MonoBehaviour
             if (son.Count > 0)
             {
                 EtkileriBildir(son);
-                yield return new WaitForSeconds(ayarlar.tickSuresi);
+                yield return new WaitForSeconds(ayarlar.tickSuresi * 1.3f);
             }
         }
 

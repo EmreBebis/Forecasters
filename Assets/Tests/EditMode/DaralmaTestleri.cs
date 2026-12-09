@@ -36,6 +36,14 @@ public class DaralmaTestleri
         mac.HazirlikBaslat();
     }
 
+    // Aksiyonu oynatıp aksiyon sonunu çalıştırır, sonraki hazırlığa geçmez
+    private void AksiyonuOyna()
+    {
+        int n = mac.AksiyonBaslat();
+        for (int t = 0; t < n; t++) mac.TickOynat(t);
+        mac.AksiyonSonu();
+    }
+
     [Test]
     public void HalkaKareleri_DisHalka36_IcHalka28()
     {
@@ -47,7 +55,7 @@ public class DaralmaTestleri
     }
 
     [Test]
-    public void SabitTurdaBaslar_UyariBirTurOnce_AksiyonBasindaKopar()
+    public void SabitTurdaBaslar_UyariBirTurOnce_AksiyonSonundaKopar()
     {
         Kur(baslangicTuru: 3);
         Assert.IsFalse(mac.DaralmaUyarisi);              // tur 1
@@ -56,19 +64,23 @@ public class DaralmaTestleri
         Assert.IsFalse(mac.BuTurKopacak);
         Assert.AreEqual(1, mac.KopmayaKalanTur);
         Assert.AreEqual(36, mac.KopacakKareler.Count);
-        Assert.AreEqual(KareTipi.Normal, harita.KareTipiAl(K(0, 0)));
 
-        TurBitir();                                      // tur 3
+        TurBitir();                                      // tur 3: kopma turu
         Assert.IsTrue(mac.BuTurKopacak);
         Assert.AreEqual(0, mac.KopmayaKalanTur);
-        Assert.AreEqual(KareTipi.Normal, harita.KareTipiAl(K(0, 0))); // hazırlıkta henüz kopmadı
 
-        mac.AksiyonBaslat();
+        int n = mac.AksiyonBaslat();
+        for (int t = 0; t < n; t++) mac.TickOynat(t);
+        Assert.AreEqual(KareTipi.Normal, harita.KareTipiAl(K(0, 0))); // aksiyon boyunca henüz kopmadı
+        Assert.IsTrue(mac.DaralmaUyarisi);
+
+        mac.AksiyonSonu();
         Assert.AreEqual(KareTipi.Cukur, harita.KareTipiAl(K(0, 0)));
         Assert.AreEqual(KareTipi.Cukur, harita.KareTipiAl(K(9, 4)));
         Assert.AreEqual(KareTipi.Normal, harita.KareTipiAl(K(1, 1)));
         Assert.AreEqual(1, mac.KopanHalka);
         Assert.AreEqual(6, mac.SonrakiKopmaTuru);
+        Assert.IsFalse(mac.DaralmaUyarisi);
         Assert.IsNotNull(mac.SonEtkiler.Find(e => e.Tip == OlayTipi.HaritaDaraldi));
     }
 
@@ -104,7 +116,7 @@ public class DaralmaTestleri
     {
         Kur(baslangicTuru: 2, k1: K(0, 5), k2: K(5, 5));
         TurBitir();                                      // tur 2: kopma turu
-        mac.AksiyonBaslat();
+        AksiyonuOyna();
         Assert.IsTrue(mac.Bitti);
         Assert.AreEqual(2, mac.Kazanan);
         Assert.AreEqual(0, o1.Hp);
@@ -116,33 +128,47 @@ public class DaralmaTestleri
     {
         Kur(baslangicTuru: 2, k1: K(0, 5), k2: K(9, 5));
         TurBitir();
-        mac.AksiyonBaslat();
+        AksiyonuOyna();
         Assert.IsTrue(mac.Bitti);
         Assert.AreEqual(0, mac.Kazanan);
     }
 
     [Test]
-    public void UyariTurundaHalkadanKacilabilir()
+    public void KopmaTurununAksiyonundaHalkadanKacilabilir()
     {
-        Kur(baslangicTuru: 3, k1: K(0, 5), k2: K(5, 5));
-        TurBitir();                                      // tur 2: uyarı
+        Kur(baslangicTuru: 2, k1: K(0, 5), k2: K(5, 5));
+        TurBitir();                                      // tur 2: kopma turu
         Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).HareketEkle(harita, K(1, 5), 1));
-        TurBitir();                                      // tur 3: kopma turu
-        mac.AksiyonBaslat();
+        AksiyonuOyna();
         Assert.IsFalse(mac.Bitti);
         Assert.AreEqual(K(1, 5), o1.Konum);
     }
 
     [Test]
-    public void KopmaTurundaKopacakKareyeYurunemez_UyariTurundaYurunebilir()
+    public void HalkayaAksiyonSirasindaGirilebilir_SonundaOradaKalanDuser()
     {
-        Kur(baslangicTuru: 3, k1: K(1, 5));
-        TurBitir();                                      // tur 2: uyarı, henüz yasak yok
+        Kur(baslangicTuru: 2, k1: K(1, 5), k2: K(5, 5));
+        TurBitir();                                      // tur 2: kopma turu, halkaya yürümek serbest
         Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).HareketEkle(harita, K(0, 5), 1));
-        mac.Kuyruk(1).SonuncuyuGeriAl();
-        TurBitir();                                      // tur 3: kopma turu
-        Assert.AreEqual(EklemeSonucu.GecersizAdim, mac.Kuyruk(1).HareketEkle(harita, K(0, 5), 1));
-        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).HareketEkle(harita, K(2, 5), 1));
+        AksiyonuOyna();
+        Assert.IsTrue(mac.Bitti);
+        Assert.AreEqual(2, mac.Kazanan);
+    }
+
+    [Test]
+    public void GecikmeliYildirimOnceOldururse_DaralmaOlmaz()
+    {
+        Kur(baslangicTuru: 2, k1: K(3, 3), k2: K(0, 5));
+        var yildirim = ScriptableObject.CreateInstance<CardData>();
+        yildirim.hedefTipi = HedefTipi.Kare; yildirim.alanSekli = AlanSekli.TekKare; yildirim.hasar = 20;
+        yildirim.apBedeli = 1; yildirim.etkiZamani = EtkiZamani.AksiyonSonu;
+        TurBitir();
+        Assert.AreEqual(EklemeSonucu.Eklendi, mac.Kuyruk(1).KartEkle(harita, yildirim, K(0, 5)));
+        AksiyonuOyna();
+        Assert.IsTrue(mac.Bitti);
+        Assert.AreEqual(1, mac.Kazanan);
+        Assert.IsNull(mac.SonEtkiler.Find(e => e.Tip == OlayTipi.Dustu));
+        Object.DestroyImmediate(yildirim);
     }
 
     [Test]
@@ -153,7 +179,7 @@ public class DaralmaTestleri
         harita.DuvarEkle(K(0, 4), Kenar.Dogu);
         mac.KalintiEkle(K(0, 6));
         TurBitir();
-        mac.AksiyonBaslat();
+        AksiyonuOyna();
         Assert.AreEqual(KareTipi.Cukur, harita.KareTipiAl(K(0, 3)));
         Assert.AreEqual(Kenar.Yok, harita.DuvarlariAl(K(0, 4)));
         CollectionAssert.DoesNotContain(mac.Kalintilar, K(0, 6));

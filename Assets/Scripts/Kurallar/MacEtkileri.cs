@@ -471,6 +471,9 @@ namespace Forecasters.Kurallar
                 OlumKontrol(tick);
             }
 
+            // Harita daralması: aksiyonun en sonunda halka kopar, üstünde kalan düşer
+            DaralmaAksiyonSonu(tick);
+
             gecikmeliler.Clear();
             alanlar.Clear();
             girdaplar.Clear();

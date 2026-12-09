@@ -77,8 +77,8 @@ public class DaralmaGorseli : MonoBehaviour
     {
         if (durum != OyunDurumu.Planlama || gm.Mac == null || !gm.Mac.DaralmaUyarisi) return;
         string mesaj = gm.Mac.BuTurKopacak
-            ? "HARİTA DARALIYOR: kırmızı kareler bu aksiyonun başında kopacak! Üstünde kalan düşer."
-            : "HARİTA DARALIYOR: kırmızı kareler sonraki turun aksiyon başında kopacak. Bu tur çık!";
+            ? "HARİTA DARALIYOR: kırmızı kareler bu aksiyonun sonunda kopacak! Aksiyon bittiğinde üstünde kalan düşer."
+            : "HARİTA DARALIYOR: kırmızı kareler sonraki turun aksiyon sonunda kopacak.";
         Bildirim.Goster(mesaj, new Color(1f, 0.35f, 0.3f));
     }
 

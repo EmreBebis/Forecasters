@@ -132,8 +132,6 @@ namespace Forecasters.Kurallar
         {
             Faz = Faz.Aksiyon;
             ToplamTick = 0;
-            SonEtkiler = new List<EtkiOlayi>();
-            DaralmaAksiyonBasi(); // halka koparsa ilk tick'ten önce
             for (int i = 0; i < OyuncuSayisi; i++)
             {
                 zaman[i].Clear();
