@@ -24,6 +24,7 @@ namespace Forecasters.Simulasyon
         private int adayPlan = 16;
         private int rakipTahmini = 6;
         private float sicaklik = 0.04f;
+        private bool rastgeleDeste = true;
 
         private Simulator sim;
         private Is calisan = Is.Yok;
@@ -53,6 +54,8 @@ namespace Forecasters.Simulasyon
                 sim.Karakterler.Add(new SimKarakter { Sinif = d.karakter, Deste = d.KartListesi() });
             }
             sim.Yukle(File.Exists(ModelYolu) ? File.ReadAllText(ModelYolu) : null);
+            KartKatalogu katalog = AssetDatabase.LoadAssetAtPath<KartKatalogu>("Assets/Veri/KartKatalogu.asset");
+            sim.Katalog = rastgeleDeste && katalog != null ? katalog.kartlar : null;
             return sim;
         }
 
@@ -69,6 +72,8 @@ namespace Forecasters.Simulasyon
                 adayPlan = EditorGUILayout.IntSlider("Aday plan", adayPlan, 4, 64);
                 rakipTahmini = EditorGUILayout.IntSlider("Rakip tahmini", rakipTahmini, 1, 20);
                 sicaklik = EditorGUILayout.Slider("Rastgelelik (sıcaklık)", sicaklik, 0f, 0.3f);
+                bool rd = EditorGUILayout.Toggle(new GUIContent("Rastgele desteler", "Her maçta kurala uygun rastgele deste: bütün kartlar ve kombinasyonlar denenir. Kapalıysa hazır desteler."), rastgeleDeste);
+                if (rd != rastgeleDeste) { rastgeleDeste = rd; sim = null; }
 
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Eğitim (self-play)", EditorStyles.boldLabel);
@@ -169,7 +174,8 @@ namespace Forecasters.Simulasyon
                     else
                     {
                         var (a, b) = eslesmeSirasi[yapilan];
-                        degerlendirme.Ekle(a, b, s.DegerlendirmeMaci(a, b, rng.Next()));
+                        Dictionary<CardData, int> da = s.RastgeleDeste(a, rng), db = s.RastgeleDeste(b, rng);
+                        degerlendirme.Ekle(a, b, s.DegerlendirmeMaci(a, b, rng.Next(), da, db), da, db);
                         yapilan++;
                     }
                 }

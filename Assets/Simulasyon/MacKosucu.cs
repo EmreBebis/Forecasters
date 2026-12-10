@@ -30,6 +30,8 @@ namespace Forecasters.Simulasyon
         public CardData.KarakterSinifi Karakter;
         public List<CardData> Deste;
         public IBeyin Beyin;
+        // Rakibin bu oyuncunun destesi hakkındaki tahmini (gerçek deste gizli); null = gerçek deste
+        public List<CardData> Bilinen;
     }
 
     // Bir maçın sonucu ve istatistikleri
@@ -87,7 +89,7 @@ namespace Forecasters.Simulasyon
                     bilgiler[i] = new PlanlamaBilgisi
                     {
                         Mac = hazirlik.Kopya(), No = i + 1, El = new List<CardData>(desteler[i].El),
-                        RakipDestesi = kurulum[1 - i].Deste, HareketAp = hareketAp, Rng = new Random(rng.Next())
+                        RakipDestesi = kurulum[1 - i].Bilinen ?? kurulum[1 - i].Deste, HareketAp = hareketAp, Rng = new Random(rng.Next())
                     };
                     planlar[i] = kurulum[i].Beyin.Planla(bilgiler[i]) ?? new List<PlanAdimi>();
                 }
