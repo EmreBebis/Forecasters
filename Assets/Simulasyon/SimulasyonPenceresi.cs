@@ -25,6 +25,9 @@ namespace Forecasters.Simulasyon
         private int rakipTahmini = 6;
         private float sicaklik = 0.04f;
         private bool rastgeleDeste = true;
+        // Deney ayarları: oyundan çıkarılmış sayılan kartlar (virgülle) ve Muhafız Tehdit pasifi
+        private string haricKartlar = "";
+        private bool tehditKapali;
 
         private Simulator sim;
         private Is calisan = Is.Yok;
@@ -46,16 +49,26 @@ namespace Forecasters.Simulasyon
             if (sim != null) return sim;
             sim = new Simulator { Ayar = AssetDatabase.LoadAssetAtPath<OyunAyarlari>("Assets/Ayarlar/OyunAyarlari.asset") };
             if (sim.Ayar == null) sim.Ayar = CreateInstance<OyunAyarlari>();
+            var haric = new HashSet<string>(haricKartlar.Split(',').Select(x => x.Trim()).Where(x => x.Length > 0));
+            if (tehditKapali)
+            {
+                // Asıl ayar dosyasına dokunmadan kopyası değiştirilir
+                sim.Ayar = Instantiate(sim.Ayar);
+                sim.Ayar.hideFlags = HideFlags.HideAndDontSave;
+                sim.Ayar.etki.tehditHasari = 0;
+                sim.Notlar.Add("Muhafız Tehdit Alanı pasifi KAPALI");
+            }
+            if (haric.Count > 0) sim.Notlar.Add("Oyundan çıkarılan kartlar: " + string.Join(", ", haric));
             foreach (string yol in AssetDatabase.FindAssets("t:DesteTanimi", new[] { "Assets/Veri/Desteler" }).Select(AssetDatabase.GUIDToAssetPath))
             {
                 var d = AssetDatabase.LoadAssetAtPath<DesteTanimi>(yol);
                 // Her karakterin hazır başlangıç destesi ("<Karakter> Destesi")
                 if (d == null || d.karakter == CardData.KarakterSinifi.Tumu || d.desteAdi != Karakterler.Ad(d.karakter) + " Destesi") continue;
-                sim.Karakterler.Add(new SimKarakter { Sinif = d.karakter, Deste = d.KartListesi() });
+                sim.Karakterler.Add(new SimKarakter { Sinif = d.karakter, Deste = d.KartListesi().Where(c => c != null && !haric.Contains(c.kartAdi)).ToList() });
             }
             sim.Yukle(File.Exists(ModelYolu) ? File.ReadAllText(ModelYolu) : null);
             KartKatalogu katalog = AssetDatabase.LoadAssetAtPath<KartKatalogu>("Assets/Veri/KartKatalogu.asset");
-            sim.Katalog = rastgeleDeste && katalog != null ? katalog.kartlar : null;
+            sim.Katalog = rastgeleDeste && katalog != null ? katalog.kartlar.Where(c => c != null && !haric.Contains(c.kartAdi)).ToList() : null;
             return sim;
         }
 
@@ -74,6 +87,10 @@ namespace Forecasters.Simulasyon
                 sicaklik = EditorGUILayout.Slider("Rastgelelik (sıcaklık)", sicaklik, 0f, 0.3f);
                 bool rd = EditorGUILayout.Toggle(new GUIContent("Rastgele desteler", "Her maçta kurala uygun rastgele deste: bütün kartlar ve kombinasyonlar denenir. Kapalıysa hazır desteler."), rastgeleDeste);
                 if (rd != rastgeleDeste) { rastgeleDeste = rd; sim = null; }
+                string hk = EditorGUILayout.TextField(new GUIContent("Oyundan çıkar", "Virgülle kart adları: hiçbir desteye girmez"), haricKartlar);
+                if (hk != haricKartlar) { haricKartlar = hk; sim = null; }
+                bool tk = EditorGUILayout.Toggle(new GUIContent("Muhafız pasifi kapalı", "Tehdit Alanı bu simülasyonda işlemez (asıl ayarlar değişmez)"), tehditKapali);
+                if (tk != tehditKapali) { tehditKapali = tk; sim = null; }
 
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Eğitim (self-play)", EditorStyles.boldLabel);
@@ -236,9 +253,11 @@ namespace Forecasters.Simulasyon
         }
 
         // Betik için: pencere açmadan arka planda eğitim (ilerleme ogrenilen.json dosyasına yazılır), ardından istenirse rapor
-        public static void ArkaPlanda(int egitim, int egriAraligi, int egriMaci, int degerlendirme)
+        public static void ArkaPlanda(int egitim, int egriAraligi, int egriMaci, int degerlendirme, string haric = "", bool tehditKapali = false)
         {
             var p = CreateInstance<SimulasyonPenceresi>();
+            p.haricKartlar = haric;
+            p.tehditKapali = tehditKapali;
             p.hideFlags = HideFlags.HideAndDontSave;
             p.sessiz = true;
             p.egitimMaci = egitim;

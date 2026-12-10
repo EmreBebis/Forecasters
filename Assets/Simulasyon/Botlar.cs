@@ -24,6 +24,7 @@ namespace Forecasters.Simulasyon
     {
         public int AdayPlan = 16;        // kendi denediği plan sayısı
         public int RakipTahmini = 6;     // her aday için düşünülen rakip planı
+        public int Iyilestirme = 3;      // en iyi kaç planın sonu yeniden denenir (her biri 3 varyasyon)
         public double Sicaklik = 0.04;   // karar rastgeleliği (insan gibi okunmazlık); 0 = hep en iyisi
         public double Temkin = 0.3;      // kötü senaryoya verilen ağırlık (0 ortalama, 1 en kötü durum)
         public bool Ogren = true;
@@ -36,6 +37,11 @@ namespace Forecasters.Simulasyon
         private readonly DegerModeli deger;
         private readonly RakipModeli rakipModeli;
         private readonly UslupModeli uslup;
+        private readonly KomboModeli kombo;
+        // Kombo öğrenimi: son iki turda oynanan kartlar ve son turun başındaki değer
+        private List<CardData> ikiTurOnce = new List<CardData>(), sonTur = new List<CardData>(), rakipSonTur = new List<CardData>();
+        private double? sonTurDegeri;
+        private CardData.KarakterSinifi karakter;
         private readonly List<double[]> secilenUsluplar = new List<double[]>();
         private readonly BotAyarlari ayar;
         private readonly List<double[]> durumlar = new List<double[]>();
@@ -43,8 +49,9 @@ namespace Forecasters.Simulasyon
         public string Ad { get; }
         public long Simulasyon { get; private set; }
 
-        public OgrenenBot(string ad, DegerModeli deger, RakipModeli rakip, UslupModeli uslup, BotAyarlari ayar)
+        public OgrenenBot(string ad, DegerModeli deger, RakipModeli rakip, UslupModeli uslup, KomboModeli kombo, BotAyarlari ayar)
         {
+            this.kombo = kombo;
             this.uslup = uslup;
             Ad = ad;
             this.deger = deger;
@@ -60,6 +67,14 @@ namespace Forecasters.Simulasyon
             anahtar = DegerModeli.Anahtar(baz.Oyuncu(no).Karakter, baz.Oyuncu(rno).Karakter);
             string rakipAnahtari = DegerModeli.Anahtar(baz.Oyuncu(rno).Karakter, baz.Oyuncu(no).Karakter);
             durumlar.Add(Ozellikler.Hesapla(baz, no));
+            karakter = baz.Oyuncu(no).Karakter;
+
+            // Geçen turun kazancı (değer artışı) o turda oynanan kartlara ve kombolarına yazılır
+            double simdi = deger.Deger(baz, no);
+            if (ayar.Ogren && sonTurDegeri.HasValue && sonTur.Count > 0)
+                kombo.Ogren(karakter, ikiTurOnce, sonTur, simdi - sonTurDegeri.Value);
+            var benimKombo = new KomboBaglami { Model = kombo, Karakter = karakter, OncekiTur = sonTur };
+            var rakipKombo = new KomboBaglami { Model = kombo, Karakter = baz.Oyuncu(rno).Karakter, OncekiTur = rakipSonTur };
 
             // 1) Rakibin olası planları: elini bilmediği için destesinden rastgele el çeker,
             //    rakip modeline göre (bu rakip genelde ne yapıyor) ağırlıklı seçer
@@ -69,7 +84,7 @@ namespace Forecasters.Simulasyon
             for (int i = 0; i < ayar.RakipTahmini * 3; i++)
             {
                 List<CardData> el = RastgeleEl(b.RakipDestesi, r);
-                List<PlanAdimi> p = PlanUretici.Uret(baz, rno, el, benimKonum, Uslup.Kur(uslup.Ornekle(rakipAnahtari, r)), r, b.HareketAp);
+                List<PlanAdimi> p = PlanUretici.Uret(baz, rno, el, benimKonum, Uslup.Kur(uslup.Ornekle(rakipAnahtari, r)), r, b.HareketAp, 10, rakipKombo);
                 havuz.Add(p);
                 agirlik.Add(rakipModeli.Olasilik(rakipAnahtari, RakipModeli.Kova(baz, rno, p, b.HareketAp)));
             }
@@ -99,16 +114,45 @@ namespace Forecasters.Simulasyon
             {
                 double[] u = uslup.Ornekle(anahtar, r);
                 usluplar.Add(u);
-                adaylar.Add(PlanUretici.Uret(baz, no, b.El, odaklar, Uslup.Kur(u), r, b.HareketAp));
+                adaylar.Add(PlanUretici.Uret(baz, no, b.El, odaklar, Uslup.Kur(u), r, b.HareketAp, 10, benimKombo));
             }
 
-            var puan = new double[adaylar.Count];
-            for (int a = 0; a < adaylar.Count; a++)
+            var puan = new List<double>();
+            for (int a = 0; a < adaylar.Count; a++) puan.Add(Puanla(adaylar[a]));
+
+            // 3b) Yerel arama: en iyi planların başı korunup sonu farklı biçimde yeniden üretilir
+            var sira = new List<int>();
+            for (int i = 1; i < adaylar.Count; i++) if (adaylar[i].Count > 0) sira.Add(i);
+            sira.Sort((x, y) => puan[y].CompareTo(puan[x]));
+            for (int s = 0; s < Math.Min(ayar.Iyilestirme, sira.Count); s++)
+            {
+                List<PlanAdimi> iyi = adaylar[sira[s]];
+                for (int v = 0; v < 3; v++)
+                {
+                    var onEk = iyi.GetRange(0, r.Next(iyi.Count));
+                    double[] u = uslup.Ornekle(anahtar, r);
+                    var yeni = PlanUretici.Uret(baz, no, b.El, odaklar, Uslup.Kur(u), r, b.HareketAp, 10, benimKombo, onEk);
+                    adaylar.Add(yeni);
+                    usluplar.Add(u);
+                    puan.Add(Puanla(yeni));
+                }
+            }
+
+            // 4) Softmax seçim: iyi planlar öne çıkar ama bot tamamen tahmin edilebilir olmaz
+            int secilen = Softmax(puan.ToArray(), ayar.Sicaklik, r);
+            if (usluplar[secilen] != null) secilenUsluplar.Add(usluplar[secilen]);
+            ikiTurOnce = sonTur;
+            sonTur = new List<CardData>();
+            foreach (PlanAdimi a in adaylar[secilen]) if (a.Tip == HamleTipi.Kart) sonTur.Add(a.Kart);
+            sonTurDegeri = simdi;
+            return adaylar[secilen];
+
+            double Puanla(List<PlanAdimi> aday)
             {
                 double top = 0, enKotu = double.MaxValue;
                 foreach (List<PlanAdimi> rp in rakipPlanlari)
                 {
-                    Mac m = no == 1 ? Planlar.Oynat(baz, adaylar[a], rp, b.HareketAp) : Planlar.Oynat(baz, rp, adaylar[a], b.HareketAp);
+                    Mac m = no == 1 ? Planlar.Oynat(baz, aday, rp, b.HareketAp) : Planlar.Oynat(baz, rp, aday, b.HareketAp);
                     Simulasyon++;
                     if (!m.Bitti) m.HazirlikBaslat();
                     double v = deger.Deger(m, no);
@@ -116,13 +160,8 @@ namespace Forecasters.Simulasyon
                     enKotu = Math.Min(enKotu, v);
                 }
                 double ort = top / Math.Max(1, rakipPlanlari.Count);
-                puan[a] = (1 - ayar.Temkin) * ort + ayar.Temkin * (rakipPlanlari.Count > 0 ? enKotu : ort);
+                return (1 - ayar.Temkin) * ort + ayar.Temkin * (rakipPlanlari.Count > 0 ? enKotu : ort);
             }
-
-            // 4) Softmax seçim: iyi planlar öne çıkar ama bot tamamen tahmin edilebilir olmaz
-            int secilen = Softmax(puan, ayar.Sicaklik, r);
-            if (usluplar[secilen] != null) secilenUsluplar.Add(usluplar[secilen]);
-            return adaylar[secilen];
         }
 
         public void TurSonu(PlanlamaBilgisi b, List<PlanAdimi> rakipPlani)
@@ -132,17 +171,24 @@ namespace Forecasters.Simulasyon
             int rno = 3 - b.No;
             string rakipAnahtari = DegerModeli.Anahtar(baz.Oyuncu(rno).Karakter, baz.Oyuncu(b.No).Karakter);
             rakipModeli.Gozlemle(rakipAnahtari, RakipModeli.Kova(baz, rno, rakipPlani, b.HareketAp));
+            rakipSonTur = new List<CardData>();
+            foreach (PlanAdimi a in rakipPlani) if (a.Tip == HamleTipi.Kart) rakipSonTur.Add(a.Kart);
         }
 
         public void MacSonu(int no, int kazanan)
         {
             if (ayar.Ogren && anahtar != null)
             {
+                // Son turun kazancı: maç sonucuna göre
+                if (sonTurDegeri.HasValue && sonTur.Count > 0)
+                    kombo.Ogren(karakter, ikiTurOnce, sonTur, (kazanan == 0 ? 0 : kazanan == no ? 1 : -1) - sonTurDegeri.Value);
                 deger.Ogren(anahtar, durumlar, kazanan == 0 ? 0 : kazanan == no ? 1 : -1);
                 if (kazanan == no) uslup.Ogren(anahtar, secilenUsluplar);
             }
             durumlar.Clear();
             secilenUsluplar.Clear();
+            ikiTurOnce = new List<CardData>(); sonTur = new List<CardData>(); rakipSonTur = new List<CardData>();
+            sonTurDegeri = null;
         }
 
         private static List<CardData> RastgeleEl(IReadOnlyList<CardData> deste, Random r)

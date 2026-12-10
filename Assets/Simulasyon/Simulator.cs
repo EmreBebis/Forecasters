@@ -22,6 +22,7 @@ namespace Forecasters.Simulasyon
         public DegerModeli deger = new DegerModeli();
         public RakipModeli rakip = new RakipModeli();
         public UslupModeli uslup = new UslupModeli();
+        public KomboModeli kombo = new KomboModeli();
         public int egitimMaci;
         public List<EgriNoktasi> egri = new List<EgriNoktasi>();
     }
@@ -43,6 +44,7 @@ namespace Forecasters.Simulasyon
         public int TurSiniri = 60;
         // Doluysa her maçta kurala uygun rastgele desteler kurulur (bütün kartlar denensin diye)
         public List<CardData> Katalog;
+        public List<string> Notlar = new List<string>();   // rapora yazılan deney ayarları
         private readonly Random rng = new Random();
 
         public Dictionary<CardData, int> RastgeleDeste(SimKarakter k, Random r) =>
@@ -51,7 +53,7 @@ namespace Forecasters.Simulasyon
         private OgrenenBot YeniBot(string ad, bool ogren, OgrenilmisBilgi b = null)
         {
             b = b ?? Bilgi;
-            return new OgrenenBot(ad, b.deger, b.rakip, b.uslup, new BotAyarlari
+            return new OgrenenBot(ad, b.deger, b.rakip, b.uslup, b.kombo, new BotAyarlari
             {
                 AdayPlan = Bot.AdayPlan, RakipTahmini = Bot.RakipTahmini, Sicaklik = Bot.Sicaklik, Temkin = Bot.Temkin, Ogren = ogren
             });
@@ -252,6 +254,8 @@ namespace Forecasters.Simulasyon
             sb.AppendLine();
             sb.AppendLine($"Eğitim maçı: {sim.Bilgi.egitimMaci}. Değerlendirme maçı: {mac}. Bot: {sim.Bot.AdayPlan} aday plan, {sim.Bot.RakipTahmini} rakip tahmini, sıcaklık {sim.Bot.Sicaklik}.");
             sb.AppendLine();
+            foreach (string n in sim.Notlar) sb.AppendLine($"**Deney ayarı:** {n}  ");
+            if (sim.Notlar.Count > 0) sb.AppendLine();
             sb.AppendLine("Sonuçlar botların oyunundan çıkıyor; kesin hüküm değil, işaret olarak okunmalı.");
             sb.AppendLine();
 
@@ -314,6 +318,28 @@ namespace Forecasters.Simulasyon
             sb.AppendLine();
 
             if (ornekler.Count > 0) DesteAnalizi(sb, sim, tumKartlar);
+
+            sb.AppendLine("## Öğrenilen kombolar");
+            sb.AppendLine("Botun oynadıkça öğrendiği kart ikilileri: A kartı aynı turda B'den önce ya da bir önceki turda oynandığında, B'nin oynandığı turda botun durumu");
+            sb.AppendLine("B'nin tek başına ortalamasından ne kadar daha iyi oldu (değer puanı ×100; +10 kabaca bir turda 1-2 can üstünlüğü). En az 40 gözlem.");
+            sb.AppendLine();
+            foreach (SimKarakter kr in sim.Karakterler)
+            {
+                var l = sim.Bilgi.kombo.Liste(kr.Sinif, 40);
+                if (l.Count == 0) continue;
+                sb.AppendLine($"### {kr.Ad}");
+                sb.AppendLine();
+                sb.AppendLine("| Kombo (önce > sonra) | Değer | Gözlem |");
+                sb.AppendLine("|---|---|---|");
+                var sirali = l.OrderByDescending(x => x.deger).ToList();
+                foreach (var x in sirali.Take(10)) sb.AppendLine($"| {x.ikili} | {x.deger * 100:+0;-0;0} | {x.n} |");
+                if (sirali.Count > 13)
+                {
+                    sb.AppendLine("| … en zayıflar: | | |");
+                    foreach (var x in sirali.Skip(sirali.Count - 3)) sb.AppendLine($"| {x.ikili} | {x.deger * 100:+0;-0;0} | {x.n} |");
+                }
+                sb.AppendLine();
+            }
 
             sb.AppendLine("## Öğrenilen oyun üslubu");
             sb.AppendLine("Her eşleşmede botun kazandıran üslubu (0-1; 0,5 başlangıç). Yaklaşma: 0 kaçar, 1 üstüne gider.");

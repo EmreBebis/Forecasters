@@ -40,16 +40,29 @@ namespace Forecasters.Simulasyon
 
         // Hazırlıktaki maçta 'no' için geçerli bir plan üretir. odaklar: rakibin bulunması beklenen kareler.
         public static List<PlanAdimi> Uret(Mac baz, int no, IReadOnlyList<CardData> el, IReadOnlyList<Koordinat> odaklar,
-            Uslup u, Random r, int hareketAp, int adimSiniri = 10)
+            Uslup u, Random r, int hareketAp, int adimSiniri = 10, KomboBaglami kombo = null, IReadOnlyList<PlanAdimi> onEk = null)
         {
             Mac m = baz.Kopya();
             OyuncuKuyrugu k = m.Kuyruk(no);
             OyuncuDurumu ben = m.Oyuncu(no);
             var kalanEl = new List<CardData>(el);
             var plan = new List<PlanAdimi>();
+            // Kombo için bu turda ve önceki turda oynanan kartlar
+            var oncekiler = new List<CardData>();
+            if (kombo?.OncekiTur != null) oncekiler.AddRange(kombo.OncekiTur);
+            // Ön ek: iyi bir planın başı korunur, gerisi yeniden üretilir (yerel arama)
+            if (onEk != null)
+            {
+                int n = Planlar.Uygula(m, no, onEk, hareketAp);
+                for (int i = 0; i < n; i++)
+                {
+                    plan.Add(onEk[i]);
+                    if (onEk[i].Tip == HamleTipi.Kart) { kalanEl.Remove(onEk[i].Kart); oncekiler.Add(onEk[i].Kart); }
+                }
+            }
             var secenekler = new List<(double agirlik, int tur, int indeks)>();
 
-            for (int adim = 0; adim < adimSiniri; adim++)
+            for (int adim = plan.Count; adim < adimSiniri; adim++)
             {
                 if (k.SonHamleKilitli) break;
                 Koordinat konum = k.SanalKonum;
@@ -68,7 +81,8 @@ namespace Forecasters.Simulasyon
                     }
                 for (int i = 0; i < kalanEl.Count; i++)
                     if (kalanEl[i].apBedeli <= ben.Ap && HedefKurallari.SinifUygunMu(kalanEl[i], ben.Karakter))
-                        secenekler.Add((u.Saldirganlik / Math.Max(1, kalanEl.Count / 2), 2, i));
+                        secenekler.Add((u.Saldirganlik / Math.Max(1, kalanEl.Count / 2) *
+                            (kombo != null ? kombo.Model.Carpan(kombo.Karakter, oncekiler, kalanEl[i]) : 1), 2, i));
                 if (ben.YetenekHazir && !k.YetenekKuyrukta) secenekler.Add((u.Saldirganlik * 0.6, 3, 0));
                 if (secenekler.Count == 0) break;
 
@@ -87,7 +101,7 @@ namespace Forecasters.Simulasyon
                     var tek = new[] { a.Value };
                     if (Planlar.Uygula(m, no, tek, hareketAp) != 1) continue;
                     plan.Add(a.Value);
-                    if (tur == 2) kalanEl.RemoveAt(indeks);
+                    if (tur == 2) { oncekiler.Add(kalanEl[indeks]); kalanEl.RemoveAt(indeks); }
                     eklendi = true;
                 }
                 if (!eklendi) break;

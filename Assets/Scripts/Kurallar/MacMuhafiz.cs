@@ -240,7 +240,7 @@ namespace Forecasters.Kurallar
         {
             for (int i = 0; i < OyuncuSayisi; i++)
             {
-                if (!MuhafizMi(i) || oyuncular[i].Oldu) continue;
+                if (!MuhafizMi(i) || oyuncular[i].Oldu || Ayarlar.tehditHasari <= 0) continue; // 0 = pasif kapalı (simülasyon deneyleri)
                 int r = 1 - i;
                 OyuncuDurumu rakip = oyuncular[r];
                 if (Koordinat.Chebyshev(oyuncular[i].Konum, rakip.Konum) > 1) continue;
