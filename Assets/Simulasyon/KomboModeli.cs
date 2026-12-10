@@ -22,7 +22,10 @@ namespace Forecasters.Simulasyon
         [Serializable]
         public class Giris
         {
-            public string anahtar;
+            public string anahtar;      // okunabilir ad (rapor ve JSON için)
+            public int karakter;
+            public string a;            // "" = B'nin tek başına kaydı
+            public string b;
             public double toplam;
             public int n;
         }
@@ -30,32 +33,37 @@ namespace Forecasters.Simulasyon
         public List<Giris> girisler = new List<Giris>();
         public double guc = 6;          // kombo değerinin seçim ağırlığına etkisi
         public int guvenSayisi = 20;    // az gözlemde değer bu kadar sıfıra çekilir
-        [NonSerialized] private Dictionary<string, Giris> dizin;
 
-        private Giris Al(string anahtar, bool olustur)
+        // Hızlı arama: metin birleştirmeden (karakter, A, B) üçlüsüyle; JSON'dan yüklenince yeniden kurulur
+        [NonSerialized] private Dictionary<(int, string, string), Giris> dizin;
+
+        private Giris Al(CardData.KarakterSinifi k, string a, string b, bool olustur)
         {
             if (dizin == null || dizin.Count != girisler.Count)
             {
-                dizin = new Dictionary<string, Giris>();
-                foreach (Giris g in girisler) dizin[g.anahtar] = g;
+                dizin = new Dictionary<(int, string, string), Giris>();
+                foreach (Giris g in girisler) dizin[(g.karakter, g.a ?? "", g.b)] = g;
             }
+            var anahtar = ((int)k, a, b);
             if (dizin.TryGetValue(anahtar, out Giris v)) return v;
             if (!olustur) return null;
-            v = new Giris { anahtar = anahtar };
+            v = new Giris
+            {
+                karakter = (int)k, a = a, b = b,
+                anahtar = $"{Karakterler.Ad(k)}|" + (a.Length > 0 ? $"{a} > {b}" : b)
+            };
             girisler.Add(v);
             dizin[anahtar] = v;
             return v;
         }
 
-        public static string TekAnahtar(CardData.KarakterSinifi k, string b) => $"{Karakterler.Ad(k)}|{b}";
-        public static string IkiliAnahtar(CardData.KarakterSinifi k, string a, string b) => $"{Karakterler.Ad(k)}|{a} > {b}";
-
         // Kombo değeri (güven ağırlıklı); bilinmiyorsa 0
         public double Sinerji(CardData.KarakterSinifi k, string a, string b)
         {
-            Giris ikili = Al(IkiliAnahtar(k, a, b), false);
-            Giris tek = Al(TekAnahtar(k, b), false);
-            if (ikili == null || tek == null || ikili.n == 0 || tek.n == 0) return 0;
+            Giris ikili = Al(k, a, b, false);
+            if (ikili == null || ikili.n == 0) return 0;
+            Giris tek = Al(k, "", b, false);
+            if (tek == null || tek.n == 0) return 0;
             double fark = ikili.toplam / ikili.n - tek.toplam / tek.n;
             return fark * ikili.n / (ikili.n + guvenSayisi);
         }
@@ -77,7 +85,7 @@ namespace Forecasters.Simulasyon
             for (int i = 0; i < buTur.Count; i++)
             {
                 string b = buTur[i].kartAdi;
-                Giris t = Al(TekAnahtar(k, b), true);
+                Giris t = Al(k, "", b, true);
                 t.toplam += kazanc; t.n++;
                 yazilan.Clear();
                 if (oncekiTur != null)
@@ -88,25 +96,21 @@ namespace Forecasters.Simulasyon
 
         private void Yaz(CardData.KarakterSinifi k, string a, string b, double kazanc, HashSet<string> yazilan)
         {
-            string anahtar = IkiliAnahtar(k, a, b);
-            if (!yazilan.Add(anahtar)) return;
-            Giris g = Al(anahtar, true);
+            if (!yazilan.Add(a)) return;   // aynı A > B bir turda bir kez sayılır
+            Giris g = Al(k, a, b, true);
             g.toplam += kazanc; g.n++;
         }
 
-        // Rapor için: karakterin en güçlü / en zayıf komboları
+        // Rapor için: karakterin kombo listesi (değer = ikiliyle ortalama - B tek başına ortalama)
         public List<(string ikili, double deger, int n, double tekOrt)> Liste(CardData.KarakterSinifi k, int enAzN)
         {
             var l = new List<(string, double, int, double)>();
-            string on = Karakterler.Ad(k) + "|";
             foreach (Giris g in girisler)
             {
-                if (!g.anahtar.StartsWith(on) || !g.anahtar.Contains(" > ") || g.n < enAzN) continue;
-                string ikili = g.anahtar.Substring(on.Length);
-                string b = ikili.Substring(ikili.IndexOf(" > ", StringComparison.Ordinal) + 3);
-                Giris tek = Al(TekAnahtar(k, b), false);
+                if (g.karakter != (int)k || string.IsNullOrEmpty(g.a) || g.n < enAzN) continue;
+                Giris tek = Al(k, "", g.b, false);
                 if (tek == null || tek.n == 0) continue;
-                l.Add((ikili, g.toplam / g.n - tek.toplam / tek.n, g.n, tek.toplam / tek.n));
+                l.Add(($"{g.a} > {g.b}", g.toplam / g.n - tek.toplam / tek.n, g.n, tek.toplam / tek.n));
             }
             return l;
         }
