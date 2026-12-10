@@ -13,6 +13,17 @@ namespace Forecasters.Simulasyon
         public double Durma;         // her adımda planı bitirme ağırlığı
         public double Isabet;        // hedefi odağa yakın seçme olasılığı (0-1)
 
+        // 0-1 aralığındaki 5 sayıdan üslup (öğrenilen dağılım bu uzayda tutulur)
+        public const int Boyut = 5;
+        public static Uslup Kur(double[] u) => new Uslup
+        {
+            Yaklasma = u[0] * 2 - 1,
+            Saldirganlik = 0.5 + u[1] * 2,
+            Hareketlilik = 0.3 + u[2] * 1.5,
+            Durma = 0.1 + u[3] * 0.5,
+            Isabet = 0.5 + u[4] * 0.5
+        };
+
         public static Uslup Rastgele(Random r) => new Uslup
         {
             Yaklasma = r.NextDouble() * 2 - 1,

@@ -35,6 +35,7 @@ namespace Forecasters.Simulasyon
         private string durum = "";
         private Vector2 kaydirma;
         private bool sessiz;
+        private bool sonraDegerlendir;
 
         [MenuItem("Forecasters/Simülasyon")]
         public static void Ac() => GetWindow<SimulasyonPenceresi>("Simülasyon");
@@ -199,7 +200,15 @@ namespace Forecasters.Simulasyon
                 durum = $"Rapor yazıldı ({yapilan} maç, {dk:0.0} dk): {yol}";
                 if (!sessiz) EditorUtility.RevealInFinder(yol);
             }
+            bool egitimdi = calisan == Is.Egitim;
             calisan = Is.Yok;
+            if (egitimdi && !durduruldu && sonraDegerlendir)
+            {
+                sonraDegerlendir = false;
+                DegerlendirmeBaslat();
+                return;
+            }
+            File.WriteAllText(Path.Combine(Klasor, "durum.txt"), durum);
             Repaint();
         }
 
@@ -218,6 +227,21 @@ namespace Forecasters.Simulasyon
             File.WriteAllText(yol, metin);
             File.WriteAllText(Path.Combine(Klasor, "SonRapor.md"), metin);
             return yol;
+        }
+
+        // Betik için: pencere açmadan arka planda eğitim (ilerleme ogrenilen.json dosyasına yazılır), ardından istenirse rapor
+        public static void ArkaPlanda(int egitim, int egriAraligi, int egriMaci, int degerlendirme)
+        {
+            var p = CreateInstance<SimulasyonPenceresi>();
+            p.hideFlags = HideFlags.HideAndDontSave;
+            p.sessiz = true;
+            p.egitimMaci = egitim;
+            p.egriAraligi = egriAraligi;
+            p.egriMaci = egriMaci;
+            p.degerlendirmeMaci = degerlendirme;
+            p.sonraDegerlendir = degerlendirme > 0;
+            if (egitim > 0) p.EgitimBaslat();
+            else p.DegerlendirmeBaslat();
         }
 
         // Komut satırı / betik için: pencere açmadan eğitim ve rapor (senkron)

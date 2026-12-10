@@ -21,6 +21,7 @@ namespace Forecasters.Simulasyon
     {
         public DegerModeli deger = new DegerModeli();
         public RakipModeli rakip = new RakipModeli();
+        public UslupModeli uslup = new UslupModeli();
         public int egitimMaci;
         public List<EgriNoktasi> egri = new List<EgriNoktasi>();
     }
@@ -45,7 +46,7 @@ namespace Forecasters.Simulasyon
         private OgrenenBot YeniBot(string ad, bool ogren, OgrenilmisBilgi b = null)
         {
             b = b ?? Bilgi;
-            return new OgrenenBot(ad, b.deger, b.rakip, new BotAyarlari
+            return new OgrenenBot(ad, b.deger, b.rakip, b.uslup, new BotAyarlari
             {
                 AdayPlan = Bot.AdayPlan, RakipTahmini = Bot.RakipTahmini, Sicaklik = Bot.Sicaklik, Temkin = Bot.Temkin, Ogren = ogren
             });
@@ -204,6 +205,7 @@ namespace Forecasters.Simulasyon
             foreach (CardData k in tumKartlar)
                 if (k != null && !kartlar.ContainsKey(k.kartAdi))
                     kartlar[k.kartAdi] = new KartIstatistigi { Ad = k.kartAdi, Sahip = k.sinifKisitlamasi };
+            var destedekiler = new HashSet<string>(sim.Karakterler.SelectMany(c => c.Deste).Where(c => c != null).Select(c => c.kartAdi));
             foreach (KartIstatistigi k in kartlar.Values.OrderBy(k => k.Sahip).ThenByDescending(k => k.Oynanma))
             {
                 string sahip = k.Sahip == CardData.KarakterSinifi.Tumu ? "Standard" : Karakterler.Ad(k.Sahip);
@@ -211,9 +213,18 @@ namespace Forecasters.Simulasyon
                 string oynanma = pasif ? "-" : $"{k.Oynanma / (double)Math.Max(1, mac):0.00}";
                 string basina = pasif ? $"{k.Hasar / (double)Math.Max(1, mac):0.0} / maç" : k.Oynanma > 0 ? $"{k.Hasar / (double)k.Oynanma:0.0}" : "-";
                 string apBasina = !pasif && k.ApToplam > 0 ? $"{k.Hasar / (double)k.ApToplam:0.00}" : "-";
-                string not = !pasif && k.Oynanma == 0 ? " (hiç oynanmadı)" : "";
+                string not = pasif || k.Oynanma > 0 ? "" : destedekiler.Contains(k.Ad) ? " (hiç oynanmadı)" : " (başlangıç destelerinde yok)";
                 sb.AppendLine($"| {k.Ad}{not} | {sahip} | {oynanma} | {basina} | {apBasina} |");
             }
+            sb.AppendLine();
+
+            sb.AppendLine("## Öğrenilen oyun üslubu");
+            sb.AppendLine("Her eşleşmede botun kazandıran üslubu (0-1; 0,5 başlangıç). Yaklaşma: 0 kaçar, 1 üstüne gider.");
+            sb.AppendLine();
+            sb.AppendLine("| Eşleşme | Yaklaşma | Saldırganlık | Hareketlilik | Erken bitirme | İsabet | Güncelleme |");
+            sb.AppendLine("|---|---|---|---|---|---|---|");
+            foreach (UslupModeli.Giris g in sim.Bilgi.uslup.girisler.OrderBy(g => g.anahtar))
+                sb.AppendLine($"| {g.anahtar} | {g.ort[0]:0.00} | {g.ort[1]:0.00} | {g.ort[2]:0.00} | {g.ort[3]:0.00} | {g.ort[4]:0.00} | {g.guncelleme} |");
             sb.AppendLine();
 
             sb.AppendLine("## Botun öğrendikleri");

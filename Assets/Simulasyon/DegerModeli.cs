@@ -191,3 +191,66 @@ namespace Forecasters.Simulasyon
         public void Gozlemle(string anahtar, int kova) => Sayac(anahtar)[kova] += 1;
     }
 }
+
+namespace Forecasters.Simulasyon
+{
+    // Karakter eşleşmesine göre öğrenilen oyun üslubu: her üslup boyutu için ortalama ve yayılım (0-1 uzayında).
+    // Bot aday planlarını bu dağılımdan üretir; kazandığı maçlarda seçtiği üsluplara doğru kayar (çapraz entropi yöntemi).
+    [System.Serializable]
+    public class UslupModeli
+    {
+        [System.Serializable]
+        public class Giris
+        {
+            public string anahtar;
+            public double[] ort;
+            public double[] yayilim;
+            public int guncelleme;
+        }
+
+        public System.Collections.Generic.List<Giris> girisler = new System.Collections.Generic.List<Giris>();
+        public double ogrenmeHizi = 0.05;
+        public double enAzYayilim = 0.12;
+
+        public Giris Al(string anahtar)
+        {
+            foreach (Giris g in girisler) if (g.anahtar == anahtar) return g;
+            var y = new Giris { anahtar = anahtar, ort = new double[Uslup.Boyut], yayilim = new double[Uslup.Boyut] };
+            for (int i = 0; i < Uslup.Boyut; i++) { y.ort[i] = 0.5; y.yayilim[i] = 0.35; }
+            girisler.Add(y);
+            return y;
+        }
+
+        public double[] Ornekle(string anahtar, System.Random r)
+        {
+            Giris g = Al(anahtar);
+            var u = new double[Uslup.Boyut];
+            for (int i = 0; i < u.Length; i++)
+            {
+                // Box-Muller normal dağılım, 0-1'e kırpılır
+                double n = System.Math.Sqrt(-2 * System.Math.Log(1 - r.NextDouble())) * System.Math.Cos(2 * System.Math.PI * r.NextDouble());
+                u[i] = System.Math.Min(1, System.Math.Max(0, g.ort[i] + g.yayilim[i] * n));
+            }
+            return u;
+        }
+
+        // Kazanılan maçta seçilen üsluplar: ortalama onlara doğru kayar, yayılım onların dağınıklığına yaklaşır
+        public void Ogren(string anahtar, System.Collections.Generic.List<double[]> secilenler)
+        {
+            if (secilenler.Count == 0) return;
+            Giris g = Al(anahtar);
+            g.guncelleme++;
+            for (int i = 0; i < Uslup.Boyut; i++)
+            {
+                double o = 0;
+                foreach (double[] u in secilenler) o += u[i];
+                o /= secilenler.Count;
+                double v = 0;
+                foreach (double[] u in secilenler) v += (u[i] - o) * (u[i] - o);
+                double s = System.Math.Sqrt(v / secilenler.Count);
+                g.ort[i] += ogrenmeHizi * (o - g.ort[i]);
+                g.yayilim[i] = System.Math.Max(enAzYayilim, g.yayilim[i] + ogrenmeHizi * (s - g.yayilim[i]));
+            }
+        }
+    }
+}

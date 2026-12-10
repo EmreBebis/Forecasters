@@ -35,14 +35,17 @@ namespace Forecasters.Simulasyon
     {
         private readonly DegerModeli deger;
         private readonly RakipModeli rakipModeli;
+        private readonly UslupModeli uslup;
+        private readonly List<double[]> secilenUsluplar = new List<double[]>();
         private readonly BotAyarlari ayar;
         private readonly List<double[]> durumlar = new List<double[]>();
         private string anahtar;
         public string Ad { get; }
         public long Simulasyon { get; private set; }
 
-        public OgrenenBot(string ad, DegerModeli deger, RakipModeli rakip, BotAyarlari ayar)
+        public OgrenenBot(string ad, DegerModeli deger, RakipModeli rakip, UslupModeli uslup, BotAyarlari ayar)
         {
+            this.uslup = uslup;
             Ad = ad;
             this.deger = deger;
             rakipModeli = rakip;
@@ -66,7 +69,7 @@ namespace Forecasters.Simulasyon
             for (int i = 0; i < ayar.RakipTahmini * 3; i++)
             {
                 List<CardData> el = RastgeleEl(b.RakipDestesi, r);
-                List<PlanAdimi> p = PlanUretici.Uret(baz, rno, el, benimKonum, Uslup.Rastgele(r), r, b.HareketAp);
+                List<PlanAdimi> p = PlanUretici.Uret(baz, rno, el, benimKonum, Uslup.Kur(uslup.Ornekle(rakipAnahtari, r)), r, b.HareketAp);
                 havuz.Add(p);
                 agirlik.Add(rakipModeli.Olasilik(rakipAnahtari, RakipModeli.Kova(baz, rno, p, b.HareketAp)));
             }
@@ -89,9 +92,15 @@ namespace Forecasters.Simulasyon
             }
 
             // 3) Aday planlar (boş plan dahil) her rakip tahminine karşı oynatılır
+            // Üsluplar öğrenilen dağılımdan; boş planın üslubu "hiç kart oynamayan, durgun"
             var adaylar = new List<List<PlanAdimi>> { new List<PlanAdimi>() };
+            var usluplar = new List<double[]> { null };
             for (int i = 0; i < ayar.AdayPlan; i++)
-                adaylar.Add(PlanUretici.Uret(baz, no, b.El, odaklar, Uslup.Rastgele(r), r, b.HareketAp));
+            {
+                double[] u = uslup.Ornekle(anahtar, r);
+                usluplar.Add(u);
+                adaylar.Add(PlanUretici.Uret(baz, no, b.El, odaklar, Uslup.Kur(u), r, b.HareketAp));
+            }
 
             var puan = new double[adaylar.Count];
             for (int a = 0; a < adaylar.Count; a++)
@@ -111,7 +120,9 @@ namespace Forecasters.Simulasyon
             }
 
             // 4) Softmax seçim: iyi planlar öne çıkar ama bot tamamen tahmin edilebilir olmaz
-            return adaylar[Softmax(puan, ayar.Sicaklik, r)];
+            int secilen = Softmax(puan, ayar.Sicaklik, r);
+            if (usluplar[secilen] != null) secilenUsluplar.Add(usluplar[secilen]);
+            return adaylar[secilen];
         }
 
         public void TurSonu(PlanlamaBilgisi b, List<PlanAdimi> rakipPlani)
@@ -126,8 +137,12 @@ namespace Forecasters.Simulasyon
         public void MacSonu(int no, int kazanan)
         {
             if (ayar.Ogren && anahtar != null)
+            {
                 deger.Ogren(anahtar, durumlar, kazanan == 0 ? 0 : kazanan == no ? 1 : -1);
+                if (kazanan == no) uslup.Ogren(anahtar, secilenUsluplar);
+            }
             durumlar.Clear();
+            secilenUsluplar.Clear();
         }
 
         private static List<CardData> RastgeleEl(IReadOnlyList<CardData> deste, Random r)
